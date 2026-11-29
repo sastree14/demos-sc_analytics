@@ -29,6 +29,9 @@ def main():
         page.goto(base+"index.html",wait_until="networkidle")
         page.get_by_role("button",name="Castellano",exact=True).click()
         assert page.locator("#industry-grid article").count()==18,"Industry catalog is incomplete"
+        assert page.locator("#industry-grid .industry-entry").count()==18
+        assert page.locator("#industry-grid .industry-icon").count()==18
+        assert not any("SC0" in t for t in page.locator("#industry-grid .code").all_text_contents())
         assert page.locator("#industry-grid a[href*='?lang=']").count()==18
         if page.locator("#tour").evaluate("el => el.open"):
             page.locator("#tour-skip").click()

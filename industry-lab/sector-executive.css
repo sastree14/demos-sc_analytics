@@ -31,3 +31,27 @@ body[data-executive=true] .panel-heading h3,body[data-executive=true] .compariso
 .sx-recommend{padding:18px 20px;background:var(--sector-pale);border-bottom:1px solid #dbe5e6}.sx-recommend small{color:var(--sector-dark);font-size:10px;font-weight:800;letter-spacing:.08em}.sx-recommend h4{font-size:21px;line-height:1.3;margin:5px 0;color:var(--sector-dark)}.sx-recommend p{font-size:14px;line-height:1.55;margin:0;color:#29454e}
 
 body[data-executive=true] .hero .sector-code{display:none}body[data-executive=true] .hero .hero-context{display:none}body[data-executive=true] .hero h1{margin:0 auto 12px}body[data-executive=true] .hero-lead{max-width:900px;font-size:clamp(16px,1.4vw,19px)!important}body[data-executive=true] .hero-contextline{font-size:14px;color:#d9e7e3;margin:4px auto 12px}body[data-executive=true] .hero-note{opacity:.8}body[data-executive=true] .role-band select,body[data-executive=true] .sector-roles select{min-height:45px;font-size:15px;font-weight:650}body[data-executive=true] .problem-heading .eyebrow{letter-spacing:.08em}
+
+/* Distinct visual zones across all industry palettes. */
+body[data-executive=true]{background:#fff;--nav-surface:color-mix(in srgb,var(--sector-pale) 65%,#e3e9ea);--assistant-surface:color-mix(in srgb,var(--sector-pale) 88%,var(--sector-mid));--sector-line:color-mix(in srgb,var(--sector-mid) 48%,white)}
+body[data-executive=true] .experience{background:#fff;align-items:start}
+body[data-executive=true] .sidebar{background:var(--nav-surface);border:1px solid var(--sector-line);border-radius:11px;padding:18px 13px 23px;min-width:0}
+body[data-executive=true] .sidebar .case-nav-button{border-radius:5px;min-width:0;background:transparent}
+body[data-executive=true] .sidebar .case-nav-button:hover,body[data-executive=true] .sidebar .case-nav-button[aria-current=true]{background:color-mix(in srgb,var(--sector-mid) 28%,white);color:var(--sector-dark)}
+body[data-executive=true] .sidebar .case-nav-button[aria-current=true]{border-left:3px solid var(--sector-dark);font-weight:700}
+body[data-executive=true] .sector-roles{background:color-mix(in srgb,var(--sector-pale) 62%,white);border-bottom-color:var(--sector-line)}
+body[data-executive=true] .mobile-sector-nav{background:var(--nav-surface);border-radius:9px;padding:13px;margin-bottom:18px}
+body[data-executive=true] .topbar .brand{min-width:0;flex-shrink:1}
+body[data-executive=true] .topbar .brand>span{min-width:0}
+body[data-executive=true] .topbar .brand small{font:500 clamp(13px,1.25vw,19px)/1.3 Inter,Arial,sans-serif;letter-spacing:-.015em;text-transform:none;color:#d4ebe4;margin-top:5px;white-space:normal;max-width:350px}
+#sx-agent{background:var(--assistant-surface);border-color:var(--sector-line)}
+#sx-agent>header{background:color-mix(in srgb,var(--sector-mid) 32%,var(--sector-pale))}
+#sx-agent .sx-agent-body{background:var(--assistant-surface)}
+#sx-agent .sx-context{background:#fff9}#sx-agent #sx-form{background:color-mix(in srgb,var(--sector-pale) 65%,white)}
+.sx-service{font-size:14px;line-height:1.55;padding:10px 0;margin:0 0 16px;border-block:1px solid #dfe7e5;color:#4b646b}.sx-service strong{color:var(--sector-dark)}
+body[data-executive=true] .insight{display:flex;gap:12px;align-items:flex-start;background:transparent;border:0;border-block:1px solid #dbe6e2;border-radius:0;padding:15px 0;margin:16px 0;color:#385761;box-shadow:none}
+body[data-executive=true] .insight-symbol{width:27px;height:27px;flex:none;display:grid;place-items:center;border:1px solid var(--sector-line);background:transparent;color:var(--sector-dark);border-radius:50%;font:700 15px Georgia,serif}
+body[data-executive=true] .insight h3{font:650 16px/1.3 Inter,Arial,sans-serif;margin:0 0 5px;color:var(--sector-dark)}
+body[data-executive=true] .insight p{font-size:14px;line-height:1.55;margin:0}
+@media(max-width:820px){body[data-executive=true] .topbar .brand small{font-size:12px;max-width:220px}body[data-executive=true] .topbar .brand strong{font-size:22px}.sx-service{font-size:13px}}
+@media(max-width:480px){body[data-executive=true] .topbar .brand{flex-basis:100%;justify-content:center}body[data-executive=true] .topbar .brand small{max-width:240px}body[data-executive=true] .topbar .toplinks{flex-wrap:wrap;justify-content:center}}

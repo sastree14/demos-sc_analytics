@@ -95,7 +95,7 @@ function renderCase(rebuildControls=true){
  $("industry-name").textContent=caseName(problem);
  document.querySelector(".hero-context .eyebrow").textContent=sectorName();
  document.querySelector(".hero-lead").textContent=description;
- $("case-description").textContent=tr(MODELS[problem.model].title);
+ if(!enhanced)$("case-description").textContent=tr(MODELS[problem.model].title);
  $("industry-context").textContent=word("Trabajamos con tus datos, tus costes y las restricciones de tu operación. Aquí puedes probar la decisión con datos ilustrativos.","Treballem amb les teves dades, els teus costos i les restriccions de la teva operació. Aquí pots provar la decisió amb dades il·lustratives.","Your data, costs and operating constraints shape the final system. Try the decision here with illustrative data.");
  $("route-studio").hidden=problem.id!=="SC01-P03";
  if(!$("route-studio").hidden)routeStudio($("route-studio"),language);
@@ -154,7 +154,7 @@ function renderResults(){
   const alert=document.createElement("div");alert.className="warning";alert.textContent=language==="es"?warning:(WARNING_TRANSLATIONS[warning]?.[language==="ca"?0:1]||warning);$("warnings").append(alert);
  }
  $("chart-unit").textContent=result.visual.unit==="eur"?"EUR":result.visual.unit==="minutes"?t("wait"):result.visual.unit==="number"?"":result.visual.unit;
- $("explanation").textContent=(language==="es"?"Para «"+caseName(problem)+"», este resultado se ha calculado con las condiciones que acabas de ejecutar. ":language==="ca"?"Per a «"+caseName(problem)+"», el resultat s'ha calculat amb els supòsits que has executat. ":"For “"+caseName(problem)+"”, this outcome uses the assumptions you just ran. ")+(EXTRA_COPY[problem.model]?.method||EXPLANATIONS[problem.model])[language==="es"?0:language==="ca"?1:2];
+ $("explanation").textContent=(enhanced?"":language==="es"?"Para «"+caseName(problem)+"», este resultado se ha calculado con las condiciones que acabas de ejecutar. ":language==="ca"?"Per a «"+caseName(problem)+"», el resultat s'ha calculat amb els supòsits que has executat. ":"For “"+caseName(problem)+"”, this outcome uses the assumptions you just ran. ")+(EXTRA_COPY[problem.model]?.method||EXPLANATIONS[problem.model])[language==="es"?0:language==="ca"?1:2];
  $("formula").textContent=(EXTRA_COPY[problem.model]?.method||EXPLANATIONS[problem.model])[language==="es"?0:language==="ca"?1:2];
  $("limitations").textContent=(EXTRA_COPY[problem.model]?.limits||CONSTRAINTS[problem.model])[language==="es"?0:language==="ca"?1:2];
  const tbody=$("detail-rows");tbody.replaceChildren();

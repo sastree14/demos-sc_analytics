@@ -31,6 +31,8 @@ def main():
         assert page.locator("#industry-grid article").count()==18,"Industry catalog is incomplete"
         assert page.locator("#industry-grid .industry-entry").count()==18
         assert page.locator("#industry-grid .industry-icon").count()==18
+        assert page.locator("#industry-grid .industry-icon").first.bounding_box()["width"]>=190
+        assert page.locator("#industry-grid .industry-entry").first.locator("h3").count()==1
         assert not any("SC0" in t for t in page.locator("#industry-grid .code").all_text_contents())
         assert page.locator("#industry-grid a[href*='?lang=']").count()==18
         if page.locator("#tour").evaluate("el => el.open"):
@@ -46,6 +48,10 @@ def main():
                 page.locator("#guide-skip").click()
             assert page.locator("#case-nav button").count()==(6 if sector=="SC01" else 16),sector
             assert page.locator("#sector-code").inner_text()==sector
+            if sector!="SC01":
+                assert page.locator(".topbar .brand small").inner_text()==page.locator("#industry-name").inner_text()
+                assert page.locator("#sx-service").count()==1
+                assert page.locator(".sidebar").evaluate("(el) => getComputedStyle(el).backgroundColor") != page.locator(".experience").evaluate("(el) => getComputedStyle(el).backgroundColor")
             for idx in range(6 if sector=="SC01" else 16):
                 page.locator("#case-nav button").nth(idx).click()
                 for language in ("es","ca","en"):

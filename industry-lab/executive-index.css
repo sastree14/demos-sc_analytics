@@ -43,3 +43,23 @@ body{font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:16px;color:#172c3b;
 @media(max-width:580px){.industry-grid{gap:12px}.industry-card .industry-entry{padding:17px 9px;gap:9px}.industry-icon{width:clamp(86px,25vw,115px)!important;height:clamp(86px,25vw,115px)!important;border-radius:20px!important}.industry-card h3{font-size:18px}.industry-card .industry-entry p{font-size:13px}}
 @media(max-width:350px){.industry-grid{grid-template-columns:1fr}}
 .catalog-service{max-width:900px;margin:16px auto 0;color:#e1f0e9;font-size:15px;font-weight:650;line-height:1.5}
+
+/* Compact separated industry cards. Keep the entire entry as a single link. */
+.site-header{min-height:108px;flex-wrap:wrap}
+.site-header .brand-text{font-family:Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:-.035em}
+.site-header .brand-text small{font-family:Inter,Arial,sans-serif;letter-spacing:.12em}
+.hero{padding-block:35px 27px}.hero h1{font-size:clamp(31px,3.8vw,54px);font-weight:600}
+.explore{max-width:1480px;padding-inline:clamp(18px,3vw,46px)}
+.industry-grid{gap:22px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.industry-card,.industry-card:not(.pilot){border:1px solid #c6d5d3;border-radius:12px;background:#fff;box-shadow:none;overflow:visible}
+.industry-card .industry-entry{padding:23px 18px 19px;gap:11px;min-height:270px;box-sizing:border-box}
+.industry-icon{width:136px!important;height:136px!important;border-radius:25px!important}
+.industry-icon svg{width:65%;height:65%}
+.industry-card h3{font-size:clamp(20px,1.75vw,26px);font-weight:750}
+.industry-card .industry-entry p{font-size:14px;max-width:300px;color:#405968}
+.industry-entry:hover{outline:2px solid color-mix(in srgb,var(--industry-tone) 60%,white);outline-offset:-2px}
+.industry-cta{width:31px;height:31px}
+.switcher{background:#d9e7e3;border-color:#a9c4bc}.switcher button{min-height:48px}
+@media(max-width:1000px){.industry-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.industry-icon{width:122px!important;height:122px!important}}
+@media(max-width:580px){.industry-grid{gap:12px}.industry-card .industry-entry{padding:16px 10px;min-height:220px}.industry-icon{width:94px!important;height:94px!important;border-radius:18px!important}.industry-card h3{font-size:18px}.industry-card .industry-entry p{font-size:13px}.site-header{min-height:0}}
+@media(max-width:360px){.industry-grid{grid-template-columns:1fr}}

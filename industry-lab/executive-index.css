@@ -29,3 +29,17 @@ body{font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:16px;color:#172c3b;
 @media(max-width:1000px){.industry-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.industry-icon{width:190px!important;height:190px!important}}
 @media(max-width:580px){.industry-card .industry-entry{padding:21px 5px 22px;gap:10px}.industry-icon{width:clamp(104px,32vw,160px)!important;height:clamp(104px,32vw,160px)!important;border-radius:24px!important}.industry-card h3{font-size:19px}.industry-card .industry-entry p{font-size:13px}.industry-cta{width:28px;height:28px;font-size:16px}}
 @media(max-width:350px){.industry-grid{grid-template-columns:1fr}.industry-icon{width:160px!important;height:160px!important}}
+
+/* Separate clickable industry cards: compact illustrations, distinct boundaries. */
+.industry-grid{gap:18px clamp(16px,2vw,28px);grid-template-columns:repeat(3,minmax(0,1fr))}
+.industry-card,.industry-card:not(.pilot){border:1px solid #cddbd8;background:#fff;border-radius:12px;min-width:0;overflow:hidden;box-shadow:0 3px 10px #183c3406}
+.industry-card .industry-entry{padding:24px 15px 20px;gap:12px;border-radius:11px;min-height:100%;box-sizing:border-box}
+.industry-icon{width:146px!important;height:146px!important;border-radius:28px!important}
+.industry-card h3{font-size:clamp(21px,1.8vw,27px);font-weight:750}
+.industry-card .industry-entry:hover{background:color-mix(in srgb,var(--industry-tone) 9%,white)}
+.industry-card:focus-within{outline:2px solid #438c78;outline-offset:2px}
+.industry-cta{margin-top:auto}
+@media(max-width:1000px){.industry-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.industry-icon{width:132px!important;height:132px!important}}
+@media(max-width:580px){.industry-grid{gap:12px}.industry-card .industry-entry{padding:17px 9px;gap:9px}.industry-icon{width:clamp(86px,25vw,115px)!important;height:clamp(86px,25vw,115px)!important;border-radius:20px!important}.industry-card h3{font-size:18px}.industry-card .industry-entry p{font-size:13px}}
+@media(max-width:350px){.industry-grid{grid-template-columns:1fr}}
+.catalog-service{max-width:900px;margin:16px auto 0;color:#e1f0e9;font-size:15px;font-weight:650;line-height:1.5}

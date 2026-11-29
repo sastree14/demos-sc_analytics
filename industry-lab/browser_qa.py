@@ -31,8 +31,9 @@ def main():
         assert page.locator("#industry-grid article").count()==18,"Industry catalog is incomplete"
         assert page.locator("#industry-grid .industry-entry").count()==18
         assert page.locator("#industry-grid .industry-icon").count()==18
-        assert page.locator("#industry-grid .industry-icon").first.bounding_box()["width"]>=190
+        assert page.locator("#industry-grid .industry-icon").first.bounding_box()["width"]>=130
         assert page.locator("#industry-grid .industry-entry").first.locator("h3").count()==1
+        assert page.locator("#industry-grid .industry-icon").first.bounding_box()["width"]<=160
         assert not any("SC0" in t for t in page.locator("#industry-grid .code").all_text_contents())
         assert page.locator("#industry-grid a[href*='?lang=']").count()==18
         if page.locator("#tour").evaluate("el => el.open"):

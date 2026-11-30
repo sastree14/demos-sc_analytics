@@ -31,9 +31,10 @@ def main():
         assert page.locator("#industry-grid article").count()==18,"Industry catalog is incomplete"
         assert page.locator("#industry-grid .industry-entry").count()==18
         assert page.locator("#industry-grid .industry-icon").count()==18
-        assert page.locator("#industry-grid .industry-icon").first.bounding_box()["width"]>=125
+        assert page.locator("#hero-strengths li").count()==4
+        assert page.locator("#industry-grid .industry-icon").first.bounding_box()["width"]>=110
         assert page.locator("#industry-grid .industry-entry").first.locator("h3").count()==1
-        assert page.locator("#industry-grid .industry-icon").first.bounding_box()["width"]<=145
+        assert page.locator("#industry-grid .industry-icon").first.bounding_box()["width"]<=122
         assert page.locator("#industry-grid .industry-entry").count()==18
         assert page.locator("#industry-grid article").first.evaluate("(el) => parseFloat(getComputedStyle(el).borderTopWidth)") >= 1
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2")
@@ -124,8 +125,8 @@ def main():
         page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
         page.wait_for_timeout(150)
         assert page.locator(".top").bounding_box()["width"] >= page.viewport_size["width"]-2
-        assert page.locator("#agent-dock").bounding_box()["y"] >= page.locator(".intro").bounding_box()["y"] + page.locator(".intro").bounding_box()["height"]
-        assert page.locator(".intro h1").evaluate("(el) => getComputedStyle(el).textAlign")=="center"
+        assert page.locator("#agent-dock").bounding_box()["y"] >= page.locator(".role-band").bounding_box()["y"] + page.locator(".role-band").bounding_box()["height"]
+        assert page.locator(".intro h1").evaluate("(el) => getComputedStyle(el).textAlign")=="left"
         page.evaluate("window.scrollTo({top:800,behavior:'instant'})")
         page.wait_for_timeout(150)
         top=page.locator("#agent-dock").bounding_box()["y"]

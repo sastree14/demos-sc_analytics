@@ -692,3 +692,5 @@ function configure(){
  chooseLanguage(language,applyLanguage);
 }
 configure();
+
+window.addEventListener("pageshow",e=>{if(e.persisted)location.reload();});

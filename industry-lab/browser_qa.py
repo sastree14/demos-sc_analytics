@@ -68,6 +68,7 @@ def main():
                 page.locator("#plan-board select").select_option("1")
                 if sector!="SC01":
                     assert page.locator("#sx-decisions .sx-options article").count()==3
+                    assert page.locator(".tailored-facts article").count()==3
                     assert page.locator("#sx-series").count()==1
                     assert page.locator(".sx-heat-cell").count()>=1
                     assert page.locator("#sx-agent").count()==1
@@ -146,6 +147,7 @@ def main():
             assert page.locator("#try-preset").is_visible()
             assert page.locator("#decision-center").is_visible()
             assert page.locator("[data-decision-option]").count()==3
+            assert page.locator(".tailored-facts article").count()==3
             assert page.locator(".decision-reading .reading-line").count()==3
             assert page.locator(".decision-condition").count()==3
             assert page.locator(".viz").first.evaluate("(el) => el.nextElementSibling.id")=="decision-center"

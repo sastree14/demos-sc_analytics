@@ -69,6 +69,7 @@ def main():
                 if sector!="SC01":
                     assert page.locator("#sx-decisions .sx-options article").count()==3
                     assert page.locator(".tailored-facts article").count()==3
+                    assert page.locator(".tailored-facts .fact-points").count()==3
                     assert page.locator("#sx-series").count()==1
                     assert page.locator(".sx-heat-cell").count()>=1
                     assert page.locator("#sx-agent").count()==1
@@ -148,6 +149,7 @@ def main():
             assert page.locator("#decision-center").is_visible()
             assert page.locator("[data-decision-option]").count()==3
             assert page.locator(".tailored-facts article").count()==3
+            assert page.locator(".tailored-facts .fact-points").count()==3
             assert page.locator(".decision-reading .reading-line").count()==3
             assert page.locator(".decision-condition").count()==3
             assert page.locator(".viz").first.evaluate("(el) => el.nextElementSibling.id")=="decision-center"
@@ -201,6 +203,8 @@ def main():
         page.locator("#apply-proposal").click()
         assert page.locator("#view-panel").is_visible()
         assert page.locator("#view-metric").count()==1
+        assert page.locator(".view-info").is_visible()
+        assert page.locator("#view-summary").inner_text().strip()
         assert page.locator("#custom-chart").inner_text().strip()
         page.locator("#assistant-input").fill("Pon 2 vehículos")
         page.locator("#ask-process").click()

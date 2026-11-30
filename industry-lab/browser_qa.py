@@ -70,6 +70,10 @@ def main():
                     assert page.locator("#sx-decisions .sx-options article").count()==3
                     assert page.locator(".tailored-facts article").count()==3
                     assert page.locator(".tailored-facts .fact-points").count()==3
+                    assert page.locator(".solution-flow li").count()==4
+                    assert page.locator(".solution-jump").get_attribute("href")=="#solution-case"
+                    assert page.locator("#solution-case .solution-proposal p").inner_text().strip()
+                    assert page.locator("#solution-case .solution-validation").count()==1
                     assert page.locator("#sx-series").count()==1
                     assert page.locator(".sx-heat-cell").count()>=1
                     assert page.locator("#sx-agent").count()==1
@@ -150,12 +154,19 @@ def main():
             assert page.locator("[data-decision-option]").count()==3
             assert page.locator(".tailored-facts article").count()==3
             assert page.locator(".tailored-facts .fact-points").count()==3
+            assert page.locator(".solution-flow li").count()==4
+            assert page.locator(".solution-jump").get_attribute("href")=="#solution-case"
+            assert page.locator("#solution-case .solution-proposal p").inner_text().strip()
+            assert page.locator("#solution-case .solution-validation").count()==1
             assert page.locator(".decision-reading .reading-line").count()==3
             assert page.locator(".decision-condition").count()==3
             assert page.locator(".viz").first.evaluate("(el) => el.nextElementSibling.id")=="decision-center"
             assert page.locator("#try-manual").is_visible()
             assert "NaN" not in page.locator("#results").inner_text()
         assert len(set(titles))==16
+        page.locator(".solution-jump").click()
+        assert page.locator("#solution-case").evaluate("(el) => document.activeElement === el")
+        assert page.locator(".approach-detail").count()==0
         page.locator("[data-case=torre]").click()
         page.locator("[data-decision-option]").first.click()
         page.locator("#hypothesis-notice").wait_for(state="visible")

@@ -201,3 +201,22 @@ body[data-executive=true] details.method[hidden]{display:none!important}
 @media(max-width:1150px){.solution-flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 25px}.solution-flow li:nth-child(2)::after{content:none}}
 @media(max-width:520px){.solution-jump{display:flex;width:100%;box-sizing:border-box}.solution-jump small{font-size:11px}.solution-flow{grid-template-columns:1fr;gap:20px}.solution-flow li:not(:last-child)::after{content:"↓";right:0;top:auto;bottom:-22px}.solution-flow li{padding-left:48px;min-height:55px}.flow-index{position:absolute;left:0;top:0}.solution-methods .fact-points{grid-template-columns:1fr}.solution-case{padding:15px!important}}
 @media(prefers-reduced-motion:reduce){.solution-jump{transition:none}}
+
+/* A connected process rail, with connectors centred on the numbered nodes. */
+.solution-flow{gap:20px;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch}
+.solution-flow li{border-bottom:1px solid var(--sector-mid,#83b6a8);padding:0 0 14px}
+.solution-flow li::before,.solution-flow li:not(:last-child)::after{content:none!important;display:none!important}
+.solution-flow .flow-track{position:relative;display:flex;align-items:center;height:38px;margin:0 0 12px}
+.solution-flow .flow-index{position:static;margin:0;flex:none;width:38px;height:38px;font-size:14px}
+.solution-flow .flow-connector{display:block;flex:1;min-width:0;height:16px;margin-left:10px;margin-right:-10px;color:var(--sector-dark,#205655);opacity:.65}
+.flow-connector svg{display:block;width:100%;height:16px;overflow:visible}
+.solution-flow li h4{font-size:15px;line-height:1.35;margin:0 0 6px}.solution-flow li p{font-size:13px;line-height:1.5}
+@media(max-width:1150px){.solution-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.solution-flow li:nth-child(2) .flow-connector{visibility:hidden}}
+@media(max-width:600px){.solution-flow{grid-template-columns:1fr;gap:0}.solution-flow li{padding:0 0 23px 54px;border-bottom:0;min-height:68px}.solution-flow .flow-track{position:absolute;left:0;top:0;display:block;width:38px;height:100%;margin:0}.solution-flow .flow-connector,.solution-flow li:nth-child(2) .flow-connector{visibility:visible;position:absolute;left:19px;top:46px;width:calc(100% - 45px);height:12px;min-width:20px;margin:0;transform:rotate(90deg);transform-origin:0 50%}.solution-flow .flow-connector svg{height:12px}.solution-flow li:last-child{padding-bottom:0}}
+/* Fixed panel remains independent of the active case. Shrinks continuously with the available space. */
+.assistant-vanished{visibility:hidden!important;pointer-events:none!important}
+.solution-methods{display:none!important}
+
+.agent-dock{transform-origin:top right;transform:translateY(var(--assistant-y,0px)) scale(var(--assistant-scale,1));opacity:var(--assistant-opacity,1);will-change:transform,opacity}
+@media(min-width:1250px){body.agent-open .agent-dock{position:fixed;top:var(--agent-top);bottom:14px;visibility:visible}}
+@media(max-width:1249px){.agent-dock{transform-origin:bottom right;transform:scale(var(--assistant-scale,1))}}

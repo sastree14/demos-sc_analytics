@@ -1,3 +1,4 @@
+import {placeAssistant} from "../assistant-layout.js";
 import {closeLinks,hypothesisNotice} from "../sector-interactions.js";
 import {trackDemo} from "../demo-analytics.js";
 import {tailoredBlock,consultingAnswer,solutionLink,bindSolutionJump} from "../tailored-service.js";
@@ -375,13 +376,11 @@ async function ask(q,kind=classify(q)){archiveChat();const token=++askToken,id=a
  $("agent-body-end")?.scrollIntoView({block:"nearest"});const body=$("agent-dock").querySelector(".agent-body");body.scrollTop=body.scrollHeight;}
 let agentLayoutFrame=0;
 function syncAgentLayout(){
- const header=document.querySelector(".top"),hero=document.querySelector(".role-band"),dock=$("agent-dock");if(!header||!hero||!dock)return;
- const head=header.getBoundingClientRect(),intro=hero.getBoundingClientRect(),desktop=matchMedia("(min-width:1250px)").matches;
+ const header=document.querySelector(".top"),roles=document.querySelector(".role-band"),dock=$("agent-dock");if(!header||!roles||!dock)return;
+ const head=header.getBoundingClientRect(),desktop=matchMedia("(min-width:1250px)").matches;
  document.documentElement.style.setProperty("--header-height",Math.ceil(head.height)+"px");
- const top=Math.max(head.bottom+14,intro.bottom+14),end=(document.querySelector(".tailored-case")||document.querySelector(".end")).getBoundingClientRect().top;
- dock.classList.toggle('agent-final',desktop&&end<=top+12);
- document.documentElement.style.setProperty("--agent-top",Math.ceil(top)+"px");
- dock.classList.toggle("agent-not-in-view",desktop&&top>innerHeight-110);
+ document.documentElement.style.setProperty("--agent-top",Math.ceil(Math.max(12,head.bottom+14))+"px");
+ placeAssistant({dock,launch:$("agent-launch"),header,roles,closing:document.querySelector(".end"),desktop});
 }
 function scheduleAgentLayout(){if(agentLayoutFrame)return;agentLayoutFrame=requestAnimationFrame(()=>{agentLayoutFrame=0;syncAgentLayout();});}
 function initAgent(){document.body.insertAdjacentHTML("beforeend",assistantHTML());window.addEventListener("scroll",scheduleAgentLayout,{passive:true});window.addEventListener("resize",scheduleAgentLayout,{passive:true});if(typeof ResizeObserver!=="undefined"){const ro=new ResizeObserver(scheduleAgentLayout);ro.observe(document.querySelector(".top"));ro.observe(document.querySelector(".role-band"));}syncAgentLayout();$("agent-launch").onclick=()=>setAgentOpen(true);$("agent-close").onclick=()=>setAgentOpen(false);$("assistant-form").onsubmit=e=>{e.preventDefault();const q=$("assistant-input").value.trim();if(q){$("assistant-input").value="";ask(q);}};document.querySelectorAll("[data-question]").forEach(b=>b.onclick=()=>ask(b.textContent,b.dataset.question));$("assistant-input").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("assistant-form").requestSubmit();}});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&agentOpen)setAgentOpen(false);});document.body.classList.toggle("agent-open",agentOpen);$("agent-dock").hidden=!agentOpen;$("agent-launch").hidden=agentOpen;$("agent-launch").setAttribute("aria-expanded",String(agentOpen));}

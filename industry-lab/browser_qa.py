@@ -71,6 +71,8 @@ def main():
                     assert page.locator(".tailored-facts article").count()==3
                     assert page.locator(".tailored-facts .fact-points").count()==3
                     assert page.locator(".solution-flow li").count()==4
+                    assert page.locator(".solution-flow .flow-connector svg").count()==3
+                    assert page.locator(".solution-methods").count()==0
                     assert page.locator(".solution-jump").get_attribute("href")=="#solution-case"
                     assert page.locator("#solution-case .solution-proposal p").inner_text().strip()
                     assert page.locator("#solution-case .solution-validation").count()==1
@@ -127,11 +129,10 @@ def main():
         page.goto(base+"sc01/",wait_until="networkidle")
         page.locator(".navcase").first.wait_for()
         assert page.locator(".navcase").count()==16
-        assert page.locator("#agent-dock").is_visible()
         page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
         page.wait_for_timeout(150)
         assert page.locator(".top").bounding_box()["width"] >= page.viewport_size["width"]-2
-        assert page.locator("#agent-dock").bounding_box()["y"] >= page.locator(".role-band").bounding_box()["y"] + page.locator(".role-band").bounding_box()["height"]
+        assert float(page.locator("#agent-dock").evaluate("(el) => el.style.getPropertyValue('--assistant-scale')")) <= 1
         assert page.locator(".intro h1").evaluate("(el) => getComputedStyle(el).textAlign")=="left"
         page.evaluate("window.scrollTo({top:800,behavior:'instant'})")
         page.wait_for_timeout(150)
@@ -140,6 +141,12 @@ def main():
         page.evaluate("window.scrollTo({top:1100,behavior:'instant'})")
         page.wait_for_timeout(100)
         assert abs(page.locator("#agent-dock").bounding_box()["y"]-top)<2
+        page.evaluate("window.scrollTo({top:document.querySelector('.end').getBoundingClientRect().top+scrollY-innerHeight/2,behavior:'instant'})")
+        page.wait_for_timeout(150)
+        scale=float(page.locator("#agent-dock").evaluate("(el) => el.style.getPropertyValue('--assistant-scale')"))
+        assert 0 <= scale < 1
+        page.evaluate("window.scrollTo({top:1100,behavior:'instant'})")
+        page.wait_for_timeout(150)
         page.locator("#agent-close").click()
         assert page.locator("#agent-launch").is_visible()
         page.locator("#agent-launch").click()
@@ -155,6 +162,8 @@ def main():
             assert page.locator(".tailored-facts article").count()==3
             assert page.locator(".tailored-facts .fact-points").count()==3
             assert page.locator(".solution-flow li").count()==4
+            assert page.locator(".solution-flow .flow-connector svg").count()==3
+            assert page.locator(".solution-methods").count()==0
             assert page.locator(".solution-jump").get_attribute("href")=="#solution-case"
             assert page.locator("#solution-case .solution-proposal p").inner_text().strip()
             assert page.locator("#solution-case .solution-validation").count()==1

@@ -1,5 +1,10 @@
 // A deep link can suggest a language, but the visitor makes the choice.
 export function chooseLanguage(initial, onChoose) {
+  if (!["localhost","127.0.0.1"].includes(location.hostname)) {
+    const requested=new URLSearchParams(location.search).get("lang");
+    onChoose(["es","ca","en"].includes(requested)?requested:initial);
+    return;
+  }
   const dialog = document.createElement('dialog');
   dialog.className = 'language-entry';
   dialog.setAttribute('aria-labelledby', 'entry-heading');

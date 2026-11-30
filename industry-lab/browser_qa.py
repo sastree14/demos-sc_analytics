@@ -21,7 +21,8 @@ def main():
         # Test actual consent UI without sending real analytics.
         consent_page=context.new_page()
         consent_page.route("https://www.googletagmanager.com/**",lambda route: route.fulfill(status=200,content_type="application/javascript",body=""))
-        consent_page.goto(base+"index.html")
+        consent_page.goto(base+"index.html?utm_source=linkedin&utm_medium=organic_social&utm_campaign=logistics_demo&utm_content=personal_post&private_test=omit")
+        consent_page.get_by_role("button",name="Castellano",exact=True).click()
         consent_page.evaluate("import('./demo-analytics.js').then(m=>m.start())")
         assert consent_page.locator("#demo-consent-dialog").is_visible()
         assert consent_page.locator("#sc-demo-ga4").count()==0
@@ -31,6 +32,7 @@ def main():
         consent_page.locator("#demo-consent-accept").click()
         assert consent_page.locator("#sc-demo-ga4").count()==1
         assert consent_page.evaluate("window.dataLayer.some(x=>x[0]==='event' && x[1]==='demo_page_open')")
+        assert consent_page.evaluate("window.dataLayer.some(x=>x[0]==='event' && x[1]==='page_view' && x[2].page_location.includes('utm_source=linkedin') && x[2].page_location.includes('utm_campaign=logistics_demo') && !x[2].page_location.includes('private_test'))")
         consent_page.evaluate("import('./demo-analytics.js').then(m=>m.trackDemo('hypothesis_tested','SC01','torre'))")
         assert consent_page.evaluate("window.dataLayer.some(x=>x[0]==='event' && x[1]==='demo_hypothesis_tested' && x[2].demo_sector==='SC01')")
         consent_page.locator("#demo-consent-settings").click()

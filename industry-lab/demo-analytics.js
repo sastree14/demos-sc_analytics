@@ -8,7 +8,10 @@ let enabled=false,started=false,observer=null;
 const sectorId=x=>/^SC(?:0[1-9]|1[0-8])$/.test(x||"")?x:"catalog";
 const caseId=x=>logistics.has(x)||/^SC(?:0[1-9]|1[0-8])-P(?:0[1-9]|1[0-6])$/.test(x||"")?x:"none";
 function context(){const q=new URLSearchParams(location.search),m=location.pathname.match(/\/sc(\d{2})\//i);return {sector:sectorId(m?"SC"+m[1]:q.get("sector")),case:caseId(q.get("reto")||q.get("case")),role:roles.has(document.querySelector("#role-picker,#role-select")?.value)?document.querySelector("#role-picker,#role-select").value:"all"};}
-function locationFor(c){const u=new URL(location.origin+"/industry-lab/"+(c.sector==="catalog"?"":c.sector.toLowerCase()+"/"));if(c.case!=="none")u.searchParams.set("case",c.case);return u.href;}
+// Preserve controlled campaign labels, never arbitrary URL parameters or personal identifiers.
+const campaignFields={utm_source:/^(linkedin|website|newsletter|email|partner)$/,utm_medium:/^(organic_social|direct_message|referral|email|company_page)$/,utm_campaign:/^(industry_demos|sector_demos|logistics_demo|manufacturing_demo|sc(?:0[1-9]|1[0-8])_demo)(?:_[0-9]{4}(?:_[0-9]{2})?)?$/,utm_content:/^(personal_post|company_post|direct_message|profile|catalog|post_[0-9]{8})$/};
+const incoming=new URLSearchParams(location.search),campaign=Object.fromEntries(Object.entries(campaignFields).flatMap(([k,rule])=>{const v=incoming.get(k)||"";return rule.test(v)?[[k,v]]:[];}));
+function locationFor(c){const u=new URL(location.origin+"/industry-lab/"+(c.sector==="catalog"?"":c.sector.toLowerCase()+"/"));if(c.case!=="none")u.searchParams.set("case",c.case);for(const [k,v] of Object.entries(campaign))u.searchParams.set(k,v);return u.href;}
 function safeReferrer(){try{return new URL(document.referrer).origin+"/";}catch{return "";}}
 function send(event,params){if(enabled)window.gtag("event",event,params);}
 export function trackDemo(event,sector,caseKey,action){if(!enabled||!events.has(event))return;const c=context();if(sector)c.sector=sectorId(sector);if(caseKey)c.case=caseId(caseKey);send("demo_"+event,{demo_sector:c.sector,demo_case:c.case,demo_role:c.role,demo_action:actions.has(action)?action:"none",page_location:locationFor(c),page_referrer:safeReferrer()});}

@@ -1,24 +1,25 @@
-// Stable fixed assistant: its position depends only on the global header, role band and final CTA.
-export function assistantGeometry(headerBottom,roleBottom,closingTop,viewportHeight,panelHeight){
- const base=Math.max(12,headerBottom+14);
- const top=Math.max(base,roleBottom+14);
- const bottom=Math.min(viewportHeight-14,closingTop-14);
- const scale=Math.max(0,Math.min(1,(bottom-top)/Math.max(1,panelHeight)));
- const opacity=Math.max(0,Math.min(1,scale*3));
- return {top,scale,opacity};
+// Fixed width and typography. Only the available panel height changes.
+export function assistantGeometry({headerBottom,roleBottom,closingTop,viewportHeight,documentHeight,closingDocumentTop,desktop,mobileSmall=false}){
+ const gap=desktop?14:mobileSmall?8:12;
+ const base=Math.max(gap,headerBottom+gap);
+ const fullHeight=desktop?Math.max(0,viewportHeight-base-gap):Math.max(0,Math.min(mobileSmall?680:700,viewportHeight*(mobileSmall?.74:1)-2*gap,viewportHeight-base-gap));
+ const top=desktop?Math.max(base,roleBottom+gap):Math.max(base,viewportHeight-gap-fullHeight);
+ const normalHeight=Math.max(0,Math.min(fullHeight,viewportHeight-gap-top));
+ const finalTop=Math.max(top+gap,viewportHeight-Math.max(0,documentHeight-closingDocumentTop)+gap);
+ const progress=Math.max(0,Math.min(1,(viewportHeight-closingTop)/Math.max(1,viewportHeight-finalTop)));
+ const available=Math.max(0,closingTop-gap-top);
+ const height=Math.max(0,Math.min(normalHeight,available,fullHeight*(1-progress)));
+ return {top,height,fullHeight,progress,compact:height<185,headerOnly:height<100,hidden:height<2};
 }
 export function placeAssistant({dock,launch,header,roles,closing,desktop}){
  if(!dock||!header||!roles||!closing)return;
  const h=header.getBoundingClientRect(),r=roles.getBoundingClientRect(),c=closing.getBoundingClientRect();
- const vh=window.innerHeight,base=Math.max(12,h.bottom+14);
- const panelHeight=desktop?Math.max(1,vh-base-14):Math.min(680,vh*.74);
- const g=assistantGeometry(h.bottom,r.bottom,c.top,vh,panelHeight);
- const scale=desktop?g.scale:Math.max(0,Math.min(1,(c.top-base-14)/Math.max(1,Math.min(panelHeight,vh-base-14))));
- const opacity=desktop?g.opacity:Math.min(1,scale*3);
- dock.style.setProperty("--assistant-y",Math.max(0,g.top-base)+"px");
- dock.style.setProperty("--assistant-scale",String(scale));
- dock.style.setProperty("--assistant-opacity",String(opacity));
- dock.classList.toggle("assistant-vanished",scale<=.01);
- dock.inert=scale<=.01;
- if(launch){const gone=c.top<=base+14;launch.classList.toggle("assistant-vanished",gone);launch.inert=gone;}
+ const g=assistantGeometry({headerBottom:h.bottom,roleBottom:r.bottom,closingTop:c.top,viewportHeight:window.innerHeight,documentHeight:document.documentElement.scrollHeight,closingDocumentTop:c.top+window.scrollY,desktop,mobileSmall:window.innerWidth<=600});
+ dock.style.setProperty("--assistant-top",Math.round(g.top)+"px");
+ dock.style.setProperty("--assistant-height",Math.round(g.height)+"px");
+ dock.classList.toggle("assistant-compact",g.compact);dock.classList.toggle("assistant-header-only",g.headerOnly);
+ dock.classList.toggle("assistant-vanished",g.hidden);dock.inert=g.hidden;
+ const form=dock.querySelector("form"),body=dock.querySelector(".agent-body,.sx-agent-body");
+ if(form)form.inert=g.compact;if(body)body.inert=g.headerOnly;
+ if(launch){const gone=g.progress>=.995;launch.classList.toggle("assistant-vanished",gone);launch.inert=gone;}
 }

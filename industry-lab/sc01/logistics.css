@@ -220,3 +220,17 @@ body[data-executive=true] details.method[hidden]{display:none!important}
 .agent-dock{transform-origin:top right;transform:translateY(var(--assistant-y,0px)) scale(var(--assistant-scale,1));opacity:var(--assistant-opacity,1);will-change:transform,opacity}
 @media(min-width:1250px){body.agent-open .agent-dock{position:fixed;top:var(--agent-top);bottom:14px;visibility:visible}}
 @media(max-width:1249px){.agent-dock{transform-origin:bottom right;transform:scale(var(--assistant-scale,1))}}
+
+/* Short connectors, with natural proportions. */
+.solution-flow .flow-connector{flex:0 0 28px;width:28px;height:28px;min-width:28px;margin:0 0 0 auto;opacity:.8}
+.solution-flow .flow-connector svg{width:28px;height:28px;overflow:visible}
+@media(max-width:600px){.solution-flow .flow-connector,.solution-flow li:nth-child(2) .flow-connector{position:absolute;left:19px;top:41px;min-width:24px;width:24px;height:24px;margin:0;transform:translateX(-50%) rotate(90deg);transform-origin:center}.solution-flow .flow-connector svg{width:24px;height:24px}}
+
+/* Accordion: height changes, never width, font size or scale. */
+#agent-dock,body.agent-open #agent-dock{position:fixed;top:var(--assistant-top,var(--agent-top));bottom:auto;height:var(--assistant-height,0px);max-height:none;min-height:0;transform:none;opacity:1;overflow:hidden;will-change:auto;transition:none;box-sizing:border-box}
+#agent-dock .agent-header{flex:0 0 auto}
+#agent-dock .agent-body{flex:1 1 0;min-height:0;overflow:auto}
+#agent-dock #assistant-form{flex:0 0 auto}
+#agent-dock.assistant-compact #assistant-form{display:none}
+#agent-dock.assistant-header-only .agent-body{display:none}
+#agent-dock.assistant-vanished,#agent-launch.assistant-vanished{visibility:hidden!important;pointer-events:none!important}

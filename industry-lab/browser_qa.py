@@ -132,19 +132,28 @@ def main():
         page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
         page.wait_for_timeout(150)
         assert page.locator(".top").bounding_box()["width"] >= page.viewport_size["width"]-2
-        assert float(page.locator("#agent-dock").evaluate("(el) => el.style.getPropertyValue('--assistant-scale')")) <= 1
+        assert float(page.locator("#agent-dock").evaluate("(el) => parseFloat(el.style.getPropertyValue('--assistant-height'))")) >= 0
         assert page.locator(".intro h1").evaluate("(el) => getComputedStyle(el).textAlign")=="left"
         page.evaluate("window.scrollTo({top:800,behavior:'instant'})")
         page.wait_for_timeout(150)
         top=page.locator("#agent-dock").bounding_box()["y"]
+        full_box=page.locator("#agent-dock").bounding_box()
+        assert page.locator("#agent-dock").evaluate("(el) => getComputedStyle(el).transform")=="none"
         assert abs(top-(page.locator(".top").bounding_box()["height"]+14))<3
         page.evaluate("window.scrollTo({top:1100,behavior:'instant'})")
         page.wait_for_timeout(100)
         assert abs(page.locator("#agent-dock").bounding_box()["y"]-top)<2
         page.evaluate("window.scrollTo({top:document.querySelector('.end').getBoundingClientRect().top+scrollY-innerHeight/2,behavior:'instant'})")
         page.wait_for_timeout(150)
-        scale=float(page.locator("#agent-dock").evaluate("(el) => el.style.getPropertyValue('--assistant-scale')"))
-        assert 0 <= scale < 1
+        compact_box=page.locator("#agent-dock").bounding_box()
+        compact_height=page.locator("#agent-dock").evaluate("(el) => parseFloat(el.style.getPropertyValue('--assistant-height'))")
+        assert 0 <= compact_height < full_box["height"]
+        if compact_box:
+            assert abs(compact_box["width"]-full_box["width"])<2
+        assert page.locator("#agent-dock").evaluate("(el) => getComputedStyle(el).transform")=="none"
+        page.evaluate("window.scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'})")
+        page.wait_for_timeout(150)
+        assert page.locator("#agent-dock").evaluate("(el) => el.classList.contains('assistant-vanished')")
         page.evaluate("window.scrollTo({top:1100,behavior:'instant'})")
         page.wait_for_timeout(150)
         page.locator("#agent-close").click()

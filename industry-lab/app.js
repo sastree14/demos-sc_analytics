@@ -71,7 +71,7 @@ function renderIndustries(){
   const h=document.createElement("h3");h.textContent=cardTitle(item);
   const p=document.createElement("p");p.textContent=SECTOR_TEASERS[code][lang];
   const status=document.createElement("span");status.className="status"+(pilot?" pilot-status":"");status.textContent=({es:"16 herramientas interactivas",ca:"16 eines interactives",en:"16 interactive tools"})[lang];
-  const link=document.createElement("a");link.href="./experience.html?sector="+encodeURIComponent(code)+"&lang="+encodeURIComponent(lang);link.textContent=tr("industryExplore");
+  const link=document.createElement("a");link.href=sectorLink(code);link.textContent=tr("industryExplore");
   link.href=sectorLink(code);
   if(onPublicPages && !publicSectors.has(code)){status.textContent=upcoming[lang];link.textContent=requestLabel[lang];}
  const entry=document.createElement("a");entry.className="industry-entry";entry.href=link.href;entry.setAttribute("aria-label",cardTitle(item)+" · "+link.textContent);card.style.setProperty("--industry-tone",tone);const cta=document.createElement("span");cta.className="industry-cta";cta.textContent="↗";cta.setAttribute("aria-hidden","true");entry.append(codeEl,h,p,cta);card.append(entry);grid.append(card);

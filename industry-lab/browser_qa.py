@@ -154,6 +154,12 @@ def main():
             assert page.locator("#try-manual").is_visible()
             assert "NaN" not in page.locator("#results").inner_text()
         assert len(set(titles))==16
+        page.locator("[data-case=torre]").click()
+        page.locator("[data-decision-option]").first.click()
+        page.locator("#hypothesis-notice").wait_for(state="visible")
+        assert "Hipótesis probada" in page.locator("#hypothesis-notice").inner_text()
+        page.reload()
+        assert page.locator("#hypothesis-notice").is_hidden()
         page.locator("[data-case=rutas]").click()
         assert page.locator("#map-canvas svg").count()==1
         assert page.locator("#results table").count()==3

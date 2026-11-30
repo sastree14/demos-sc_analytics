@@ -18,6 +18,26 @@ def main():
     with sync_playwright() as pw:
         browser=pw.chromium.launch(channel="chrome",args=["--no-sandbox"])
         context=browser.new_context(viewport={"width":1366,"height":850},accept_downloads=True)
+        # Test actual consent UI without sending real analytics.
+        consent_page=context.new_page()
+        consent_page.route("https://www.googletagmanager.com/**",lambda route: route.fulfill(status=200,content_type="application/javascript",body=""))
+        consent_page.goto(base+"index.html")
+        consent_page.evaluate("import('./demo-analytics.js').then(m=>m.start())")
+        assert consent_page.locator("#demo-consent-dialog").is_visible()
+        assert consent_page.locator("#sc-demo-ga4").count()==0
+        consent_page.locator("#demo-consent-reject").click()
+        assert consent_page.locator("#sc-demo-ga4").count()==0
+        consent_page.locator("#demo-consent-settings").click()
+        consent_page.locator("#demo-consent-accept").click()
+        assert consent_page.locator("#sc-demo-ga4").count()==1
+        assert consent_page.evaluate("window.dataLayer.some(x=>x[0]==='event' && x[1]==='demo_page_open')")
+        consent_page.evaluate("import('./demo-analytics.js').then(m=>m.trackDemo('hypothesis_tested','SC01','torre'))")
+        assert consent_page.evaluate("window.dataLayer.some(x=>x[0]==='event' && x[1]==='demo_hypothesis_tested' && x[2].demo_sector==='SC01')")
+        consent_page.locator("#demo-consent-settings").click()
+        consent_page.locator("#demo-consent-reject").click()
+        consent_page.wait_for_load_state("domcontentloaded")
+        assert consent_page.locator("#sc-demo-ga4").count()==0
+        consent_page.close()
         page=context.new_page()
         page.set_default_timeout(9000)
         page.on("pageerror",lambda err: failures.append(str(err)))
@@ -196,7 +216,7 @@ def main():
         assert page.locator("#results table").count()==3
         assert page.locator(".decision-priority").count()==1
         page.locator("[data-case=demanda]").click()
-        assert page.locator("#results svg").count()==1
+        assert page.locator("#results .viz svg").count()==1
         assert page.locator(".quantile").count()==4
         page.locator("#forecast-day").evaluate("(el) => { el.value = 7; el.dispatchEvent(new Event(\'input\', {bubbles:true})); }")
         assert page.locator("#forecast-day-label").inner_text()=="D+7"

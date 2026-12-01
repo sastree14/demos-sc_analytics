@@ -73,11 +73,12 @@ def main():
             assert page.locator(".j-challenge").count()==16
             assert page.locator(".j-steps").count()==0
             assert page.locator(".j-challenge .j-icon svg").count()==16
+            assert page.locator(".j-group").count()>=3
             links=page.locator(".j-challenge").evaluate_all("(els)=>els.map(e=>e.href)")
             for url in links:
                 page.goto(url)
                 page.locator(".j-metric").first.wait_for()
-                assert page.locator(".j-control input").count()==2
+                assert page.locator(".j-control input").count()==(3 if "SC01-P07" in url else 2)
                 assert page.locator(".j-metric").count()==2
                 assert page.locator("#preset").count()==1
                 page.locator("#preset").click()

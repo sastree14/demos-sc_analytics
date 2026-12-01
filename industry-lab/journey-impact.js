@@ -40,4 +40,8 @@ const assumptions=[
  L("1.000 documentos · 1 minuto por documento elegible · 28 €/hora","1.000 documents · 1 minut per document elegible · 28 €/hora","1,000 documents · 1 minute per eligible document · €28/hour")
 ];
 assumptions.forEach((v,i)=>LOG_MODELS["journeyLog"+i].assumptions=v);
+// The exception cost is a real editable assumption, not a hard-coded display value.
+LOG_MODELS.journeyLog0.inputs.push(f("c",L("Coste por incidencia pendiente","Cost per incidència pendent","Cost per pending exception"),5,150,5,45,money));
+LOG_MODELS.journeyLog0.run=(a,b,c=45)=>[m("pending",Math.max(0,a-b*6)),m("cost",Math.max(0,a-b*6)*c,money)];
+LOG_MODELS.journeyLog0.assumptions=L("6 horas de revisión disponibles al día","6 hores de revisió disponibles al dia","6 review hours available per day");
 LOG_MODELS.journeyRoute.assumptions=L("6 paradas sintéticas · 8 minutos por descarga · 1,35 €/km · 95 € por entrega no servida","6 parades sintètiques · 8 minuts per descàrrega · 1,35 €/km · 95 € per lliurament no servit","6 synthetic stops · 8 minutes per delivery · €1.35/km · €95 per unserved delivery");

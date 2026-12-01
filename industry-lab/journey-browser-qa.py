@@ -24,6 +24,7 @@ try:
             assert len(links)==16 and len(set(links))==16,(n,len(links))
             assert page.locator(".j-steps").count()==0
             assert page.locator(".j-challenge .j-icon svg").count()==16
+            assert page.locator(".j-group").count()>=3
             page.locator("#open-expert").click()
             assert page.locator("#expert-dialog").evaluate("(e)=>e.open")
             assert page.locator(".j-expert-list a").count()==16
@@ -31,7 +32,9 @@ try:
             for href in links:
                 page.goto(base+href,wait_until="domcontentloaded")
                 page.locator("#metrics .j-metric").first.wait_for()
-                assert page.locator(".j-control input").count()==2,href
+                assert page.locator(".j-control input").count()==(3 if "SC01-P07" in href else 2),href
+                assert page.locator(".j-context").is_visible() and page.locator(".j-chart-help").is_visible()
+                assert page.locator(".j-reading").count()==2
                 assert page.locator(".j-simulator .j-guide").count()==1
                 assert page.locator(".j-back").is_visible() and page.locator(".j-breadcrumb-next").is_visible()
                 before=page.locator("#metrics").inner_text()

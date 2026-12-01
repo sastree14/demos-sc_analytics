@@ -26,3 +26,16 @@ L("De 1.000 documentos, los elegibles requieren 1 minuto; el resto usa tiempo ma
 ];
 export function modelMechanism(model,lang,formula,extra){const m=/Advanced(\d+)$/.exec(model),l=/^journeyLog(\d+)$/.exec(model);if(m)return advanced[+m[1]]?.[lang]||"";if(l)return logs[+l[1]]?.[lang]||"";if(model==="journeyRoute")return L("Se elige un recorrido factible entre seis paradas con límites de carga y turno. Coste = km × 1,35 € + entregas pendientes × 95 €; no incluye todos los costes de ruta.","Es tria una ruta factible entre sis parades amb límits de càrrega i torn. Cost = km × 1,35 € + pendents × 95 €.","Choose a feasible route among six stops within load and shift limits. Cost = km × €1.35 + unserved deliveries × €95.")[lang];return typeof formula==="string"&&formula?formula:extra||"";}
 export function modelLimits(model,lang,limits,extra){if(model==="journeyLog0")return L("El refuerzo y la efectividad son hipótesis, no rendimientos demostrados. No se modelizan diferencias de severidad, horarios de llegada ni resolución individual.","Reforç i efectivitat són hipòtesis. No es modelitzen severitats, hores d’arribada ni resolució individual.","Capacity uplift and effectiveness are assumptions. Individual severity, arrival times and resolution are not modelled.")[lang];return extra||(typeof limits==="string"?limits:"")||L("No se incluyen todos los costes, restricciones ni efectos indirectos de una empresa real.","No s’inclouen tots els costos, restriccions ni efectes indirectes.","Not all costs, constraints or indirect effects of a real business are included.")[lang];}
+
+export function mechanismPoints(model,lang,mechanism){
+ const tower=[
+ L("Capacidad diaria: 6 horas × revisiones por hora.","Capacitat diària: 6 hores × revisions per hora.","Daily capacity: 6 hours × reviews per hour."),
+ L("Incidencias revisadas: hasta el máximo que permite la capacidad disponible.","Incidències revisades: fins al màxim que permet la capacitat disponible.","Reviewed exceptions: up to the available capacity."),
+ L("Incidencias pendientes: recibidas − revisadas.","Incidències pendents: rebudes − revisades.","Outstanding exceptions: received − reviewed."),
+ L("Coste operativo: equipo + refuerzo de capacidad.","Cost operatiu: equip + reforç de capacitat.","Operating cost: team + extra capacity."),
+ L("Impacto esperado: pendientes × impacto unitario + revisadas × impacto unitario × riesgo residual.","Impacte esperat: pendents × impacte unitari + revisades × impacte unitari × risc residual.","Expected impact: outstanding × unit impact + reviewed × unit impact × residual risk."),
+ L("Coste total: coste operativo + impacto esperado.","Cost total: cost operatiu + impacte esperat.","Total cost: operating cost + expected impact.")
+ ];
+ if(model==="journeyLog0")return tower.map(x=>x[lang]||x.es);
+ return String(mechanism||"").split(/(?<=[.!?])\s+(?=[\p{Lu}¿¡\d])|;\s+|\n+/u).map(x=>x.trim()).filter(Boolean);
+}

@@ -42,6 +42,10 @@ try:
                 assert page.locator(".j-source-list li").count()==3
                 assert page.locator(".j-control-meaning").count()==page.locator(".j-control input").count()
                 assert page.locator(".j-assumption-story").is_visible()
+                if page.locator(".j-model-rule").count():
+                    assert page.locator(".j-mechanism-points li").count()>=1
+                if "SC01-P07" in href:
+                    assert page.locator(".j-mechanism-points li").count()==6
                 assert page.locator(".j-control-origin,.j-model-limit,.j-origin-example,.j-assumption-cards article p").count()==0
                 assert page.locator(".j-simulator .j-guide").count()==1
                 assert page.locator(".j-result-main").count()==2

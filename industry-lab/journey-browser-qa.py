@@ -38,7 +38,9 @@ try:
                 assert page.locator(".j-story").is_visible()
                 assert page.locator(".j-control-hint").count()==page.locator(".j-control input").count()
                 assert page.locator(".j-causal").count()==2
-                assert page.locator(".j-provenance").count()==1
+                assert page.locator(".j-provenance").count()==0
+                assert page.locator(".j-source-list li").count()==3
+                assert page.locator(".j-control-meaning").count()==page.locator(".j-control input").count()
                 assert page.locator(".j-assumption-story").is_visible()
                 assert page.locator(".j-control-origin,.j-model-limit,.j-origin-example,.j-assumption-cards article p").count()==0
                 assert page.locator(".j-simulator .j-guide").count()==1

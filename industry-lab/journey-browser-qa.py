@@ -22,6 +22,8 @@ try:
             page.locator(".j-challenge").first.wait_for()
             links=page.locator(".j-challenge").evaluate_all("(els)=>els.map(e=>e.getAttribute('href'))")
             assert len(links)==16 and len(set(links))==16,(n,len(links))
+            assert page.locator(".j-steps").count()==0
+            assert page.locator(".j-challenge .j-icon svg").count()==16
             page.locator("#open-expert").click()
             assert page.locator("#expert-dialog").evaluate("(e)=>e.open")
             assert page.locator(".j-expert-list a").count()==16
@@ -30,6 +32,8 @@ try:
                 page.goto(base+href,wait_until="domcontentloaded")
                 page.locator("#metrics .j-metric").first.wait_for()
                 assert page.locator(".j-control input").count()==2,href
+                assert page.locator(".j-simulator .j-guide").count()==1
+                assert page.locator(".j-back").is_visible() and page.locator(".j-breadcrumb-next").is_visible()
                 before=page.locator("#metrics").inner_text()
                 assert "NaN" not in before and "undefined" not in before,href
                 if page.locator("#preset").count():

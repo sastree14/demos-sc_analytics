@@ -67,11 +67,12 @@ def main():
         assert page.locator("#capabilities").is_hidden(),"Capability view should start hidden"
         page.locator("#tab-capabilities").click()
         assert page.locator("#capability-grid article").count()==7
-        # New independent overview and guided simulation routes, all 108 cases.
+        # New independent overview and guided simulation routes, all 288 cases.
         for sector in SECTORS:
             page.goto(base+sector.lower()+"/overview/?lang=es")
-            assert page.locator(".j-challenge").count()==6
-            assert page.locator(".j-steps .current").inner_text().startswith("01")
+            assert page.locator(".j-challenge").count()==16
+            assert page.locator(".j-steps").count()==0
+            assert page.locator(".j-challenge .j-icon svg").count()==16
             links=page.locator(".j-challenge").evaluate_all("(els)=>els.map(e=>e.href)")
             for url in links:
                 page.goto(url)

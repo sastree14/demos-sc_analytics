@@ -7,6 +7,8 @@ c:L("Impacto económico adicional esperado por dejar una incidencia pendiente, n
 };
 export function inputOrigin(model,d,lang){
  if(model==="journeyLog0"&&tower[d.key])return tower[d.key][lang];
+ if(model==="journeyLog0"&&d.key==="d")return L("Fracción del impacto esperado que evita revisar a tiempo. 80 % es un supuesto; queda un 20 % de riesgo. Se mediría comparando incidencias similares controlando severidad.","Fracció d’impacte evitat amb revisió a temps. 80 % és un supòsit; resta un 20 %.","Share of expected impact avoided by timely review. 80% is assumed; 20% remains.")[lang];
+ if(model==="journeyLog0"&&d.key==="e")return L("Coste diario por cada revisión/hora adicional por encima de seis. 25 € es una hipótesis de refuerzo o automatización amortizada, no un precio observado.","Cost diari per cada revisió/hora addicional per sobre de sis. 25 € és un supòsit, no un preu observat.","Daily cost for each additional review/hour above six. €25 is an assumed staffing or amortised automation cost, not an observed price.")[lang];
  const key=d.key.toLowerCase(),label=(d.label?.es||"").toLowerCase(),s=key+" "+label;
  let note;
  if(/probab|riesgo|risk|probability|chance|failure rate/.test(s))note=L("Probabilidad o frecuencia supuesta. En un proyecto real se estimaría con la proporción de eventos observados y su exposición; no es una certeza.","Probabilitat o freqüència suposada. En un projecte real s’estimaria amb la proporció d’esdeveniments observats i l’exposició; no és una certesa.","Assumed probability or frequency. In a real project, estimate it using observed events and exposure; it is not a certainty.");

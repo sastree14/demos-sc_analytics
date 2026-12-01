@@ -1,3 +1,4 @@
+import {fullTower} from "./tower-economics.js";
 import {solveRoute} from "./route.js";
 // Commercial microsimulations: synthetic, transparent, not calibrated business forecasts.
 const L=(es,ca,en)=>({es,ca,en});
@@ -42,6 +43,7 @@ const assumptions=[
 assumptions.forEach((v,i)=>LOG_MODELS["journeyLog"+i].assumptions=v);
 // The exception cost is a real editable assumption, not a hard-coded display value.
 LOG_MODELS.journeyLog0.inputs.push(f("c",L("Coste por incidencia pendiente","Cost per incidència pendent","Cost per pending exception"),5,150,5,45,money));
-LOG_MODELS.journeyLog0.run=(a,b,c=45)=>[m("pending",Math.max(0,a-b*6)),m("cost",Math.max(0,a-b*6)*c,money)];
-LOG_MODELS.journeyLog0.assumptions=L("6 horas de revisión disponibles al día","6 hores de revisió disponibles al dia","6 review hours available per day");
+LOG_MODELS.journeyLog0.inputs.push(f("d",L("Impacto evitable al revisar a tiempo (%)","Impacte evitable en revisar a temps (%)","Impact avoidable by timely review (%)"),0,100,5,80,pct),f("e",L("Coste diario por cada revisión/h adicional","Cost diari per cada revisió/h addicional","Daily cost per additional review/hour"),0,100,5,25,money));
+LOG_MODELS.journeyLog0.run=(a,b,c=45,d=80,e=25)=>{const x=fullTower(a,b,c,d,e);return [m("pending",x.pending),m("cost",x.outstandingRisk,money),m("totalCost",x.total,money)];};
+LOG_MODELS.journeyLog0.assumptions=L("6 horas de equipo al día · 30 €/hora de equipo · capacidad inicial de 6 revisiones/hora","6 hores d’equip al dia · 30 €/hora d’equip · capacitat inicial de 6 revisions/hora","6 team-hours/day · €30/team-hour · initial capacity of 6 reviews/hour");
 LOG_MODELS.journeyRoute.assumptions=L("6 paradas sintéticas · 8 minutos por descarga · 1,35 €/km · 95 € por entrega no servida","6 parades sintètiques · 8 minuts per descàrrega · 1,35 €/km · 95 € per lliurament no servit","6 synthetic stops · 8 minutes per delivery · €1.35/km · €95 per unserved delivery");

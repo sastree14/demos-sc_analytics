@@ -78,7 +78,7 @@ def main():
             for url in links:
                 page.goto(url)
                 page.locator(".j-metric").first.wait_for()
-                assert page.locator(".j-control input").count()==(3 if "SC01-P07" in url else 2)
+                assert page.locator(".j-control input").count()==(5 if "SC01-P07" in url else 2)
                 assert page.locator(".j-metric").count()==2
                 assert page.locator("#preset").count()==1
                 page.locator("#preset").click()

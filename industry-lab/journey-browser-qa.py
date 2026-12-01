@@ -32,7 +32,7 @@ try:
             for href in links:
                 page.goto(base+href,wait_until="domcontentloaded")
                 page.locator("#metrics .j-metric").first.wait_for()
-                assert page.locator(".j-control input").count()==(3 if "SC01-P07" in href else 2),href
+                assert page.locator(".j-control input").count()==(5 if "SC01-P07" in href else 2),href
                 assert page.locator(".j-context").is_visible() and page.locator(".j-chart-help").is_visible()
                 assert page.locator(".j-reading").count()==2
                 assert page.locator(".j-story").is_visible()

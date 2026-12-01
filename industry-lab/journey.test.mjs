@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import {metricChanges,scenarioStory} from "./journey-story.js";
 import {towerEconomics,inputOrigin} from "./journey-provenance.js";
 import {fullTower} from "./tower-economics.js";
+import {modelMechanism} from "./journey-assumptions.js";
 import {INDUSTRY_CATALOG} from "./catalog.js";
 import {EXTRA_CASES} from "./sector-expanded.js";
 import {LOG_ROUTES,LOG_CASES,LOG_MODELS,direction} from "./journey-impact.js";
@@ -38,3 +39,6 @@ assert.ok(inputOrigin("journeyLog0",sample.inputs[2],"es").includes("valoración
 assert.ok(Math.abs(fullTower(45,6,45,80,25).total-909)<1e-8);
 assert.ok(Math.abs(fullTower(45,8,45,80,25).total-635)<1e-8);
 assert.equal(fullTower(45,6,45,0,25).total,2205);
+
+assert.ok(modelMechanism("sc02Advanced8","es","","").includes("500"));
+for(let i=0;i<10;i++)for(const lang of ["es","ca","en"]){assert.ok(modelMechanism("sc02Advanced"+i,lang,"",""));assert.ok(modelMechanism("journeyLog"+i,lang,"",""));}

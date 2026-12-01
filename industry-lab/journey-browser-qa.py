@@ -39,6 +39,7 @@ try:
                 assert page.locator(".j-control-hint").count()==page.locator(".j-control input").count()
                 assert page.locator(".j-causal").count()==2
                 assert page.locator(".j-provenance").count()==1
+                assert page.locator(".j-assumption-story").is_visible()
                 assert page.locator(".j-control-origin").count()==page.locator(".j-control input").count()
                 assert page.locator(".j-simulator .j-guide").count()==1
                 assert page.locator(".j-result-main").count()==2
@@ -61,6 +62,10 @@ try:
             selector=".workspace>aside" if n==1 else ".sidebar"
             assert not page.locator(selector).is_visible(),n
             assert page.locator(".exec-bullets").first.is_visible(),n
+            cards=page.locator(".decision-options>article" if n==1 else ".sx-options>article")
+            assert cards.count()>=3,n
+            page.wait_for_function("() => Array.from(document.querySelectorAll('.decision-options>article,.sx-options>article')).some(e=>getComputedStyle(e).backgroundColor==='rgb(233, 241, 251)')")
+            assert len(set(cards.evaluate_all("(els)=>els.map(e=>getComputedStyle(e).backgroundColor)")))==3,n
         assert not errors,errors[:10]
         print(f"Verified {checked} case journeys and 18 isolated advanced views")
         browser.close()

@@ -35,6 +35,9 @@ try:
                 assert page.locator(".j-control input").count()==(3 if "SC01-P07" in href else 2),href
                 assert page.locator(".j-context").is_visible() and page.locator(".j-chart-help").is_visible()
                 assert page.locator(".j-reading").count()==2
+                assert page.locator(".j-story").is_visible()
+                assert page.locator(".j-control-hint").count()==page.locator(".j-control input").count()
+                assert page.locator(".j-causal").count()==2
                 assert page.locator(".j-simulator .j-guide").count()==1
                 assert page.locator(".j-result-main").count()==2
                 assert page.locator(".j-chart-help .legend-gain").count()==1

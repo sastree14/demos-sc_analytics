@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import {metricChanges,scenarioStory} from "./journey-story.js";
 import {INDUSTRY_CATALOG} from "./catalog.js";
 import {EXTRA_CASES} from "./sector-expanded.js";
 import {LOG_ROUTES,LOG_CASES,LOG_MODELS,direction} from "./journey-impact.js";
@@ -20,3 +21,9 @@ assert.equal(direction("cost"),-1);
 assert.equal(direction("profit"),1);
 assert.equal(direction("delta"),0);
 console.log("18 sectors, 288 unique routes within sectors; synthetic logistics models and polarity checks passed");
+
+const sample=LOG_MODELS.journeyLog0,base={a:45,b:6,c:45},scenario={a:45,b:5,c:60},calc=v=>({metrics:sample.run(v.a,v.b,v.c)});
+const changes=metricChanges(sample.inputs,base,scenario,calc(base),calc(scenario),calc);
+assert.equal(changes.length,2);
+assert.equal(changes.reduce((n,x)=>n+x.after[1].value-x.before[1].value,0),calc(scenario).metrics[1].value-calc(base).metrics[1].value);
+assert.ok(scenarioStory("journeyLog0","es","").includes("seis horas"));

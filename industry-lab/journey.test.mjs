@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import {metricChanges,scenarioStory} from "./journey-story.js";
+import {towerEconomics,inputOrigin} from "./journey-provenance.js";
 import {INDUSTRY_CATALOG} from "./catalog.js";
 import {EXTRA_CASES} from "./sector-expanded.js";
 import {LOG_ROUTES,LOG_CASES,LOG_MODELS,direction} from "./journey-impact.js";
@@ -27,3 +28,8 @@ const changes=metricChanges(sample.inputs,base,scenario,calc(base),calc(scenario
 assert.equal(changes.length,2);
 assert.equal(changes.reduce((n,x)=>n+x.after[1].value-x.before[1].value,0),calc(scenario).metrics[1].value-calc(base).metrics[1].value);
 assert.ok(scenarioStory("journeyLog0","es","").includes("seis horas"));
+
+assert.deepEqual(towerEconomics(45,6,45),{capacity:36,covered:36,pending:9,exposure:405});
+assert.deepEqual(towerEconomics(45,6,100),{capacity:36,covered:36,pending:9,exposure:900});
+assert.equal(towerEconomics(45,8,45).exposure,0);
+assert.ok(inputOrigin("journeyLog0",sample.inputs[2],"es").includes("valoración"));

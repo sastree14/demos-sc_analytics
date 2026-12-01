@@ -54,6 +54,9 @@ jobs:
           node industry-lab/final-sectors.test.mjs
           node industry-lab/expanded.test.mjs
           node --check industry-lab/journey.js
+          node --check industry-lab/sector-executive.js
+          node --check industry-lab/sc01/logistics.js
+          node --check industry-lab/executive-compact.js
           node industry-lab/journey.test.mjs
       - name: Exercise all 32 cases in Chrome
         run: |

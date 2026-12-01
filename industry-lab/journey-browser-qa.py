@@ -50,6 +50,7 @@ try:
             assert "/try/" in back, (n,back)
             selector=".workspace>aside" if n==1 else ".sidebar"
             assert not page.locator(selector).is_visible(),n
+            assert page.locator(".exec-bullets").first.is_visible(),n
         assert not errors,errors[:10]
         print(f"Verified {checked} case journeys and 18 isolated advanced views")
         browser.close()

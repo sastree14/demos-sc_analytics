@@ -391,3 +391,5 @@ bindSolutionJump(document.querySelector(".solution-jump"));document.querySelecto
 $("mobile-tools").onchange=e=>select(e.target.value,true);initAgent();const picker=$("role-picker");Object.entries(profiles).forEach(([id,p])=>{const o=document.createElement("option");o.value=id;o.textContent=p[0];picker.append(o);});document.querySelector(".end").insertAdjacentHTML("beforeend",closeLinks("es"));picker.onchange=()=>{profile=picker.value;updateProfile();select(profiles[profile][3],true);};updateProfile();select(query.get("reto")||profiles[profile][3]);
 
 window.addEventListener("pageshow",e=>{if(e.persisted)location.reload();});
+
+const journeyBack=document.createElement("a");journeyBack.className="nav-industries";journeyBack.href="./overview/?lang=es";journeyBack.textContent="Vista sencilla";document.querySelector(".top nav").prepend(journeyBack);

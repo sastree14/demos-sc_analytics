@@ -67,6 +67,26 @@ def main():
         assert page.locator("#capabilities").is_hidden(),"Capability view should start hidden"
         page.locator("#tab-capabilities").click()
         assert page.locator("#capability-grid article").count()==7
+        # New independent overview and guided simulation routes, all 108 cases.
+        for sector in SECTORS:
+            page.goto(base+sector.lower()+"/overview/?lang=es")
+            assert page.locator(".j-challenge").count()==6
+            assert page.locator(".j-steps .current").inner_text().startswith("01")
+            links=page.locator(".j-challenge").evaluate_all("(els)=>els.map(e=>e.href)")
+            for url in links:
+                page.goto(url)
+                page.locator(".j-metric").first.wait_for()
+                assert page.locator(".j-control input").count()==2
+                assert page.locator(".j-metric").count()==2
+                assert "NaN" not in page.locator("#metrics").inner_text()
+                page.locator("#control-0").evaluate("(el)=>{el.value=el.value===el.max?el.min:el.max;el.dispatchEvent(new Event('input',{bubbles:true}));}")
+                assert "NaN" not in page.locator("#metrics").inner_text()
+                assert page.locator(".j-next a").get_attribute("href")
+                page.locator("#reset").click()
+            page.set_viewport_size({"width":390,"height":844})
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+2"), sector
+            page.set_viewport_size({"width":1366,"height":850})
+            print("PASS JOURNEY",sector,flush=True)
         for sector in SECTORS:
             page.goto(base+("experience.html?sector=SC01" if sector=="SC01" else f"{sector.lower()}/"),wait_until="networkidle")
             page.get_by_role("button",name="English",exact=True).click()

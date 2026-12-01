@@ -56,7 +56,7 @@ const requestLabel={es:"Solicitar una demostración",ca:"Demanar una demostraci�
 const upcoming={es:"Presentación previa bajo solicitud",ca:"Presentació prèvia a petició",en:"Preview on request"};
 function sectorLink(code){
  const available=!onPublicPages || publicSectors.has(code);
- return available ? "./"+code.toLowerCase()+"/?lang="+lang : "https://www.sc-analytics.io/contact?intent=problem&sector="+code;
+ return available ? "./"+code.toLowerCase()+"/overview/?lang="+lang : "https://www.sc-analytics.io/contact?intent=problem&sector="+code;
 }
 function renderIndustries(){
  const strengths=byId('hero-strengths');if(strengths)strengths.replaceChildren(...VALUE_BULLETS[lang].map(t=>{const li=document.createElement('li');li.textContent=t;return li;}));
@@ -70,7 +70,7 @@ function renderIndustries(){
   icon.innerHTML='<svg width="93" height="93" viewBox="0 0 48 48" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" >'+paths+'</svg>';icon.className="industry-icon";codeEl.append(icon);
   const h=document.createElement("h3");h.textContent=cardTitle(item);
   const p=document.createElement("p");p.textContent=SECTOR_TEASERS[code][lang];
-  const status=document.createElement("span");status.className="status"+(pilot?" pilot-status":"");status.textContent=({es:"16 herramientas interactivas",ca:"16 eines interactives",en:"16 interactive tools"})[lang];
+  const status=document.createElement("span");status.className="status"+(pilot?" pilot-status":"");status.textContent=({es:"Explora tus retos empresariales",ca:"Explora els teus reptes empresarials",en:"Explore your business challenges"})[lang];
   const link=document.createElement("a");link.href=sectorLink(code);link.textContent=tr("industryExplore");
   link.href=sectorLink(code);
   if(onPublicPages && !publicSectors.has(code)){status.textContent=upcoming[lang];link.textContent=requestLabel[lang];}

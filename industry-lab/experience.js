@@ -1,3 +1,7 @@
+import {installCaseContext} from "./deep-case-context.js";
+import {modelMechanism,modelLimits} from "./journey-assumptions.js";
+import {inputOrigin} from "./journey-provenance.js";
+import {caseEconomics} from "./case-economics.js";
 import {EXTRA_CASES,EXTRA_COPY} from "./sector-expanded.js";
 import {installExecutive} from "./sector-executive.js";
 import {scenarioBoard} from "./scenarios.js";
@@ -107,6 +111,7 @@ function renderCase(rebuildControls=true){
  if(!result){values=defaultInputs(problem.model,problem.scenario_seed);result=calculate(problem.model,values);lastValues={...values};rebuildControls=true;}
  if(rebuildControls)renderInputs();
  renderResults();renderComparison();
+ const ix=language==="es"?0:language==="ca"?1:2,copy=EXTRA_COPY[problem.model],formula=modelMechanism(problem.model,language,language==="es"?result.formula:"",copy?.method?.[ix]||EXPLANATIONS[problem.model]?.[ix]),limits=modelLimits(problem.model,language,result.limitations,copy?.limits?.[ix]||CONSTRAINTS[problem.model]?.[ix]);installCaseContext($("input-grid"),{title:word("Entiende el escenario","Entén l’escenari","Understand the scenario"),story:caseEconomics(problem.model,language)||description,formula,limits,inputs:MODELS[problem.model].inputs.map(d=>({label:tr(d.label),value:format(lastValues[d.key],d.unit)})),lang:language});
  $("unsaved").hidden=true;
  if(executive)executive.update();
  const contact=new URL("https://www.sc-analytics.io/contact");
@@ -136,7 +141,7 @@ function renderInputs(){
   const hint=document.createElement("div");hint.className="range-labels";
   const left=document.createElement("span");left.textContent=format(input.min,input.unit);
   const right=document.createElement("span");right.textContent=format(input.max,input.unit);
-  hint.append(left,right);wrap.append(top,slider,hint);container.append(wrap);
+  hint.append(left,right);const meaning=document.createElement("details");meaning.className="deep-control-origin";const summary=document.createElement("summary");summary.textContent=word("Qué significa este valor","Què significa aquest valor","What this value means");const p=document.createElement("p");p.textContent=inputOrigin(problem.model,input,language);meaning.append(summary,p);wrap.append(top,slider,hint,meaning);container.append(wrap);
  }
 }
 function metricCard(m){

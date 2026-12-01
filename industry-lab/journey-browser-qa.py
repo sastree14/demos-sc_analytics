@@ -64,6 +64,7 @@ try:
             assert page.locator(".exec-bullets").first.is_visible(),n
             cards=page.locator(".decision-options>article" if n==1 else ".sx-options>article")
             assert cards.count()>=3,n
+            assert page.locator(".deep-case-context").is_visible(),n
             page.wait_for_function("() => Array.from(document.querySelectorAll('.decision-options>article,.sx-options>article')).some(e=>getComputedStyle(e).backgroundColor==='rgb(233, 241, 251)')")
             assert len(set(cards.evaluate_all("(els)=>els.map(e=>getComputedStyle(e).backgroundColor)")))==3,n
         assert not errors,errors[:10]

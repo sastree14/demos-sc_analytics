@@ -3,6 +3,8 @@ import {metricChanges,scenarioStory} from "./journey-story.js";
 import {towerEconomics,inputOrigin} from "./journey-provenance.js";
 import {fullTower} from "./tower-economics.js";
 import {modelMechanism} from "./journey-assumptions.js";
+import {caseEconomics} from "./case-economics.js";
+import {MODELS,calculate,defaultInputs} from "./models.js";
 import {INDUSTRY_CATALOG} from "./catalog.js";
 import {EXTRA_CASES} from "./sector-expanded.js";
 import {LOG_ROUTES,LOG_CASES,LOG_MODELS,direction} from "./journey-impact.js";
@@ -42,3 +44,17 @@ assert.equal(fullTower(45,6,45,0,25).total,2205);
 
 assert.ok(modelMechanism("sc02Advanced8","es","","").includes("500"));
 for(let i=0;i<10;i++)for(const lang of ["es","ca","en"]){assert.ok(modelMechanism("sc02Advanced"+i,lang,"",""));assert.ok(modelMechanism("journeyLog"+i,lang,"",""));}
+
+let mechanisms=0;
+for(const s of INDUSTRY_CATALOG.sectors){
+ for(const p of [...s.pain_points,...(s.code==="SC01"?LOG_CASES:EXTRA_CASES[s.code])]){
+  const key=p.id==="SC01-P03"?"journeyRoute":p.model,d=LOG_MODELS[key]||MODELS[key];assert.ok(d,p.id);
+  const values=LOG_MODELS[key]?Object.fromEntries(d.inputs.map(x=>[x.key,x.value])):defaultInputs(key,p.scenario_seed);
+  const result=LOG_MODELS[key]?{metrics:LOG_MODELS[key].run(values.a,values.b,values.c,values.d,values.e)}:calculate(key,values);
+  assert.ok(result.metrics.every(m=>Number.isFinite(m.value)),p.id);
+  assert.ok(modelMechanism(key,"es",result.formula,""),"Missing mechanism "+p.id+" "+key);
+  mechanisms++;
+ }
+}
+assert.equal(mechanisms,288);
+console.log("Checked baseline calculations and actual mechanism coverage for 288 journeys.");

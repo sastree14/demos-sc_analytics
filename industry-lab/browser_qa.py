@@ -72,7 +72,7 @@ def main():
             page.goto(base+sector.lower()+"/overview/?lang=es")
             assert page.locator(".j-challenge").count()==16
             assert page.locator(".j-steps").count()==0
-            assert page.locator(".j-challenge .j-icon svg").count()==16
+            assert page.locator(".j-challenge .j-challenge-number").all_text_contents()==[str(n).zfill(2) for n in range(1,17)]
             assert page.locator(".j-group").count()>=3
             links=page.locator(".j-challenge").evaluate_all("(els)=>els.map(e=>e.href)")
             for url in links:

@@ -23,7 +23,7 @@ try:
             links=page.locator(".j-challenge").evaluate_all("(els)=>els.map(e=>e.getAttribute('href'))")
             assert len(links)==16 and len(set(links))==16,(n,len(links))
             assert page.locator(".j-steps").count()==0
-            assert page.locator(".j-challenge .j-icon svg").count()==16
+            assert page.locator(".j-challenge .j-challenge-number").all_text_contents()==[str(n).zfill(2) for n in range(1,17)]
             assert page.locator(".j-group").count()>=3
             page.locator("#open-expert").click()
             assert page.locator("#expert-dialog").evaluate("(e)=>e.open")
@@ -36,6 +36,8 @@ try:
                 assert page.locator(".j-context").is_visible() and page.locator(".j-chart-help").is_visible()
                 assert page.locator(".j-reading").count()==2
                 assert page.locator(".j-simulator .j-guide").count()==1
+                assert page.locator(".j-result-main").count()==2
+                assert page.locator(".j-chart-help .legend-gain").count()==1
                 assert page.locator(".j-back").is_visible() and page.locator(".j-breadcrumb-next").is_visible()
                 before=page.locator("#metrics").inner_text()
                 assert "NaN" not in before and "undefined" not in before,href

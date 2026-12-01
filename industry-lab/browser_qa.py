@@ -78,6 +78,8 @@ def main():
                 page.locator(".j-metric").first.wait_for()
                 assert page.locator(".j-control input").count()==2
                 assert page.locator(".j-metric").count()==2
+                assert page.locator("#preset").count()==1
+                page.locator("#preset").click()
                 assert "NaN" not in page.locator("#metrics").inner_text()
                 page.locator("#control-0").evaluate("(el)=>{el.value=el.value===el.max?el.min:el.max;el.dispatchEvent(new Event('input',{bubbles:true}));}")
                 assert "NaN" not in page.locator("#metrics").inner_text()

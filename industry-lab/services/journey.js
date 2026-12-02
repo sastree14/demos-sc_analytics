@@ -17,4 +17,4 @@ if(s&&entry){
  defaults.forEach((v,i)=>document.getElementById("v"+i).addEventListener("input",updateLabels));
  document.getElementById("apply").addEventListener("click",apply);document.getElementById("reset").addEventListener("click",()=>{defaults.forEach((v,i)=>document.getElementById("v"+i).value=v);apply();});
  apply();layer(Number(q.get("layer")||1));
-}else{root.innerHTML='<section class="service-panel"><h1>Selecciona un servicio</h1><a href="../">Volver a todas las experiencias</a></section>';}
+}else{root.innerHTML='<section class="service-panel"><h1>Selecciona un servicio</h1><a href="../?tab=services">Volver a todos los servicios</a></section>';}

@@ -75,11 +75,19 @@ function makeCard(item,i,isService){
  entry.append(visual,h,p,status);if(available){const action=document.createElement("span");action.className="release-action";action.textContent=tr("open")+" →";entry.append(action);}
  card.append(entry);return card;
 }
+const earlyCopy={"es":{"tag":"ACCESO ANTICIPADO","title":"Solicita una demo privada","desc":"¿Te interesa alguna industria o servicio antes de su lanzamiento? Te enseñamos las experiencias personalmente y exploramos tu caso, sin compromiso.","contact":"Solicitar una demo privada","email":"Escríbenos por email","subject":"SC-Analytics | Solicitud de demostración privada","body":"Hola,\n\nMe gustaría conocer una demostración privada de SC-Analytics.\n\nIndustria o servicio de interés: \nEmpresa: \n\nGracias."},"ca":{"tag":"ACCÉS ANTICIPAT","title":"Demana una demo privada","desc":"T’interessa alguna indústria o servei abans del llançament? T’ensenyem les experiències personalment i explorem el teu cas, sense compromís.","contact":"Demanar una demo privada","email":"Escriu-nos per correu","subject":"SC-Analytics | Sol·licitud de demostració privada","body":"Hola,\n\nM’agradaria conèixer una demostració privada de SC-Analytics.\n\nIndústria o servei d’interès: \nEmpresa: \n\nGràcies."},"en":{"tag":"EARLY ACCESS","title":"Request a private demo","desc":"Interested in an industry or service before its launch? We can walk you through the experience and explore your business needs, with no commitment.","contact":"Request a private demo","email":"Email us directly","subject":"SC-Analytics | Private demo request","body":"Hello,\n\nI would like to explore a private SC-Analytics demo.\n\nIndustry or service of interest: \nCompany: \n\nThank you."}};
 function releaseSummary(id){
  const node=byId(id);if(!node)return;node.replaceChildren();
  if(!onPublicPages){node.textContent=({es:"Acceso comercial · Experiencias completas.",ca:"Accés comercial · Experiències completes.",en:"Commercial access · Full experiences."})[lang];return;}
- node.append(({es:"¿Quieres conocer una experiencia antes de su lanzamiento? ",ca:"Vols conèixer una experiència abans del llançament? ",en:"Want to explore an experience before launch? "})[lang]);
- const a=document.createElement("a");a.href="https://www.sc-analytics.io/contact?intent=opportunity";a.textContent=({es:"Solicita una demostración privada, sin compromiso.",ca:"Demana una demostració privada, sense compromís.",en:"Request a private walkthrough, with no commitment."})[lang];node.append(a);
+ const c=earlyCopy[lang]||earlyCopy.es;node.className="release-summary early-access";node.setAttribute("aria-label",c.tag);
+ const block=document.createElement("div");block.className="early-copy";
+ const tag=document.createElement("span");tag.className="early-kicker";tag.textContent=c.tag;
+ const title=document.createElement("h3");title.textContent=c.title;
+ const desc=document.createElement("p");desc.textContent=c.desc;block.append(tag,title,desc);
+ const actions=document.createElement("div");actions.className="early-actions";
+ const contact=document.createElement("a");contact.className="early-primary";contact.href="https://www.sc-analytics.io/contact?intent=opportunity";contact.textContent=c.contact+" →";
+ const email=document.createElement("a");email.className="early-email";email.href="mailto:arnau.sastre@sc-analytics.io?subject="+encodeURIComponent(c.subject)+"&body="+encodeURIComponent(c.body);email.textContent=c.email;
+ actions.append(contact,email);node.append(block,actions);
 }
 function renderIndustries(){byId("industry-grid").replaceChildren(...industries.map((x,i)=>makeCard(x,i,false)));releaseSummary("release-summary");}
 function renderCapabilities(){byId("capability-grid").replaceChildren(...capabilities.map((x,i)=>makeCard(x,i,true)));releaseSummary("service-release-summary");}

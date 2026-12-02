@@ -1,1 +1,0 @@
-const style=document.createElement("link");style.rel="stylesheet";style.href=new URL("./deep-presentation.css?v=20261201b",import.meta.url).href;document.head.append(style);

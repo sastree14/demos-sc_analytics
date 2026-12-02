@@ -50,10 +50,11 @@ function applyLanguage(next){
 
  try{sessionStorage.setItem("scLabLocale",lang);}catch(_){}
 }
-const onPublicPages=location.hostname==="sastree14.github.io" || !new URLSearchParams(location.search).has("review");
-let publicSectors=new Set(Array.from({length:18},(_,i)=>"SC"+String(i+1).padStart(2,"0")));
-const requestLabel={es:"Solicitar una demostración",ca:"Demanar una demostració",en:"Request a walkthrough"};
-const upcoming={es:"Presentación previa bajo solicitud",ca:"Presentació prèvia a petició",en:"Preview on request"};
+for(const [l,copy] of Object.entries({es:["Servicios","Solicitar acceso anticipado","Descubre cómo abordamos los retos de 18 industrias. Iremos abriendo las experiencias de forma progresiva."],ca:["Serveis","Demanar accés anticipat","Descobreix com abordem els reptes de 18 indústries. Obrirem les experiències progressivament."],en:["Services","Request early access","Discover how we approach challenges across 18 industries. Experiences will open progressively."]})){labels[l].publicServices=copy[0];labels[l].earlyRequest=copy[1];labels[l].industriesIntro=copy[2];}
+const onPublicPages=true;
+let publicSectors=new Set();
+const requestLabel={es:"Solicitar acceso anticipado",ca:"Demanar accés anticipat",en:"Request early access"};
+const upcoming={es:"Próximamente",ca:"Properament",en:"Coming soon"};
 function sectorLink(code){
  const available=!onPublicPages || publicSectors.has(code);
  return available ? "./"+code.toLowerCase()+"/overview/?lang="+lang : "https://www.sc-analytics.io/contact?intent=problem&sector="+code;
@@ -61,9 +62,10 @@ function sectorLink(code){
 function renderIndustries(){
  const strengths=byId('hero-strengths');if(strengths)strengths.replaceChildren(...VALUE_BULLETS[lang].map(t=>{const li=document.createElement('li');li.textContent=t;return li;}));
  const grid=byId("industry-grid");grid.replaceChildren();
+ const summary=byId("release-summary");if(summary)summary.textContent=({es:"Las industrias se irán abriendo progresivamente. ¿Quieres conocer la tuya antes del lanzamiento? Solicita una demostración privada, sin compromiso.",ca:"Les indústries s'aniran obrint progressivament. Vols conèixer la teva abans del llançament? Demana una demostració privada, sense compromís.",en:"Industries will open progressively. Want to explore yours before launch? Request a private walkthrough, with no commitment."})[lang];
  industries.forEach(item=>{
   const code=item[0],pilot=code==="SC01";
-  const card=document.createElement("article");card.className="industry-card";
+  const card=document.createElement("article");const available=publicSectors.has(code);card.className="industry-card"+(available?"":" industry-locked");
   const codeEl=document.createElement("span");codeEl.className="code";codeEl.style.display="flex";codeEl.style.alignItems="center";codeEl.style.gap="13px";
   const n=Number(code.slice(2))-1, tone=["#537d8c","#7386a3","#9a7256","#718a56","#6a80a6","#b07871","#b19162","#987caf","#5d8991","#9d815e","#719384","#637eaa","#8176aa","#7b967e","#687db3","#a18065","#558e8a","#a67b96"][n], paths=["<rect x=\"5\" y=\"13\" width=\"23\" height=\"20\" rx=\"3\"/><path d=\"M28 21h8l7 8v4H28\"/><circle cx=\"14\" cy=\"35\" r=\"4\"/><circle cx=\"36\" cy=\"35\" r=\"4\"/>","<path d=\"M5 14 24 5l19 9v20L24 43 5 34Z\"/><path d=\"m5 14 19 10 19-10M24 24v19M14 10l19 10\"/>","<path d=\"M5 41V20l12-8v10l13-10v10h13v19Z\"/><path d=\"M34 22V6h6v16M12 29h5v5h-5zm11 0h5v5h-5zm11 0h5v5h-5z\"/>","<path d=\"M12 6h10v6l4 5v22a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3V17l4-5Z\"/><path d=\"M8 23h18v12H8M32 15h11l-2 26h-7zm-1 0h13M38 15l2-9\"/>","<path d=\"M17 6h14M20 6v14L8 37a3 3 0 0 0 3 5h26a3 3 0 0 0 3-5L28 20V6M14 30h20\"/><circle cx=\"21\" cy=\"35\" r=\"1.5\"/><circle cx=\"28\" cy=\"38\" r=\"1\"/>","<circle cx=\"24\" cy=\"24\" r=\"13\"/><circle cx=\"24\" cy=\"24\" r=\"8\"/><path d=\"M5 7v12m-3-12v7h6V7M5 19v22M43 7v34m0-34c-5 5-6 13 0 17\"/>","<path d=\"M7 40V7h34v33M4 40h40M18 40V28h12v12\"/><path d=\"M13 13h6v5h-6zm16 0h6v5h-6zM13 23h6m10 0h6\"/><path d=\"M21 9h6\"/>","<path d=\"M9 16h30l4 26H5Z\"/><path d=\"M17 18v-6a7 7 0 0 1 14 0v6\"/><path d=\"M16 32h16\"/>","<rect x=\"5\" y=\"10\" width=\"38\" height=\"32\" rx=\"5\"/><path d=\"M18 10V6h12v4M21 16h6v7h7v6h-7v7h-6v-7h-7v-6h7Z\"/>","<path d=\"M6 42h36M14 42V6h4v36M6 13h36L18 6M7 13l11 10 10-10M34 13v16m-3 0h6v5h-6z\"/>","<path d=\"M5 22 24 6l19 16M10 20v22h28V20M19 42V29h10v13\"/><path d=\"M14 24h4m12 0h4\"/>","<path d=\"M5 16 24 6l19 10v4H5ZM4 44h40M7 40h34M10 36h28M13 20v16m11-16v16m11-16v16\"/>","<rect x=\"6\" y=\"15\" width=\"36\" height=\"27\" rx=\"4\"/><path d=\"M18 15v-6h12v6M6 27h36M21 27v5h6v-5\"/>","<path d=\"m9 39 17-17a11 11 0 0 1 14-14l-7 7 4 4 7-7a11 11 0 0 1-14 14L13 43Z\"/><circle cx=\"13\" cy=\"39\" r=\"1\"/>","<rect x=\"5\" y=\"7\" width=\"38\" height=\"29\" rx=\"4\"/><path d=\"M17 42h14M24 36v6M17 15l-6 6 6 6m14-12 6 6-6 6m-4-14-6 16\"/>","<path d=\"m4 18 20-11 20 11-20 11Z\"/><path d=\"M12 23v12c8 7 16 7 24 0V23m8-5v16\"/>","<path d=\"m27 4-17 25h13l-2 15 17-26H25Z\"/>","<path d=\"M6 12h36v9a6 6 0 0 0 0 12v9H6v-9a6 6 0 0 0 0-12Z\"/><path d=\"M27 15v5m0 5v5m0 5v4M13 27h8\"/>"][n];
   const icon=document.createElement("span");icon.setAttribute("aria-hidden","true");icon.style.cssText="display:grid;place-items:center;width:116px;height:116px;border-radius:22px;background:"+tone+"24;box-shadow:inset 0 1px 0 #ffffffc0,0 3px 9px "+tone+"20;color:"+tone;
@@ -74,7 +76,7 @@ function renderIndustries(){
   const link=document.createElement("a");link.href=sectorLink(code);link.textContent=tr("industryExplore");
   link.href=sectorLink(code);
   if(onPublicPages && !publicSectors.has(code)){status.textContent=upcoming[lang];link.textContent=requestLabel[lang];}
- const entry=document.createElement("a");entry.className="industry-entry";entry.href=link.href;entry.setAttribute("aria-label",cardTitle(item)+" · "+link.textContent);card.style.setProperty("--industry-tone",tone);const cta=document.createElement("span");cta.className="industry-cta";cta.textContent="↗";cta.setAttribute("aria-hidden","true");entry.append(codeEl,h,p,cta);card.append(entry);grid.append(card);
+ const entry=document.createElement("a");entry.className="industry-entry";entry.href=link.href;entry.setAttribute("aria-label",cardTitle(item)+" · "+link.textContent);card.style.setProperty("--industry-tone",tone);const cta=document.createElement("span");cta.className="industry-cta";cta.textContent=available?"↗":"🔒";cta.setAttribute("aria-hidden","true");const release=document.createElement("span");release.className="release-status";release.textContent=available?({es:"Disponible",ca:"Disponible",en:"Available"})[lang]:upcoming[lang];const action=document.createElement("span");action.className="release-action";action.textContent=available?tr("industryExplore"):requestLabel[lang];entry.append(codeEl,h,p,release,action,cta);card.append(entry);grid.append(card);
  });
 }
 function renderCapabilities(){
@@ -83,7 +85,7 @@ function renderCapabilities(){
   const card=document.createElement("article");card.className="capability-card";
   const h=document.createElement("h3");h.textContent=cardTitle(item);
   const p=document.createElement("p");p.textContent=cardDesc(item);
-  const a=document.createElement("a");a.href="../"+item[0]+"/";a.textContent=tr("open");
+  const a=document.createElement("a");a.href="https://www.sc-analytics.io/services";a.textContent=({es:"Conocer servicios",ca:"Conèixer serveis",en:"Explore services"})[lang];
   card.append(h,p,a);grid.append(card);
  });
 }
@@ -120,4 +122,4 @@ try{const stored=sessionStorage.getItem("scLabLocale");if(["es","ca","en"].inclu
 applyLanguage(lang);
 chooseLanguage(lang,applyLanguage);
 
-if(onPublicPages)fetch("./releases.json").then(r=>r.json()).then(data=>{publicSectors=new Set(data.publicSectors);applyLanguage(lang);}).catch(()=>{});
+fetch("./releases.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("release");return r.json()}).then(data=>{publicSectors=new Set(Array.isArray(data.publicSectors)?data.publicSectors.filter(x=>/^SC(0[1-9]|1[0-8])$/.test(x)):[]);applyLanguage(lang);}).catch(()=>{publicSectors=new Set();applyLanguage(lang);});

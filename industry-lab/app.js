@@ -31,11 +31,7 @@ const industries=[
 ["SC18","Turismo, ocio y eventos","Turisme, oci i esdeveniments","Tourism, leisure & events","Aforo, demanda y precios","Aforament, demanda i preus","Attendance, demand and pricing"]
 ];
 
-const tourContent={
- es:[["Elige tu idioma","Puedes cambiar el idioma en cualquier momento. Este catálogo está traducido; la traducción completa de los cálculos y reportes existentes forma parte del siguiente desarrollo."],["Elige un sector o una capacidad","En el catálogo sectorial verás 18 industrias; podrás explorar los retos de cada industria."],["Experimenta con un caso realista","En las demos técnicas puedes modificar condiciones y ejecutar cálculos con datos sintéticos. Cada experiencia aborda retos propios de su actividad."],["Conversemos cuando te resulte útil","Si un escenario te interesa, puedes comentar tu caso o visitar nuestras páginas. No necesitas dejar tus datos para explorar."]],
- ca:[["Tria l'idioma","Pots canviar l'idioma sempre que vulguis. Aquest catàleg ja està traduït; la traducció completa dels càlculs i informes és una fase posterior."],["Tria un sector o una capacitat","Hi ha 18 indústries; podràs explorar els reptes de cada indústria."],["Experimenta amb un cas realista","A les demos tècniques pots canviar condicions i executar càlculs amb dades sintètiques. Cada experiència aborda reptes propis de la seva activitat."],["Parlem quan et sigui útil","Si un escenari t'interessa, pots comentar el teu cas o visitar les nostres pàgines sense donar dades per explorar."]],
- en:[["Choose your language","You can change languages at any time. This catalog is translated; full translation of calculations and reports in the existing demos is a later development phase."],["Choose an industry or capability","The catalog features 18 industries, with interactive tools tailored to each industry alongside the existing technical demos."],["Explore a realistic scenario","Existing technical demos let you adjust assumptions and run calculations on synthetic data. Each of the 18 industries now has 16 illustrative interactive tools."],["Discuss an idea when ready","If a scenario looks relevant, you can contact us or explore our website. No sign-up is required."]]
-};
+const tourContent={"es":[["Elige tu idioma","Cambia el idioma del catálogo desde la cabecera."],["Explora industrias y servicios","Elige entre las 18 industrias y las siete familias de servicios."],["Prueba una decisión","Explora el reto, modifica hipótesis y consulta la solución completa."],["Presenta una solución a medida","Utiliza la experiencia para conversar sobre el problema del cliente y los datos necesarios."]],"ca":[["Tria l’idioma","Canvia l’idioma del catàleg a la capçalera."],["Explora indústries i serveis","Tria entre les 18 indústries i les set famílies de serveis."],["Prova una decisió","Explora el repte, modifica hipòtesis i consulta la solució completa."],["Presenta una solució a mida","Utilitza l’experiència per parlar del problema del client i les dades necessàries."]],"en":[["Choose your language","Change the catalogue language in the header."],["Explore industries and services","Choose between 18 industries and seven service families."],["Test a decision","Explore the challenge, adjust assumptions and inspect the complete solution."],["Present a tailored solution","Use the experience to discuss the client's challenge and required data."]]};
 let lang=(navigator.language||"").toLowerCase().startsWith("ca")?"ca":(navigator.language||"").toLowerCase().startsWith("en")?"en":"es";
 let step=0;
 const byId=(id)=>document.getElementById(id);
@@ -47,6 +43,7 @@ function applyLanguage(next){
  document.querySelectorAll("[data-i18n]").forEach(node=>node.textContent=tr(node.dataset.i18n));
  document.querySelectorAll("[data-lang]").forEach(btn=>btn.setAttribute("aria-pressed",String(btn.dataset.lang===lang)));
  renderIndustries();renderCapabilities();renderTour();
+ const home=byId("catalogue-home");if(home)home.href="./?tab=industries&lang="+lang;
 
  try{sessionStorage.setItem("scLabLocale",lang);}catch(_){}
 }
@@ -83,11 +80,12 @@ function releaseSummary(id){
 }
 function renderIndustries(){byId("industry-grid").replaceChildren(...industries.map((x,i)=>makeCard(x,i,false)));releaseSummary("release-summary");}
 function renderCapabilities(){byId("capability-grid").replaceChildren(...capabilities.map((x,i)=>makeCard(x,i,true)));releaseSummary("service-release-summary");}
-function selectTab(target){
+function selectTab(target,updateUrl=true){
  const industriesTab=target==="industries";
  byId("industries").hidden=!industriesTab;byId("capabilities").hidden=industriesTab;
  byId("tab-industries").setAttribute("aria-selected",String(industriesTab));
  byId("tab-capabilities").setAttribute("aria-selected",String(!industriesTab));
+ if(updateUrl){const u=new URL(location.href);u.searchParams.set("tab",industriesTab?"industries":"services");history.replaceState(null,"",u);}
 }
 function renderTour(){
  const t=tourContent[lang][step];
@@ -115,6 +113,7 @@ byId("tab-industries").addEventListener("click",()=>selectTab("industries"));byI
 try{const stored=sessionStorage.getItem("scLabLocale");if(["es","ca","en"].includes(stored))lang=stored;}catch(_){}
 const requestedLang=new URLSearchParams(location.search).get("lang");if(["es","ca","en"].includes(requestedLang))lang=requestedLang;
 applyLanguage(lang);
+selectTab(new URLSearchParams(location.search).get("tab")==="services"?"capabilities":"industries",false);
 // Analytics is non-critical and must not prevent the catalogue from rendering.
 import("./demo-analytics.js").catch(()=>{});
 

@@ -1,0 +1,40 @@
+name: Public campaign isolation checks
+on:
+  push:
+    branches: [release/industry-campaign-public]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: public-source
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: c2e4218412e0d13d94c8d586f59a81029738015f
+          path: commercial-source
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate closed portal and sample first and second releases
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --check public-source/industry-lab/app.js
+          node public-source/tools/build-public-release.mjs --out "$RUNNER_TEMP/closed"
+          test ! -d "$RUNNER_TEMP/closed/industry-lab/sc01"
+          printf '%s\n' '{"publicSectors":["SC01"]}' > "$RUNNER_TEMP/first.json"
+          node public-source/tools/build-public-release.mjs --source commercial-source --manifest "$RUNNER_TEMP/first.json" --out "$RUNNER_TEMP/first"
+          test -f "$RUNNER_TEMP/first/industry-lab/sc01/overview/index.html"
+          test ! -d "$RUNNER_TEMP/first/industry-lab/sc02"
+          printf '%s\n' '{"publicSectors":["SC01","SC02"]}' > "$RUNNER_TEMP/two.json"
+          node public-source/tools/build-public-release.mjs --source commercial-source --manifest "$RUNNER_TEMP/two.json" --out "$RUNNER_TEMP/two"
+          test -f "$RUNNER_TEMP/two/industry-lab/sc02/try/index.html"
+          test ! -d "$RUNNER_TEMP/two/industry-lab/sc03"
+          ! grep -F 'query.get("sector")||query.get("industry")' "$RUNNER_TEMP/two/industry-lab/experience.js"
+          node --check "$RUNNER_TEMP/two/industry-lab/experience.js"
+          node --check "$RUNNER_TEMP/two/industry-lab/catalog.js"

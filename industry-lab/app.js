@@ -130,6 +130,7 @@ function releaseSummary(id){
 function renderIndustries(){byId("industry-grid").replaceChildren(...industries.map((x,i)=>makeCard(x,i,false)));releaseSummary("release-summary");}
 function renderCapabilities(){byId("capability-grid").replaceChildren(...capabilities.map((x,i)=>makeCard(x,i,true)));releaseSummary("service-release-summary");byId("capability-grid").after(byId("service-release-summary"));}
 function updateTabHero(industriesTab){
+ const note=document.querySelector('[data-i18n="synthetic"]');if(note)note.hidden=!industriesTab;
  document.getElementById("explore-title").textContent=industriesTab?tr("discoverTitle"):({es:"Servicios",ca:"Serveis",en:"Services"})[lang];
  const keys=["heroTitle","heroLead","explore"];
  keys.forEach((key,i)=>{

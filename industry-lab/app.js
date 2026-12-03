@@ -116,6 +116,7 @@ function makeCard(item,i,isService){
 }
 function releaseSummary(id){
  const node=byId(id);if(!node)return;node.replaceChildren();
+ if(!onPublicPages&&id==="release-summary"){node.remove();return;}
  if(!onPublicPages){node.textContent=({es:"Acceso comercial · Experiencias completas.",ca:"Accés comercial · Experiències completes.",en:"Commercial access · Full experiences."})[lang];return;}
  node.append(({es:"¿Quieres conocer una experiencia antes de su lanzamiento? ",ca:"Vols conèixer una experiència abans del llançament? ",en:"Want to explore an experience before launch? "})[lang]);
  const a=document.createElement("a");a.href="https://www.sc-analytics.io/contact?intent=opportunity";a.textContent=({es:"Solicita una demostración privada, sin compromiso.",ca:"Demana una demostració privada, sense compromís.",en:"Request a private walkthrough, with no commitment."})[lang];node.append(a);

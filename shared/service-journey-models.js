@@ -1,3 +1,4 @@
+import {appliedById} from './applied-cases.js';
 // Small reproducible educational models. Training and evaluation use separate records.
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)), sum=x=>x.reduce((s,v)=>s+v,0), mean=x=>sum(x)/Math.max(x.length,1);
 const sd=x=>Math.sqrt(sum(x.map(v=>(v-mean(x))**2))/Math.max(1,x.length-1));
@@ -24,7 +25,7 @@ const defs={
  exploratory:[slider('strength','Intensidad de la relación',-80,80,5,45,'%','Cambia la dependencia entre dos variables generadas.'),slider('noise','Ruido de las observaciones',10,100,5,50,'%','Aumenta la variación no explicada.')],
  inference:[slider('n','Observaciones por grupo',20,250,10,80,'','Número de observaciones independientes por alternativa.'),slider('effect','Mejora esperada',-10,15,1,5,' min','Diferencia de tiempos entre grupos en la generación de datos.')]
 };
-export const extraControls=id=>defs[id]||[];
+export const extraControls=id=>appliedById.get(id)?.controls||defs[id]||[];
 export const extraDefaults=id=>Object.fromEntries(extraControls(id).map(c=>[c.key,c.default]));
 function classification(id,p,image=false){
  const r=rnd(image?130:217),n=image?64:3,labels=image?['Vertical','Horizontal','Diagonal']:['A','B','C'];
@@ -86,6 +87,7 @@ function inference(p){
 }
 export function runExtra(id,raw={}){
  const p={...extraDefaults(id),...raw};for(const c of extraControls(id))p[c.key]=clamp(Number.isFinite(Number(p[c.key]))?Number(p[c.key]):c.default,c.min,c.max);
+ if(appliedById.has(id))return {...appliedById.get(id).calculate(p),params:p};
  const fn={multiclass:p=>classification('multiclass',p),vision:p=>classification('vision',p,true),clusters:clustering,recommend,deep,text:textModel,reinforcement,descriptive,exploratory,inference}[id];if(!fn)throw Error('Unknown extra case '+id);
  return {...fn(p),params:p};
 }

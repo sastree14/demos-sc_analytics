@@ -15,8 +15,9 @@ function valid(r){
  assert.equal(r.metrics.length,4);for(const m of r.metrics){assert.ok(m.label&&m.hint);assert.doesNotMatch(m.value,/NaN|Infinity|undefined/);}
  assert.ok(r.decision.summary);assert.ok(r.methodology);assert.ok(r.chart);
 }
-test('seven services, 45 navigation paths, 42 unique decision engines',()=>{
- assert.equal(services.length,7);assert.equal(services.flatMap(s=>s.paths).length,45);assert.equal(new Set(services.flatMap(s=>s.paths.map(c=>c.id))).size,42);
+test('seven balanced services, 89 navigation paths, 86 unique decisions',()=>{
+ assert.equal(services.length,7);assert.equal(services.flatMap(s=>s.paths).length,89);assert.equal(new Set(services.flatMap(s=>s.paths.map(c=>c.id))).size,86);
+ assert.ok(Math.max(...services.map(s=>s.paths.length))-Math.min(...services.map(s=>s.paths.length))<=5);
  for(const s of services)assert.equal(new Set(s.paths.map(c=>c.id)).size,s.paths.length);
 });
 for(const s of services)for(const c of s.paths)test(s.id+' / '+c.id+' baseline and alternatives',()=>{

@@ -1,3 +1,4 @@
+import {appliedCases} from './applied-cases.js';
 // General-purpose decision paths; the existing workbenches remain the advanced layer.
 const c=(id,es,ca,en,hook,why,act,group='')=>({id,title:{es,ca,en},hook,why,act,group});
 const f=(id,icon,color,es,ca,en,hook,lead,paths)=>({id,icon,color,title:{es,ca,en},hook,lead,paths});
@@ -62,5 +63,8 @@ c('service-workspace','Organizar operaciones y servicios','Organitzar operacions
 c('fleet-assets','Gestionar activos y mantenimiento','Gestionar actius i manteniment','Manage assets and maintenance','¿Reparar, mantener o renovar?','Centraliza registros de activos y decisiones de coste a lo largo de su vida útil.','Identificar activos que necesitan una revisión económica y técnica.','Aplicaciones')
 ])
 ];
+for(const service of services){
+  service.paths.push(...appliedCases.filter(c=>c.service===service.id));
+}
 export const getService=id=>services.find(s=>s.id===id)||services[0];
-export const extraIds=new Set(['multiclass','clusters','recommend','deep','vision','text','reinforcement','descriptive','exploratory','inference']);
+export const extraIds=new Set([...appliedCases.map(c=>c.id),'multiclass','clusters','recommend','deep','vision','text','reinforcement','descriptive','exploratory','inference']);

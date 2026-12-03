@@ -7,3 +7,17 @@
 .sj-hero .outline{background:transparent;color:white;border-color:white}
 .sj-card{border-top:3px solid var(--accent);border-radius:8px}.sj-card .decision-use{color:var(--ink);font-weight:550}
 @media(min-width:850px){.sj-header{position:sticky;top:0;z-index:20}}
+
+.family-nav{display:flex;flex-wrap:wrap;gap:8px;padding:24px 0 12px}.family-nav a{border:1px solid var(--line);border-radius:24px;padding:6px 14px;font-size:13px;font-weight:650}
+.path-family{--tone:#365d91;scroll-margin-top:100px;margin:26px 0 42px;padding:0 0 0 18px;border-left:4px solid var(--tone)}
+.family-1{--tone:#327571}.family-2{--tone:#805c80}.family-3{--tone:#916732}.family-4{--tone:#64518e}
+.path-family h2{color:var(--tone);font-size:clamp(21px,2.4vw,30px);margin-bottom:14px}
+.path-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.path-link{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;min-height:84px;border:1px solid var(--line);background:#fff;border-radius:9px;font-weight:650;line-height:1.4}
+.path-link b{color:var(--tone);font-size:19px}.path-link:hover,.path-link:focus-visible{border-color:var(--tone);background:color-mix(in srgb,var(--tone) 6%,white)}
+.sj-assistant{position:fixed;right:16px;bottom:15px;margin:0;z-index:25;width:min(310px,calc(100vw - 32px));max-height:58vh;overflow:auto;background:white;border-top:4px solid var(--accent)}
+.sj-assistant:not([open]){width:auto}.sj-assistant summary{padding:3px 8px}.sj-assistant[open] #assistant-answer{padding:10px 0}
+@media(min-width:1200px){body:has(.sj-assistant) main{padding-right:245px}.sj-assistant{right:12px;width:232px;top:125px;bottom:auto}}
+@media(max-width:600px){.path-family{padding-left:12px;margin:24px 0 30px}.path-link{min-height:62px;padding:12px}.sj-footer{padding-bottom:72px}}
+
+#guide-form{display:grid;grid-template-columns:1fr auto;gap:6px;margin:12px 0}#guide-form label{grid-column:1/-1}#guide-input{min-width:0;width:100%;border:1px solid var(--line);border-radius:5px;padding:7px}#guide-form .btn{font-size:12px;padding:7px;min-height:36px}

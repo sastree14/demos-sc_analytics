@@ -95,7 +95,7 @@ export const FEATURED_CASES={
     ],
     [
       6,
-      "¿Estoc obsoleto?",
+      "¿Stock obsoleto?",
       "Estoc obsolet?",
       "Obsolete inventory?"
     ],
@@ -564,10 +564,10 @@ export const FEATURED_CASES={
       "Enough processing capacity?"
     ],
     [
-      13,
-      "¿Desviaciones de conciliación?",
-      "Desviacions de conciliació?",
-      "Reconciliation deviations?"
+      12,
+      "¿Coste de tramitación?",
+      "Cost de tramitació?",
+      "Processing costs?"
     ],
     [
       14,

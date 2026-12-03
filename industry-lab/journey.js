@@ -29,7 +29,7 @@ const L=(es,ca,en)=>[es,ca,en][idx],tr=x=>typeof x==="string"?x:x?.[lang]||x?.es
 const name=lang==="es"?sector.name:sectorText[code][lang];
 const $=id=>document.getElementById(id);
 const e=s=>String(s??"").replace(/[&<>"']/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[x]));
-const cleanTitle=s=>String(s).replace(/\s*·\s*/g,": ").trim();
+const cleanTitle=s=>String(s).replace(/\s+·\s+|^·\s*|\s*·$/g,": ").trim();
 const title=p=>cleanTitle(tr(LOG_MODELS[p.model]?.title||EXTRA_COPY[p.model]?.title)||(lang==="es"?p.title:sectorText[code].problems[cases.indexOf(p)]?.[lang]||p.title));
 const question=p=>tr(LOG_MODELS[p.model]?.question)||BUSINESS_QUESTIONS[code][cases.indexOf(p)]?.[idx]||L("¿Y si pudieras mejorar "+title(p).toLowerCase()+"?","I si poguessis millorar "+title(p).toLowerCase()+"?","What if you could improve "+title(p).toLowerCase()+"?");
 const colors=THEMES[code]?.colors||["#205655","#75a79b","#e5f1ec"];

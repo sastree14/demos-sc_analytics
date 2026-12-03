@@ -7,6 +7,6 @@ export function installCaseContext(target,{title,story,formula,limits,inputs,lan
  const facts=document.createElement("div");facts.className="deep-context-facts";
  for(const item of inputs){const el=document.createElement("div");el.append(node("span",item.label),node("strong",item.value));facts.append(el);}
  block.append(facts);
- if(formula){const rule=document.createElement("div");rule.className="deep-context-rule";rule.append(node("strong",w("Qué calcula esta vista","Què calcula aquesta vista","What this view calculates")),node("p",formula));block.append(rule);}
+ if(formula){const rule=document.createElement("details");rule.className="deep-context-rule";rule.append(node("summary",w("Qué calcula esta vista","Què calcula aquesta vista","What this view calculates")),node("p",formula));block.append(rule);}
  if(limits){const d=document.createElement("details");d.append(node("summary",w("Supuestos y límites","Supòsits i límits","Assumptions and limits")),node("p",limits));block.append(d);}
 }

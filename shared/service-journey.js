@@ -152,11 +152,11 @@ function bars(values){
 }
 function lineChart(groups,scatter=false){
  const points=groups.flatMap(g=>g.points).filter(p=>Number.isFinite(p.x)&&Number.isFinite(p.y));if(!points.length)return '';
- const W=600,H=240,left=48,top=18,right=16,bottom=32,xmin=Math.min(...points.map(p=>p.x)),xmax=Math.max(...points.map(p=>p.x)),ymin=Math.min(...points.map(p=>p.y)),ymax=Math.max(...points.map(p=>p.y)),xx=x=>left+(x-xmin)/(xmax-xmin||1)*(W-left-right),yy=y=>H-bottom-(y-ymin)/(ymax-ymin||1)*(H-top-bottom);
- const colors=[service.color,'#b17f43','#8996a1','#7a6291'];let svg='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+E(L('Gráfico de resultados','Gràfic de resultats','Results chart'))+'">';
- for(let i=0;i<5;i++){const val=ymin+(ymax-ymin)*i/4,y=yy(val);svg+='<line x1="'+left+'" y1="'+y+'" x2="'+(W-right)+'" y2="'+y+'" stroke="#dbe4eb"/><text x="'+(left-6)+'" y="'+(y+4)+'" text-anchor="end" font-size="10" fill="#506775">'+E(fmt(val))+'</text>';}
+ const W=600,H=250,left=Math.max(68,...points.map(p=>fmt(p.y).length*9+16)),top=18,right=16,bottom=32,xmin=Math.min(...points.map(p=>p.x)),xmax=Math.max(...points.map(p=>p.x)),ymin=Math.min(...points.map(p=>p.y)),ymax=Math.max(...points.map(p=>p.y)),xx=x=>left+(x-xmin)/(xmax-xmin||1)*(W-left-right),yy=y=>H-bottom-(y-ymin)/(ymax-ymin||1)*(H-top-bottom);
+ const colors=[service.color,'#b17f43','#8996a1','#7a6291'];let svg='<div class="series-scroll"><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+E(L('Gráfico de resultados','Gràfic de resultats','Results chart'))+'">';
+ for(let i=0;i<5;i++){const val=ymin+(ymax-ymin)*i/4,y=yy(val);svg+='<line x1="'+left+'" y1="'+y+'" x2="'+(W-right)+'" y2="'+y+'" stroke="#dbe4eb"/><text x="'+(left-6)+'" y="'+(y+4)+'" text-anchor="end" font-size="15" fill="#30495c">'+E(fmt(val))+'</text>';}
  groups.forEach((g,i)=>{const pp=g.points.filter(p=>Number.isFinite(p.x)&&Number.isFinite(p.y));if(!scatter)svg+='<polyline points="'+pp.map(p=>xx(p.x)+','+yy(p.y)).join(' ')+'" fill="none" stroke="'+colors[i%colors.length]+'" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>';for(const p of pp)svg+='<circle cx="'+xx(p.x)+'" cy="'+yy(p.y)+'" r="'+(scatter?2.7:2)+'" fill="'+colors[i%colors.length]+'"><title>'+E(fmt(p.x)+': '+fmt(p.y))+'</title></circle>';});
- svg+='<text x="'+left+'" y="'+(H-6)+'" font-size="10" fill="#506775">'+E(fmt(xmin))+'</text><text x="'+(W-right)+'" y="'+(H-6)+'" text-anchor="end" font-size="10" fill="#506775">'+E(fmt(xmax))+'</text></svg><p class="legend">'+groups.map((g,i)=>'<span style="color:'+colors[i%colors.length]+'">●</span> '+E(g.label)).join(' · ')+'</p>';return svg;
+ svg+='<text x="'+left+'" y="'+(H-6)+'" font-size="15" fill="#30495c">'+E(fmt(xmin))+'</text><text x="'+(W-right)+'" y="'+(H-6)+'" text-anchor="end" font-size="15" fill="#30495c">'+E(fmt(xmax))+'</text></svg></div><p class="legend">'+groups.map((g,i)=>'<span style="color:'+colors[i%colors.length]+'">●</span> '+E(g.label)).join(' · ')+'</p>';return svg;
 }
 function chartHtml(r){
  let chart=r.chart||{},body='',head=chart.title||L('Resultados calculados','Resultats calculats','Calculated results');

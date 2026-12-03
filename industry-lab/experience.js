@@ -558,9 +558,12 @@ function renderChart(visual){
  if(visual.plan){allocationPlot($("chart"),$("legend"),visual.plan,language);return;}
  if(renderSpecialChart(visual))return;
  const svg=$("chart");svg.replaceChildren();
- const width=760,height=300,left=68,right=18,top=19,bottom=50,plotW=width-left-right,plotH=height-top-bottom;
+ const width=760,height=300,right=24,top=19,bottom=50,plotH=height-top-bottom;
  const data=visual.series.flatMap(s=>s.values).filter(v=>v!==null&&Number.isFinite(v));
  const min=Math.min(0,...data),max=Math.max(1,...data),span=max-min||1;
+ const axisUnit=visual.unit==="eur"?"eur":visual.unit==="minutes"?"minutes":"number";
+ const tickLabels=Array.from({length:5},(_,i)=>format(min+span*i/4,axisUnit));
+ const left=Math.max(68,...tickLabels.map(label=>label.length*9+16)),plotW=width-left-right;
  const y=n=>top+(max-n)/span*plotH;
  const x=i=>left+(i+.5)*plotW/visual.labels.length;
  svg.append(svgEl("title",{},t("chart")+" · "+caseName(problem)));
@@ -568,7 +571,7 @@ function renderChart(visual){
  for(let i=0;i<=4;i++){
   const value=min+span*i/4,yy=y(value);
   svg.append(svgEl("line",{x1:left,x2:width-right,y1:yy,y2:yy,class:"grid-line"}));
-  svg.append(svgEl("text",{x:left-9,y:yy+4,"text-anchor":"end"},format(value,visual.unit==="eur"?"eur":visual.unit==="minutes"?"minutes":"number")));
+  svg.append(svgEl("text",{x:left-9,y:yy+4,"text-anchor":"end"},tickLabels[i]));
  }
  svg.append(svgEl("line",{x1:left,x2:width-right,y1:y(0),y2:y(0),stroke:"#a4b9af","stroke-width":"1.2"}));
  if(visual.type==="line"){
@@ -597,7 +600,8 @@ function renderChart(visual){
    });
   });
  }
- const every=Math.ceil(visual.labels.length/10);
+ const maxLabel=Math.max(1,...visual.labels.map(v=>Math.min(String(labelFor(v)).length,16)));
+ const every=Math.max(1,Math.ceil(visual.labels.length*(maxLabel*8+18)/plotW));
  visual.labels.forEach((name,i)=>{if(i%every!==0)return;
   const localized=String(labelFor(name));
   const text=localized.length>16?localized.slice(0,15)+"…":localized;

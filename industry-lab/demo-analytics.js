@@ -1,5 +1,22 @@
 // GA4 basic consent mode. Never load analytics before an explicit opt-in.
-const ID="G-3E1DK7935G",KEY="sc_demo_consent_v2",TTL=180*86400000;
+// The corporate website owns G-3E1DK7935G. Never use that tag in demos.
+// Set these to the measurement IDs of TWO separate verified GA4 properties.
+// Fail closed until provisioning is complete; preview and unknown hosts never track.
+const WEBSITE_ID="G-3E1DK7935G";
+const PUBLIC_DEMO_ID="";
+const COMMERCIAL_DEMO_ID="";
+const DEMO_HOSTS=Object.freeze({
+  "sc-analytics-demos-public.vercel.app":"public",
+  "sc-analytics-sector-demos-git-featur-ddd849-sastree14s-projects.vercel.app":"commercial"
+});
+export function resolveDemoAnalytics(host,publicId=PUBLIC_DEMO_ID,commercialId=COMMERCIAL_DEMO_ID){
+  const environment=Object.hasOwn(DEMO_HOSTS,host)?DEMO_HOSTS[host]:null;
+  const id=environment==="public"?publicId:environment==="commercial"?commercialId:"";
+  if(!environment||!/^G-[A-Z0-9]+$/.test(id)||id===WEBSITE_ID||(publicId&&publicId===commercialId))return {environment,id:null};
+  return {environment,id};
+}
+const {environment:DEMO_ENVIRONMENT,id:ID}=resolveDemoAnalytics(location.hostname);
+const KEY="sc_demo_consent_v3_"+(DEMO_ENVIRONMENT||"off"),TTL=180*86400000;
 const events=new Set(["industry_open","case_open","role_select","parameter_change","model_run","model_completed","hypothesis_start","hypothesis_tested","assistant_action","assistant_question","assistant_apply","report_download","contact_click","website_click","portfolio_click","solution_open","view_change","preset_try","custom_hypothesis","language_change","page_open","section_seen","layer2_open","layer2_change","layer2_preset","layer3_open"]);
 const logistics=new Set(["torre","mantenimiento","simulacion","anomalias","rutas","demanda","flota","retrasos","incidencias","muelles","rentabilidad","retornos","tarifas","transportistas","almacen","documentos"]);
 const roles=new Set(["all","ceo","general","ops","traffic","finance","warehouse","systems","strategy","dispatch","fleet","0","1","2"]);
@@ -14,7 +31,7 @@ const incoming=new URLSearchParams(location.search),campaign=Object.fromEntries(
 function locationFor(c){const u=new URL(location.origin+"/industry-lab/"+(c.sector==="catalog"?"":c.sector.toLowerCase()+"/"+(c.layer==="1"?"overview/":c.layer==="2"?"try/":"")));if(c.case!=="none")u.searchParams.set("case",c.case);for(const [k,v] of Object.entries(campaign))u.searchParams.set(k,v);return u.href;}
 function safeReferrer(){try{return new URL(document.referrer).origin+"/";}catch{return "";}}
 function send(event,params){if(enabled)window.gtag("event",event,params);}
-export function trackDemo(event,sector,caseKey,action){if(!enabled||!events.has(event))return;const c=context();if(sector)c.sector=sectorId(sector);if(caseKey)c.case=caseId(caseKey);send("demo_"+event,{demo_sector:c.sector,demo_case:c.case,demo_role:c.role,demo_layer:c.layer,demo_action:actions.has(action)?action:"none",page_location:locationFor(c),page_referrer:safeReferrer()});}
+export function trackDemo(event,sector,caseKey,action){if(!enabled||!events.has(event))return;const c=context();if(sector)c.sector=sectorId(sector);if(caseKey)c.case=caseId(caseKey);send("demo_"+event,{demo_environment:DEMO_ENVIRONMENT,demo_sector:c.sector,demo_case:c.case,demo_role:c.role,demo_layer:c.layer,demo_action:actions.has(action)?action:"none",page_location:locationFor(c),page_referrer:safeReferrer()});}
 function pageView(){const c=context();send("page_view",{page_location:locationFor(c),page_title:"SC-Analytics demos "+c.sector,page_referrer:safeReferrer()});trackDemo("page_open");}
 function read(){try{const v=JSON.parse(localStorage.getItem(KEY)||"null");return v&&["yes","no"].includes(v.choice)&&Number.isFinite(v.timestamp)&&v.timestamp<=Date.now()&&Date.now()-v.timestamp<TTL?v.choice:null;}catch{return null;}}
 function save(choice){try{localStorage.setItem(KEY,JSON.stringify({choice,timestamp:Date.now()}));return true;}catch{return false;}}
@@ -23,7 +40,7 @@ function enable(){if(enabled)return;enabled=true;window["ga-disable-"+ID]=false;
 const COPY={es:["Ayúdanos a mejorar las demostraciones","Con tu permiso, Google Analytics mide las visitas, los retos que exploras y las interacciones con las herramientas. Nos ayuda a entender qué soluciones aportan más valor.","No enviamos a Analytics tus preguntas ni los valores que introduces. Las cookies analíticas distinguen navegadores y sesiones, no identifican tu nombre. Puedes rechazar y usar toda la demo igualmente.","Aceptar analítica","Rechazar analítica","Preferencias de analítica","Política de cookies","Privacidad","No se pudo guardar la preferencia. La analítica queda desactivada."],ca:["Ajuda’ns a millorar les demostracions","Amb el teu permís, Google Analytics mesura visites, reptes i interaccions amb les eines. Ens ajuda a entendre quines solucions aporten més valor.","No enviem les teves preguntes ni els valors introduïts. Les galetes distingeixen navegadors i sessions, no el teu nom. Pots rebutjar-les i fer servir tota la demo.","Acceptar analítica","Rebutjar analítica","Preferències d’analítica","Política de galetes","Privacitat","No s’ha pogut desar la preferència. L’analítica queda desactivada."],en:["Help us improve the demonstrations","With your permission, Google Analytics measures visits, challenges explored and tool interactions. This helps us understand which solutions create the most value.","We do not send your questions or entered values to Analytics. Cookies distinguish browsers and sessions, not your name. You can decline and still use the entire demo.","Accept analytics","Reject analytics","Analytics preferences","Cookie policy","Privacy","The preference could not be saved. Analytics remains disabled."]};
 function words(){return COPY[document.documentElement.lang]||COPY.es;}
 function observeSections(){if(!enabled||!window.IntersectionObserver)return;if(observer)observer.disconnect();const seen=new WeakSet();observer=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting&&!seen.has(e.target)){seen.add(e.target);const a=e.target.matches("#solution-case")?"solution":e.target.matches("#decision-center,#sx-decisions")?"decision_section":e.target.matches(".end,.conversation")?"closing":"results";trackDemo("section_seen",undefined,undefined,a);}}, {threshold:.2});function attach(){document.querySelectorAll("#solution-case,#decision-center,#sx-decisions,.end,.conversation,#results,#metrics").forEach(el=>observer.observe(el));}attach();new MutationObserver(()=>{if(enabled)attach();}).observe(document.body,{childList:true,subtree:true});}
-export function start(){if(started)return;started=true;const prior=read();if(prior==="yes")enable();else{window["ga-disable-"+ID]=true;clearCookies();}
+export function start(){if(!ID||started)return;started=true;const prior=read();if(prior==="yes")enable();else{window["ga-disable-"+ID]=true;clearCookies();}
 const dialog=document.createElement("dialog");dialog.id="demo-consent-dialog";dialog.className="demo-consent-dialog";dialog.setAttribute("aria-labelledby","demo-consent-title");
 const prefs=document.createElement("button");prefs.type="button";prefs.id="demo-consent-settings";prefs.className="demo-consent-settings";(document.querySelector("footer")||document.body).append(prefs);document.body.append(dialog);
 function choose(yes){const was=enabled,stored=save(yes?"yes":"no");if(yes&&stored)enable();else{enabled=false;window["ga-disable-"+ID]=true;clearCookies();if(was){location.reload();return;}}if(dialog.open)dialog.close();if(!stored&&yes){prefs.textContent=words()[8];}}
@@ -37,5 +54,5 @@ if(event==="industry_open"){const m=new URL(x.href,location.href).pathname.match
 document.addEventListener("change",e=>{const x=e.target;if(x.matches("#role-select,#role-picker"))queueMicrotask(()=>trackDemo("role_select"));else if(x.matches("#mobile-case,#mobile-tools"))queueMicrotask(()=>trackDemo("case_open"));else if(x.matches("[data-input],#input-grid input,#input-grid select"))trackDemo("parameter_change");else if(x.matches("#forecast-day,#view-controls select,#sx-series,#sx-category,#sx-chart-type"))trackDemo("view_change");},true);
 document.addEventListener("submit",e=>{if(e.target.matches("#assistant-form,#sx-form"))trackDemo("assistant_question");},true);
 }
-function autostart(){if(location.hostname!=="localhost"&&location.hostname!=="127.0.0.1")start();}
+function autostart(){if(ID)start();}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",autostart,{once:true});else autostart();

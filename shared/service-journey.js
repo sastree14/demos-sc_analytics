@@ -1,4 +1,5 @@
 import {preferredLanguage,choosePageLanguage,rememberLanguage} from "../industry-lab/language.js";
+import {installCommercialNav,installChallengeFinder,openContact} from "../industry-lab/commercial-navigation.js";
 import {services,getService,extraIds} from './service-journey-catalog.js';
 import {extraControls,extraDefaults,runExtra} from './service-journey-models.js';
 import {byId,initial as predictionDefaults,controlSpecs,runCase} from '../predictive-models/studio-engine.js';
@@ -78,9 +79,9 @@ function overview(){
  const sections=groups.map((g,i)=>{
    const paths=service.paths.filter(c=>c.group===g);
    const cards=paths.map(c=>`<a class="path-link" href="${E(href(c))}"><span>${E(lang==='es'?c.hook:title(c))}</span><b aria-hidden="true">↗</b></a>`).join('');
-   return `<section class="path-family family-${i%5}" id="family-${i}"><h2>${E(familyName(g))}</h2><div class="path-grid">${cards}</div></section>`;
+   return `<section class="path-family family-${i%5}" id="family-${i}"><h2><span class="demo-step-number">${String(i+1).padStart(2,"0")}</span>${E(familyName(g))}</h2><div class="path-grid">${cards}</div></section>`;
  }).join('');
- return header()+`<main id="main"><section class="sj-hero"><div class="sj-width hero-columns"><div><p class="kicker">${E(title(service))}</p><h1>${E(hook)}</h1></div><ul class="hero-benefits">${service.paths.slice(0,3).map(c=>`<li>${E(title(c))}</li>`).join('')}</ul></div></section><div class="sj-width">${sections}</div></main>`+end();
+ return header()+`<main id="main"><section class="sj-hero"><div class="sj-width hero-columns"><div><p class="kicker">${E(title(service))}</p><h1>${E(hook)}</h1><button class="demo-find" type="button" id="find-service-challenge">${E(L("¿Qué es lo que más te preocupa?","Què és el que més et preocupa?","What concerns you most?"))} →<small>${E(L("Encuentra tu reto · Elige una categoría","Troba el teu repte · Tria una categoria","Find your challenge · Choose a category"))}</small></button></div><button class="demo-expert-card" type="button" id="service-expert"><strong>${E(L("¿Eres un experto?","Ets un expert?","Are you an expert?"))}</strong><small>${E(L("Explora la solución completa","Explora la solució completa","Explore the full solution"))}</small><span>${E(publicView?L("Solicitar una demostración especializada","Demana una demostració especialitzada","Request a specialised walkthrough"):L("Acceder al entorno especializado","Accedir a l’entorn especialitzat","Enter the specialised environment"))} →</span></button></div></section><div class="sj-width">${sections}</div></main>`+end();
 }
 function controlsFor(c){
  if(extraIds.has(c.id))return extraControls(c.id);
@@ -285,6 +286,8 @@ function assistantPanel(){
 }
 function downloadCsv(){const rows=[['SC-Analytics',title(selected),txt.honest],['Metric','Value','Meaning'],...result.metrics.map(m=>[metricName(m),m.value,metricMeaning(m)]),[],['Input','Value'],...Object.entries(executed),[],...(result.table?[result.table.columns,...result.table.rows]:[])];const blob=new Blob(['\ufeff'+rows.map(row=>row.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='sc-analytics-'+selected.id+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 $('service-root').innerHTML=selected?tryPage():overview();
+installCommercialNav({lang,nav:document.querySelector('.sj-header nav'),back:selected?(deep?href(selected):href()):hub,context:title(service)});
+if(!selected){const makeGroups=expert=>[...new Set(service.paths.map(c=>c.group))].map(g=>({label:familyName(g),cases:service.paths.filter(c=>c.group===g).map(c=>({label:lang==='es'?c.hook:title(c),href:expert?advancedHref(c):href(c)}))}));installChallengeFinder($('find-service-challenge'),lang,makeGroups(false));if(publicView)$('service-expert').onclick=()=>openContact(lang,title(service));else installChallengeFinder($('service-expert'),lang,makeGroups(true),{expert:true});}
 choosePageLanguage(lang);
 $('lang').addEventListener('change',ev=>{const u=new URL(location.href);u.searchParams.set('lang',ev.target.value);rememberLanguage(ev.target.value);location.href=u.href;});
 if(selected){

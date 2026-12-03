@@ -1,4 +1,5 @@
 import {chooseLanguage,preferredLanguage,rememberLanguage} from "./language.js";
+import {installCommercialNav} from "./commercial-navigation.js";
 
 
 
@@ -40,6 +41,7 @@ function tr(key){return (labels[lang]&&labels[lang][key])||labels.es[key]||key;}
 function cardTitle(entry){return entry[lang==="ca"?2:lang==="en"?3:1];}
 function cardDesc(entry){return entry[lang==="ca"?5:lang==="en"?6:4];}
 function applyLanguage(next){
+ installCommercialNav({lang:next,nav:document.querySelector(".header-links")});
  lang=next;document.documentElement.lang=next;
  document.querySelectorAll("[data-i18n]").forEach(node=>node.textContent=tr(node.dataset.i18n));
  document.querySelectorAll("[data-lang]").forEach(btn=>btn.setAttribute("aria-pressed",String(btn.dataset.lang===lang)));

@@ -1,6 +1,7 @@
+import {installCommercialNav} from "./commercial-navigation.js";
 // Technical layer uses the same assumptions without replacing the advanced models.
 export function installCaseContext(target,{title,story,formula,limits,inputs,lang="es"}){
- if(!target)return;const w=(es,ca,en)=>({es,ca,en})[lang]||es;
+ if(!target)return;installCommercialNav({lang,context:title,addContact:false});const w=(es,ca,en)=>({es,ca,en})[lang]||es;
  let block=target.parentElement.querySelector(":scope > .deep-case-context");if(!block){block=document.createElement("section");block.className="deep-case-context";target.before(block);}
  const node=(tag,text,cls)=>{const el=document.createElement(tag);if(cls)el.className=cls;el.textContent=text;return el;};
  block.replaceChildren(node("p",w("ANTES DE DECIDIR","ABANS DE DECIDIR","BEFORE DECIDING"),"deep-context-kicker"),node("h3",title),node("p",story));

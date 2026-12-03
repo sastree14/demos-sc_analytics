@@ -43,7 +43,7 @@ dialog.demo-contact-dialog::backdrop{background:#102332bb;backdrop-filter:blur(3
 .demo-contact-dialog .demo-contact-description{display:block;color:#526a77;font:400 12.5px/1.4 system-ui,sans-serif;margin:0}
 .demo-contact-dialog p.demo-contact-footer{border-top:1px solid #e0e8ed;padding:17px 0 0;margin:23px 0 0;color:#627883;font:400 12px/1.55 system-ui,sans-serif;text-align:left}
 @media(max-width:520px){dialog.demo-dialog.demo-contact-dialog{padding:22px;width:calc(100vw - 24px);max-height:calc(100dvh - 24px)}.demo-contact-dialog a.demo-contact-option{padding:12px;gap:10px}.demo-contact-dialog .demo-contact-title{font-size:14px}.demo-contact-dialog .demo-contact-icon{width:34px;height:34px;flex-basis:34px}}
-`;document.head.append(s);
+`;document.head.append(s);}
 function dialog(lang,kicker,title){styles();const old=document.querySelector("dialog.demo-dialog");if(old){old.close();old.remove();}const d=element("dialog","demo-dialog");d.setAttribute("aria-label",title);const top=element("div","demo-dialog-head");top.append(element("small","",kicker));const close=element("button","demo-dialog-close","×");close.type="button";close.setAttribute("aria-label",word(lang,"Cerrar","Tancar","Close"));close.onclick=()=>d.close();top.append(close);const body=element("div","demo-dialog-body");d.append(top,body);document.body.append(d);d.addEventListener("close",()=>d.remove(),{once:true});return {d,body};}
 function choice(label,href){const n=element(href?"a":"button","demo-choice");if(href)n.href=href;else n.type="button";n.append(element("span","",label));return n;}
 // Contact options use unique classes: the catalogue's .contact is a full-width dark section.

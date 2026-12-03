@@ -8,7 +8,7 @@ function styles(){if(document.getElementById("commercial-nav-style"))return;cons
 function dialog(lang,kicker,title){styles();const old=document.querySelector("dialog.demo-dialog");if(old){old.close();old.remove();}const d=element("dialog","demo-dialog");d.setAttribute("aria-label",title);const top=element("div","demo-dialog-head");top.append(element("small","",kicker));const close=element("button","demo-dialog-close","×");close.type="button";close.setAttribute("aria-label",word(lang,"Cerrar","Tancar","Close"));close.onclick=()=>d.close();top.append(close);const body=element("div","demo-dialog-body");d.append(top,body);document.body.append(d);d.addEventListener("close",()=>d.remove(),{once:true});return {d,body};}
 function choice(label,href){const n=element(href?"a":"button","demo-choice");if(href)n.href=href;else n.type="button";n.append(element("span","",label),element("b","","→"));return n;}
 export function openContact(lang,context=""){const w=(es,ca,en)=>word(lang,es,ca,en),{d,body}=dialog(lang,"SC-ANALYTICS",w("¿Hablamos de tu caso?","Parlem del teu cas?","Let's discuss your situation"));body.append(element("h2","",w("¿Hablamos de tu caso?","Parlem del teu cas?","Let's discuss your situation")),element("p","",w("Elige cómo prefieres contactar.","Tria com prefereixes contactar.","Choose how you would like to get in touch.")));const options=element("div","demo-choice-list contact");const call=choice(w("Reservar una llamada de 30 minutos","Reservar una trucada de 30 minuts","Book a 30-minute call"),booking);call.target="_blank";call.rel="noopener noreferrer";const subject=w("Consulta sobre una demo de SC-Analytics","Consulta sobre una demo de SC-Analytics","SC-Analytics demo enquiry")+(context?" — "+context:"");const email=choice(w("Enviar un correo electrónico","Enviar un correu electrònic","Send an email"),"mailto:"+mailbox+"?subject="+encodeURIComponent(subject));options.append(call,email);body.append(options);d.showModal();}
-let wired=false;
+const wired=new WeakSet();
 export function installCommercialNav({lang="es",nav,back,context="",addContact=true}={}){
  styles();const w=(es,ca,en)=>word(lang,es,ca,en);
  if(nav){
@@ -17,7 +17,7 @@ export function installCommercialNav({lang="es",nav,back,context="",addContact=t
   if(!nav.classList.contains("header-links")){nav.querySelectorAll(":scope > a").forEach(a=>a.classList.add("demo-nav-button"));nav.querySelector(".j-langs")?.classList.add("demo-lang-group");}
  }
  document.documentElement.dataset.demoContactContext=context;
- if(!wired){wired=true;document.addEventListener("click",ev=>{const a=ev.target.closest?.("a,button");if(!a||!(a.hasAttribute("data-demo-contact")||isContact(a)))return;if(ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.altKey)return;ev.preventDefault();openContact(document.documentElement.lang||"es",document.documentElement.dataset.demoContactContext||"");});}
+ if(!wired.has(document)){wired.add(document);document.addEventListener("click",ev=>{const a=ev.target.closest?.("a,button");if(!a||!(a.hasAttribute("data-demo-contact")||isContact(a)))return;if(ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.altKey)return;ev.preventDefault();openContact(document.documentElement.lang||"es",document.documentElement.dataset.demoContactContext||"");});}
 }
 function isContact(a){try{const u=new URL(a.href,location.href);return /^(www\.)?sc-analytics\.io$/.test(u.hostname)&&/^\/(?:es\/|ca\/|en\/)?contact\/?$/.test(u.pathname);}catch{return false;}}
 export function installChallengeFinder(trigger,lang,groups,{expert=false}={}){

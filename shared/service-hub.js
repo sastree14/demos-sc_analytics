@@ -1,9 +1,9 @@
 import {capabilities} from '../industry-lab/capabilities.js';
 import {chooseLanguage} from '../industry-lab/language.js';
 const copy = {
- es:['Demostraciones por servicio','Elige qué quieres prever, optimizar o simular. Puedes cambiar los supuestos y comparar los resultados con datos ilustrativos.','Explora por servicio','7 servicios · 32 casos','Abrir demo','Prefiero explorar por sector','Comentar mi caso con SC-Analytics','Ver servicios y trabajos de SC-Analytics'],
- ca:['Demostracions per servei','Tria què vols preveure, optimitzar o simular. Pots canviar els supòsits i comparar els resultats amb dades il·lustratives.','Explora per servei','7 serveis · 32 casos','Obrir demo','Prefereixo explorar per sector','Comentar el meu cas amb SC-Analytics','Veure serveis i projectes de SC-Analytics'],
- en:['Demonstrations by service','Choose what to forecast, optimise or simulate. Change assumptions and compare results using illustrative data.','Explore by service','7 services · 32 cases','Open demo','Explore by industry','Discuss my case with SC-Analytics','Explore SC-Analytics services and projects']
+ es:['¿Qué decisiones te gustaría mejorar?','Descubre cómo la predicción, el análisis, la optimización y la tecnología pueden ayudarte a tomar mejores decisiones. Empieza por tu reto, prueba una alternativa y explora la solución completa.','Explora por servicio','7 servicios · 45 caminos de decisión','Abrir demo','Prefiero explorar por sector','Comentar mi caso con SC-Analytics','Ver servicios y trabajos de SC-Analytics'],
+ ca:['Quines decisions t’agradaria millorar?','Descobreix com la predicció, l’anàlisi, l’optimització i la tecnologia poden ajudar-te a prendre millors decisions. Comença pel repte i prova una alternativa.','Explora per servei','7 serveis · 45 camins de decisió','Obrir demo','Prefereixo explorar per sector','Comentar el meu cas amb SC-Analytics','Veure serveis i projectes de SC-Analytics'],
+ en:['What decisions would you like to improve?','Discover how prediction, analytics, optimisation and technology can help you make better decisions. Start with your challenge, try an alternative and explore the full solution.','Explore by service','7 services · 45 decision paths','Open demo','Explore by industry','Discuss my case with SC-Analytics','Explore SC-Analytics services and projects']
 };
 function render(lang){
  const [title,intro,heading,count,open,sectors,contact,website]=copy[lang];
@@ -17,9 +17,11 @@ function render(lang){
  q('.lead + .lead').replaceChildren(company);
  q('.rule span').textContent=heading;q('.rule span:last-child').textContent=count;
  for(const card of document.querySelectorAll('.grid a')){
-  const family=capabilities.find(row=>card.getAttribute('href')==='./'+row[0]+'/');
+  const family=capabilities.find(row=>card.dataset.family===row[0]||card.getAttribute('href')==='./'+row[0]+'/');
+  if(!family)continue;card.dataset.family=family[0];card.href='./shared/service-experience.html?service='+encodeURIComponent(family[0])+'&lang='+lang;
+  if(!card.querySelector('.service-symbol')){const icon=document.createElement('span');icon.className='service-symbol';icon.setAttribute('aria-hidden','true');icon.textContent=({"predictive-models":"↗","optimization":"⌘","automation-ai":"⇄","modelling-scenarios":"◈","simulations":"≈","bi-reporting":"▥","custom-apps":"▦"})[family[0]];card.prepend(icon);}
   card.querySelector('h2').textContent=family[i];card.querySelector('p').textContent=family[i+3];card.querySelector('.num').hidden=true;
-  card.querySelector('.bottom span').textContent=open;
+  card.querySelector('.bottom span').textContent=lang==='es'?'Descubrir aplicaciones':lang==='ca'?'Descobrir aplicacions':'Discover applications';
  }
  q('#sector-hub').textContent=sectors+' ↗';q('#service-contact').textContent=contact+' ↗';
  q('.footer span').textContent='© SC-Analytics';q('.footer a').textContent='SC-Analytics ↗';

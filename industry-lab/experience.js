@@ -58,7 +58,7 @@ function colorInit(){
 function applyLanguage(next){
  language=next;
  document.documentElement.lang=next;
- try{sessionStorage.setItem("scIndustryLanguage",language);}catch(_){}
+ rememberLanguage(language);
  document.querySelectorAll("[data-i18n]").forEach(el=>{el.textContent=t(el.dataset.i18n);});
  document.querySelectorAll("[data-locale]").forEach(btn=>btn.setAttribute("aria-pressed",String(btn.dataset.locale===next)));
  $("sector-code").textContent=sector.code;

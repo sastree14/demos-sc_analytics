@@ -1,4 +1,4 @@
-import {chooseLanguage,preferredLanguage,rememberLanguage} from "./language.js";
+import {chooseLanguage,preferredLanguage,rememberLanguage,syncLanguage} from "./language.js";
 import {installCommercialNav} from "./commercial-navigation.js";
 
 
@@ -49,7 +49,7 @@ function applyLanguage(next){
  updateTabHero(!byId("industries").hidden);
  const home=byId("catalogue-home");if(home)home.href="./?tab=industries&lang="+lang;
 
- rememberLanguage(lang);
+ syncLanguage(lang);
 }
 for(const [l,copy] of Object.entries({es:["Servicios","Solicitar acceso anticipado","Descubre cómo abordamos los retos de 18 industrias. Iremos abriendo las experiencias de forma progresiva."],ca:["Serveis","Demanar accés anticipat","Descobreix com abordem els reptes de 18 indústries. Obrirem les experiències progressivament."],en:["Services","Request early access","Discover how we approach challenges across 18 industries. Experiences will open progressively."]})){labels[l].publicServices=copy[0];labels[l].earlyRequest=copy[1];labels[l].industriesIntro=copy[2];}
 for(const [l,c] of Object.entries({es:["Por servicios","18 industrias. Descubre sus retos y las próximas experiencias.","Siete familias de servicios con experiencias interactivas y soluciones a medida.","Ejemplos interactivos de decisiones empresariales. Explora las industrias y servicios que iremos abriendo progresivamente."],ca:["Per serveis","18 indústries. Descobreix els reptes i les properes experiències.","Set famílies de serveis amb experiències interactives i solucions a mida.","Exemples interactius de decisions empresarials. Explora les indústries i serveis que obrirem progressivament."],en:["By service","18 industries. Discover their challenges and upcoming experiences.","Seven service families with interactive experiences and tailored solutions.","Interactive examples of business decisions. Explore industries and services as we release them."]})){labels[l].capabilityTab=c[0];labels[l].industriesIntro=c[1];labels[l].capabilitiesIntro=c[2];labels[l].heroLead=c[3];}

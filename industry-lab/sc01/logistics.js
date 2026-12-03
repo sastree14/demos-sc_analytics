@@ -1,7 +1,7 @@
 import {installCaseContext} from "../deep-case-context.js";
-import {preferredLanguage,rememberLanguage} from "../language.js";
+import {preferredLanguage,syncLanguage} from "../language.js";
 import {installLogisticsLocale} from "./logistics-locale.js";
-const locale=preferredLanguage("es");rememberLanguage(locale);document.documentElement.lang=locale;
+const locale=preferredLanguage("es");syncLanguage(locale);document.documentElement.lang=locale;
 import "../deep-presentation.js";
 import {compactList,disclosure} from "../executive-compact.js";
 import {placeAssistant} from "../assistant-layout.js";
@@ -418,4 +418,4 @@ window.addEventListener("pageshow",e=>{if(e.persisted)location.reload();});
 
 const journeyBack=document.createElement("a");journeyBack.className="nav-industries";{const single=query.get("view")==="single",u=new URL(single?"./try/":"./overview/",location.href);u.searchParams.set("lang",locale);if(single){u.searchParams.set("case",query.get("from")||"SC01-P01");document.body.classList.add("journey-single");const css=document.createElement("style");css.textContent="body.journey-single .intro,body.journey-single .role-band,body.journey-single .workspace>aside{display:none!important}body.journey-single .workspace{grid-template-columns:minmax(0,1fr)!important}";document.head.append(css);}for(const k of ["utm_source","utm_medium","utm_campaign","utm_content"])if(query.has(k))u.searchParams.set(k,query.get(k));journeyBack.href=u.pathname+u.search;journeyBack.textContent=single?"← Volver a la simulación":"← Todos los retos";}document.querySelector(".top nav").prepend(journeyBack);
 
-installLogisticsLocale(locale,cases);
+installLogisticsLocale(locale,cases,defs);

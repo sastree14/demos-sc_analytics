@@ -7,7 +7,7 @@ import {installExecutive} from "./sector-executive.js";
 import {scenarioBoard} from "./scenarios.js";
 import {routeStudio} from "./route.js";
 import {allocationPlot,stockGroups} from "./decision-plots.js";
-import {chooseLanguage,preferredLanguage,rememberLanguage} from "./language.js";
+import {chooseLanguage,preferredLanguage,rememberLanguage,syncLanguage} from "./language.js";
 import {INDUSTRY_CATALOG} from "./catalog.js";
 import {BUSINESS_QUESTIONS} from "./problem-copy.js";
 import {MODELS,modelNames,calculate,defaultInputs,metricLabel} from "./models.js";
@@ -58,7 +58,7 @@ function colorInit(){
 function applyLanguage(next){
  language=next;
  document.documentElement.lang=next;
- rememberLanguage(language);
+ syncLanguage(language);
  document.querySelectorAll("[data-i18n]").forEach(el=>{el.textContent=t(el.dataset.i18n);});
  document.querySelectorAll("[data-locale]").forEach(btn=>btn.setAttribute("aria-pressed",String(btn.dataset.locale===next)));
  $("sector-code").textContent=sector.code;

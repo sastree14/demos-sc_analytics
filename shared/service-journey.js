@@ -79,8 +79,7 @@ function overview(){
    const cards=paths.map(c=>`<a class="path-link" href="${E(href(c))}"><span>${E(lang==='es'?c.hook:title(c))}</span><b aria-hidden="true">↗</b></a>`).join('');
    return `<section class="path-family family-${i%5}" id="family-${i}"><h2>${E(familyName(g))}</h2><div class="path-grid">${cards}</div></section>`;
  }).join('');
- const links=groups.map((g,i)=>`<a href="#family-${i}">${E(familyName(g))}</a>`).join('');
- return header()+`<main id="main"><section class="sj-hero"><div class="sj-width hero-columns"><div><p class="kicker">${E(title(service))}</p><h1>${E(hook)}</h1></div><ul class="hero-benefits">${service.paths.slice(0,3).map(c=>`<li>${E(title(c))}</li>`).join('')}</ul></div></section><div class="sj-width"><nav class="family-nav" aria-label="${E(txt.choose)}">${links}</nav>${sections}</div></main>`+end();
+ return header()+`<main id="main"><section class="sj-hero"><div class="sj-width hero-columns"><div><p class="kicker">${E(title(service))}</p><h1>${E(hook)}</h1></div><ul class="hero-benefits">${service.paths.slice(0,3).map(c=>`<li>${E(title(c))}</li>`).join('')}</ul></div></section><div class="sj-width">${sections}</div></main>`+end();
 }
 function controlsFor(c){
  if(extraIds.has(c.id))return extraControls(c.id);

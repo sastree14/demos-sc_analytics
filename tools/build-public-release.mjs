@@ -20,7 +20,7 @@ assert(allowed.length===manifest.publicSectors.length&&allowed.every(x=>typeof x
 if(allowed.length)assert(source,'Commercial source checkout required for an opening.');
 await fs.mkdir(out,{recursive:true});
 assert((await fs.readdir(out)).length===0,'Refusing to overwrite an existing output directory.');
-const shell=['index.html','vercel.json','industry-lab/index.html','industry-lab/app.js','industry-lab/app.css','industry-lab/executive-index.css','industry-lab/language.css','industry-lab/editorial-layout.js','industry-lab/sector-copy.js','industry-lab/language.js','industry-lab/demo-analytics.js','industry-lab/services/index.html','industry-lab/services/preview.js','industry-lab/services/catalog.js','industry-lab/services/services.css'];
+const shell=['index.html','vercel.json','industry-lab/index.html','industry-lab/app.js','industry-lab/app.css','industry-lab/executive-index.css','industry-lab/language.css','industry-lab/editorial-layout.js','industry-lab/sector-copy.js','industry-lab/language.js','industry-lab/demo-analytics.js','industry-lab/services/index.html','shared/applied-cases.js','shared/service-journey.js','shared/service-journey-catalog.js','shared/service-journey-models.js','shared/service-journey.css','shared/service-experience.html','shared/portfolio-engine.js','shared/optimization-engine.js','predictive-models/studio-engine.js','optimization/model.js'];
 async function copy(src,rel){
   const dest=path.resolve(out,rel);
   assert(dest.startsWith(out+path.sep),'Path escapes output: '+rel);

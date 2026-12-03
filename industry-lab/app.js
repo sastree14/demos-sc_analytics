@@ -51,103 +51,66 @@ function applyLanguage(next){
 for(const [l,copy] of Object.entries({es:["Servicios","Solicitar acceso anticipado","Descubre cómo abordamos los retos de 18 industrias. Iremos abriendo las experiencias de forma progresiva."],ca:["Serveis","Demanar accés anticipat","Descobreix com abordem els reptes de 18 indústries. Obrirem les experiències progressivament."],en:["Services","Request early access","Discover how we approach challenges across 18 industries. Experiences will open progressively."]})){labels[l].publicServices=copy[0];labels[l].earlyRequest=copy[1];labels[l].industriesIntro=copy[2];}
 for(const [l,c] of Object.entries({es:["Por servicios","18 industrias. Descubre sus retos y las próximas experiencias.","Siete familias de servicios con experiencias interactivas y soluciones a medida.","Ejemplos interactivos de decisiones empresariales. Explora las industrias y servicios que iremos abriendo progresivamente."],ca:["Per serveis","18 indústries. Descobreix els reptes i les properes experiències.","Set famílies de serveis amb experiències interactives i solucions a mida.","Exemples interactius de decisions empresarials. Explora les indústries i serveis que obrirem progressivament."],en:["By service","18 industries. Discover their challenges and upcoming experiences.","Seven service families with interactive experiences and tailored solutions.","Interactive examples of business decisions. Explore industries and services as we release them."]})){labels[l].capabilityTab=c[0];labels[l].industriesIntro=c[1];labels[l].capabilitiesIntro=c[2];labels[l].heroLead=c[3];}
 const onPublicPages=true;
-const capabilities=[["predictive-models","Predicción y ML","Predicció i ML","Predictive intelligence","Pronósticos, riesgo, clasificación","Pronòstics, risc i classificació","Forecasts, risk and classification"],["optimization","Optimización matemática","Optimització matemàtica","Mathematical optimisation","Asignación, inventario y planificación","Assignació, inventari i planificació","Allocation, inventory and planning"],["automation-ai","Automatización e IA","Automatització i IA","Automation & AI","Workflows, reglas y supervisión","Fluxos, regles i supervisió","Workflows, rules and review"],["modelling-scenarios","Modelización y escenarios","Modelització i escenaris","Modelling & scenarios","Precio, inversión y rentabilidad","Preu, inversió i rendibilitat","Pricing, investment and profit"],["simulations","Simulación y riesgo","Simulació i risc","Simulation & risk","Incertidumbre y contingencias","Incertesa i contingències","Uncertainty and contingencies"],["bi-reporting","BI y reporting","BI i reporting","BI & reporting","Indicadores y reporting ejecutivo","Indicadors i reporting executiu","Metrics and executive reports"],["custom-apps","Aplicaciones a medida","Aplicacions a mida","Custom applications","CRM, aprobaciones y gestión","CRM, aprovacions i gestió","CRM, approvals and management"]];
+const capabilities=[["predictive-models","Machine Learning","Predicció i ML","Predictive intelligence","Predicción, clasificación y patrones","Pronòstics, risc i classificació","Forecasts, risk and classification"],["optimization","Optimización matemática","Optimització matemàtica","Mathematical optimisation","Asignación, inventario y planificación","Assignació, inventari i planificació","Allocation, inventory and planning"],["automation-ai","Automatización e IA","Automatització i IA","Automation & AI","Workflows, reglas y supervisión","Fluxos, regles i supervisió","Workflows, rules and review"],["modelling-scenarios","Modelización y escenarios","Modelització i escenaris","Modelling & scenarios","Precio, inversión y rentabilidad","Preu, inversió i rendibilitat","Pricing, investment and profit"],["simulations","Simulación y riesgo","Simulació i risc","Simulation & risk","Incertidumbre y contingencias","Incertesa i contingències","Uncertainty and contingencies"],["bi-reporting","BI y reporting","BI i reporting","BI & reporting","Indicadores y reporting ejecutivo","Indicadors i reporting executiu","Metrics and executive reports"],["custom-apps","Aplicaciones a medida","Aplicacions a mida","Custom applications","CRM, aprobaciones y gestión","CRM, aprovacions i gestió","CRM, approvals and management"]];
 const iconPaths=["<rect x=\"5\" y=\"13\" width=\"23\" height=\"20\" rx=\"3\"/><path d=\"M28 21h8l7 8v4H28\"/><circle cx=\"14\" cy=\"35\" r=\"4\"/><circle cx=\"36\" cy=\"35\" r=\"4\"/>","<path d=\"M5 14 24 5l19 9v20L24 43 5 34Z\"/><path d=\"m5 14 19 10 19-10M24 24v19M14 10l19 10\"/>","<path d=\"M5 41V20l12-8v10l13-10v10h13v19Z\"/><path d=\"M34 22V6h6v16M12 29h5v5h-5zm11 0h5v5h-5zm11 0h5v5h-5z\"/>","<path d=\"M12 6h10v6l4 5v22a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3V17l4-5Z\"/><path d=\"M8 23h18v12H8M32 15h11l-2 26h-7zm-1 0h13M38 15l2-9\"/>","<path d=\"M17 6h14M20 6v14L8 37a3 3 0 0 0 3 5h26a3 3 0 0 0 3-5L28 20V6M14 30h20\"/><circle cx=\"21\" cy=\"35\" r=\"1.5\"/><circle cx=\"28\" cy=\"38\" r=\"1\"/>","<circle cx=\"24\" cy=\"24\" r=\"13\"/><circle cx=\"24\" cy=\"24\" r=\"8\"/><path d=\"M5 7v12m-3-12v7h6V7M5 19v22M43 7v34m0-34c-5 5-6 13 0 17\"/>","<path d=\"M7 40V7h34v33M4 40h40M18 40V28h12v12\"/><path d=\"M13 13h6v5h-6zm16 0h6v5h-6zM13 23h6m10 0h6\"/><path d=\"M21 9h6\"/>","<path d=\"M9 16h30l4 26H5Z\"/><path d=\"M17 18v-6a7 7 0 0 1 14 0v6\"/><path d=\"M16 32h16\"/>","<rect x=\"5\" y=\"10\" width=\"38\" height=\"32\" rx=\"5\"/><path d=\"M18 10V6h12v4M21 16h6v7h7v6h-7v7h-6v-7h-7v-6h7Z\"/>","<path d=\"M6 42h36M14 42V6h4v36M6 13h36L18 6M7 13l11 10 10-10M34 13v16m-3 0h6v5h-6z\"/>","<path d=\"M5 22 24 6l19 16M10 20v22h28V20M19 42V29h10v13\"/><path d=\"M14 24h4m12 0h4\"/>","<path d=\"M5 16 24 6l19 10v4H5ZM4 44h40M7 40h34M10 36h28M13 20v16m11-16v16m11-16v16\"/>","<rect x=\"6\" y=\"15\" width=\"36\" height=\"27\" rx=\"4\"/><path d=\"M18 15v-6h12v6M6 27h36M21 27v5h6v-5\"/>","<path d=\"m9 39 17-17a11 11 0 0 1 14-14l-7 7 4 4 7-7a11 11 0 0 1-14 14L13 43Z\"/><circle cx=\"13\" cy=\"39\" r=\"1\"/>","<rect x=\"5\" y=\"7\" width=\"38\" height=\"29\" rx=\"4\"/><path d=\"M17 42h14M24 36v6M17 15l-6 6 6 6m14-12 6 6-6 6m-4-14-6 16\"/>","<path d=\"m4 18 20-11 20 11-20 11Z\"/><path d=\"M12 23v12c8 7 16 7 24 0V23m8-5v16\"/>","<path d=\"m27 4-17 25h13l-2 15 17-26H25Z\"/>","<path d=\"M6 12h36v9a6 6 0 0 0 0 12v9H6v-9a6 6 0 0 0 0-12Z\"/><path d=\"M27 15v5m0 5v5m0 5v4M13 27h8\"/>"], serviceIcons=["<path d=\"M5 38V10M5 38h38M10 31l9-10 8 5 13-16\"/><circle cx=\"19\" cy=\"21\" r=\"3\"/><circle cx=\"40\" cy=\"10\" r=\"3\"/>","<path d=\"M8 36 24 8l16 28Z\"/><circle cx=\"24\" cy=\"25\" r=\"5\"/><path d=\"M24 8v12M8 36l12-8m20 8-12-8\"/>","<rect x=\"17\" y=\"5\" width=\"14\" height=\"10\" rx=\"3\"/><rect x=\"4\" y=\"32\" width=\"16\" height=\"11\" rx=\"3\"/><rect x=\"28\" y=\"32\" width=\"16\" height=\"11\" rx=\"3\"/><path d=\"M24 15v9H12v8m12-8h12v8\"/>","<path d=\"M7 39V9m0 30h35M12 32l10-17 10 8 10-13M12 32l10-5 10 5 10-3\"/>","<path d=\"M5 39h38M8 36c8 0 7-25 16-25s8 25 16 25\"/><path d=\"M24 11v28M13 25v14M35 25v14\"/>","<rect x=\"5\" y=\"7\" width=\"38\" height=\"34\" rx=\"3\"/><path d=\"M12 34V22h6v12m5 0V15h6v19m5 0V25h5v9M5 12h38\"/>","<rect x=\"5\" y=\"6\" width=\"38\" height=\"36\" rx=\"4\"/><path d=\"M5 16h38M17 16v26M23 23h13m-13 8h13\"/>"], tones=["#537d8c","#7386a3","#9a7256","#718a56","#6a80a6","#b07871","#b19162","#987caf","#5d8991","#9d815e","#719384","#637eaa","#8176aa","#7b967e","#687db3","#a18065","#558e8a","#a67b96"];
 const lockMarkup="<span class=\"release-lock\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"5\" y=\"10\" width=\"14\" height=\"11\" rx=\"2\"/><path d=\"M8 10V7a4 4 0 0 1 8 0v3m-4 5v2\"/></svg></span>";
 let publicServices=new Set();
 let publicSectors=new Set();
 const requestLabel={es:"Solicitar acceso anticipado",ca:"Demanar accés anticipat",en:"Request early access"};
 const upcoming={es:"Próximamente",ca:"Properament",en:"Coming soon"};
-const servicePrompts = {
+const serviceNames = {
   "predictive-models": [
-    "¿Qué necesitas saber antes de comprometerte?",
-    "Què necessites saber abans de comprometre’t?",
-    "What do you need to know before you commit?",
-    "Anticipar demanda, coste o riesgo",
-    "Anticipar demanda, cost o risc",
-    "Anticipate demand, cost or risk"
+    "Machine Learning",
+    "Machine Learning",
+    "Machine Learning"
   ],
   "optimization": [
-    "¿Dónde rendiría más la próxima hora de tu equipo?",
-    "On rendiria més la propera hora del teu equip?",
-    "Where would one more hour of team time help most?",
-    "Comparar repartos de recursos",
-    "Comparar repartiments de recursos",
-    "Compare resource allocations"
-  ],
-  "automation-ai": [
-    "¿Qué trabajo sigue esperando a que alguien copie un dato?",
-    "Quina feina encara espera que algú copiï una dada?",
-    "What work is waiting for someone to copy a figure?",
-    "Elegir qué automatizar",
-    "Triar què automatitzar",
-    "Choose what to automate"
-  ],
-  "modelling-scenarios": [
-    "¿Cuánto margen te queda si cambias el precio?",
-    "Quin marge et queda si canvies el preu?",
-    "How much margin would a price change leave?",
-    "Probar una hipótesis de negocio",
-    "Provar una hipòtesi de negoci",
-    "Test a business assumption"
+    "Optimización matemática",
+    "Optimització matemàtica",
+    "Mathematical optimisation"
   ],
   "simulations": [
-    "¿Aguantaría tu plan una mala semana?",
-    "El teu pla aguantaria una mala setmana?",
-    "Could your plan withstand a bad week?",
-    "Poner a prueba un plan",
-    "Posar a prova un pla",
-    "Stress-test a plan"
+    "Simulación y riesgo",
+    "Simulació i risc",
+    "Simulation and risk"
+  ],
+  "automation-ai": [
+    "Automatización, RPA y agentes",
+    "Automatització, RPA i agents",
+    "Automation, RPA and agents"
+  ],
+  "modelling-scenarios": [
+    "Modelización y escenarios",
+    "Modelització i escenaris",
+    "Modelling and scenarios"
   ],
   "bi-reporting": [
-    "¿Qué cifra debería hacerte actuar hoy?",
-    "Quina xifra t’hauria de fer actuar avui?",
-    "Which number should prompt action today?",
-    "Investigar una desviación",
-    "Investigar una desviació",
-    "Investigate a variance"
+    "Business Intelligence y estadística",
+    "Business Intelligence i estadística",
+    "Business intelligence and statistics"
   ],
   "custom-apps": [
-    "¿Qué aprobación se ha quedado sin responsable?",
-    "Quina aprovació s’ha quedat sense responsable?",
-    "Which approval is waiting for an owner?",
-    "Seguir una operación de principio a fin",
-    "Seguir una operació de principi a fi",
-    "Trace a transaction from start to finish"
+    "CRM, ERP y aplicaciones a medida",
+    "CRM, ERP i aplicacions a mida",
+    "CRM, ERP and custom applications"
   ]
 };
-const serviceHero = {
-  "es": [
-    "¿Qué decisión te cuesta tomar hoy?",
-    "Elige una pregunta que reconozcas en tu empresa. Descubre qué podrías medir y qué decisión cambiaría con esa información.",
-    "Encontrar mi reto"
-  ],
-  "ca": [
-    "Quina decisió et costa prendre avui?",
-    "Tria una pregunta que reconeguis a la teva empresa. Descobreix què podries mesurar i quina decisió canviaria amb aquesta informació.",
-    "Trobar el meu repte"
-  ],
-  "en": [
-    "Which decision is holding you up today?",
-    "Choose a question you recognise from your business. See what you could measure and which decision that information could change.",
-    "Find my challenge"
-  ]
-};
+const serviceHero = {"es": ["Explora nuestros servicios", "Elige un servicio y descubre sus aplicaciones en tu empresa.", "Ver servicios"], "ca": ["Explora els nostres serveis", "Tria un servei i descobreix les seves aplicacions a la teva empresa.", "Veure serveis"], "en": ["Explore our services", "Choose a service to discover its business applications.", "Explore services"]};
 function makeCard(item,i,isService){
  const code=item[0],available=!onPublicPages||(isService?publicServices:publicSectors).has(code), tone=tones[i];
- const prompt = isService ? servicePrompts[code] : null;
+ const prompt = isService ? serviceNames[code] : null;
  const column = ["es","ca","en"].indexOf(lang);
  const card=document.createElement("article");card.className="industry-card"+(available||isService?"":" industry-locked");card.style.setProperty("--industry-tone",tone);
  const entry=document.createElement(available||isService?"a":"div");entry.className="industry-entry";
- if(available||isService){entry.href=isService?(available?"./services/"+code+"/?lang="+lang:"./services/?service="+code+"&lang="+lang):"./"+code.toLowerCase()+"/overview/?lang="+lang;entry.setAttribute("aria-label",isService?prompt[column]+" · "+prompt[column+3]:cardTitle(item)+" · "+tr("open"));}
+ if(available||isService){entry.href=isService?"./services/?service="+code+"&lang="+lang:"./"+code.toLowerCase()+"/overview/?lang="+lang;entry.setAttribute("aria-label",isService?prompt[column]:cardTitle(item)+" · "+tr("open"));}
  const visual=document.createElement("span");visual.className="release-visual";
  const icon=document.createElement("span");icon.className="industry-icon release-icon";icon.setAttribute("aria-hidden","true");icon.style.color=tone;icon.style.background=tone+"24";
  icon.innerHTML='<svg width="86" height="86" viewBox="0 0 48 48" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">'+(isService?serviceIcons:iconPaths)[i]+'</svg>';
  visual.append(icon);if(!available&&!isService)visual.insertAdjacentHTML("beforeend",lockMarkup);
  const h=document.createElement("h3");h.textContent=isService?prompt[column]:cardTitle(item);
- const p=document.createElement("p");p.textContent=isService?cardTitle(item)+" · "+cardDesc(item):cardDesc(item);
+ const p=document.createElement("p");p.textContent=isService?cardDesc(item):cardDesc(item);
  const status=document.createElement("span");status.className="release-status";status.textContent=available?({es:"Disponible",ca:"Disponible",en:"Available"})[lang]:upcoming[lang];
- entry.append(visual,h,p);if(!isService)entry.append(status);if(available||isService){const action=document.createElement("span");action.className="release-action";action.textContent=(isService?prompt[column+3]:tr("open"))+" →";entry.append(action);}
+ entry.append(visual,h,p);if(!isService)entry.append(status);if(available||isService){const action=document.createElement("span");action.className="release-action";action.textContent=(isService?({es:"Explorar aplicaciones",ca:"Explorar aplicacions",en:"Explore applications"})[lang]:tr("open"))+" →";entry.append(action);}
  card.append(entry);return card;
 }
 const earlyCopy={"es":{"tag":"ACCESO ANTICIPADO","title":"Solicita una demo privada","desc":"¿Te interesa alguna industria o servicio antes de su lanzamiento? Te enseñamos las experiencias personalmente y exploramos tu caso, sin compromiso.","contact":"Solicitar una demo privada","email":"Escríbenos por email","subject":"SC-Analytics | Solicitud de demostración privada","body":"Hola,\n\nMe gustaría conocer una demostración privada de SC-Analytics.\n\nIndustria o servicio de interés: \nEmpresa: \n\nGracias."},"ca":{"tag":"ACCÉS ANTICIPAT","title":"Demana una demo privada","desc":"T’interessa alguna indústria o servei abans del llançament? T’ensenyem les experiències personalment i explorem el teu cas, sense compromís.","contact":"Demanar una demo privada","email":"Escriu-nos per correu","subject":"SC-Analytics | Sol·licitud de demostració privada","body":"Hola,\n\nM’agradaria conèixer una demostració privada de SC-Analytics.\n\nIndústria o servei d’interès: \nEmpresa: \n\nGràcies."},"en":{"tag":"EARLY ACCESS","title":"Request a private demo","desc":"Interested in an industry or service before its launch? We can walk you through the experience and explore your business needs, with no commitment.","contact":"Request a private demo","email":"Email us directly","subject":"SC-Analytics | Private demo request","body":"Hello,\n\nI would like to explore a private SC-Analytics demo.\n\nIndustry or service of interest: \nCompany: \n\nThank you."}};
@@ -167,7 +130,7 @@ function releaseSummary(id){
 function renderIndustries(){byId("industry-grid").replaceChildren(...industries.map((x,i)=>makeCard(x,i,false)));releaseSummary("release-summary");}
 function renderCapabilities(){byId("capability-grid").replaceChildren(...capabilities.map((x,i)=>makeCard(x,i,true)));releaseSummary("service-release-summary");byId("capability-grid").after(byId("service-release-summary"));}
 function updateTabHero(industriesTab){
- document.getElementById("explore-title").textContent=industriesTab?tr("discoverTitle"):({es:"Elige la decisión que quieres mejorar",ca:"Tria la decisió que vols millorar",en:"Choose the decision you want to improve"})[lang];
+ document.getElementById("explore-title").textContent=industriesTab?tr("discoverTitle"):({es:"Servicios",ca:"Serveis",en:"Services"})[lang];
  const keys=["heroTitle","heroLead","explore"];
  keys.forEach((key,i)=>{
    const node=document.querySelector('[data-i18n="'+key+'"]');

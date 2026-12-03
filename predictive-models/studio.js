@@ -258,7 +258,7 @@ function renderReport(r){
  r.quality.forEach(q=>{const row=dom("div");row.append(dom("span","",q.name),dom("b","",q.value));quality.append(row)});
  put("report-method",r.methodology+" Business impact: "+r.impact.note);
 }
-function controlDescriptor(kind){return controlSpecs[(kind==="classification"||kind==="regression")?active:kind]||controlSpecs.forecast;}
+function controlDescriptor(kind){const specs=controlSpecs[(kind==="classification"||kind==="regression")?active:kind]||controlSpecs.forecast;return kind==="forecast"&&!specs.some(x=>x.key==="method")?[...specs,{key:"method",label:"Forecasting method",kind:"choice",choices:[["seasonal","Seasonal baseline"],["trend","Trend + season"],["ensemble","Weighted ensemble"]]}]:specs;}
 function displayControl(value,spec){
  if(spec.key==="sensitivity")return Number(value).toFixed(1)+"σ";
  if(spec.key==="unitCost"||spec.key==="cost")return "€"+fmt(Number(value));
@@ -283,9 +283,9 @@ function controlsForCase(){
   }else{
    section.append(head);head.append(label,help);const box=dom("div","control-choices");
    c.choices.forEach(([v,labelText])=>{
-    const b=dom("button",Number(inputs[c.key])===Number(v)?"selected":"",labelText);b.type="button";b.setAttribute("aria-pressed",String(Number(inputs[c.key])===Number(v)));
+    const b=dom("button",String(inputs[c.key])===String(v)?"selected":"",labelText);b.type="button";b.setAttribute("aria-pressed",String(String(inputs[c.key])===String(v)));
     b.addEventListener("click",()=>{
-     inputs[c.key]=Number(v);box.querySelectorAll("button").forEach(q=>{const selected=q===b;q.classList.toggle("selected",selected);q.setAttribute("aria-pressed",String(selected))});dirty();
+     inputs[c.key]=typeof v==="number"?Number(v):v;box.querySelectorAll("button").forEach(q=>{const selected=q===b;q.classList.toggle("selected",selected);q.setAttribute("aria-pressed",String(selected))});dirty();
     });box.append(b);
    });section.append(box);
   }

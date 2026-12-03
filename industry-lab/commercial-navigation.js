@@ -44,6 +44,27 @@ dialog.demo-contact-dialog::backdrop{background:#102332bb;backdrop-filter:blur(3
 .demo-contact-dialog p.demo-contact-footer{border-top:1px solid #e0e8ed;padding:17px 0 0;margin:23px 0 0;color:#627883;font:400 12px/1.55 system-ui,sans-serif;text-align:left}
 @media(max-width:520px){dialog.demo-dialog.demo-contact-dialog{padding:22px;width:calc(100vw - 24px);max-height:calc(100dvh - 24px)}.demo-contact-dialog a.demo-contact-option{padding:12px;gap:10px}.demo-contact-dialog .demo-contact-title{font-size:14px}.demo-contact-dialog .demo-contact-icon{width:34px;height:34px;flex-basis:34px}}
 .demo-finder-dialog.demo-expert-menu{width:min(92vw,720px)}.demo-finder-dialog .demo-expert-full{display:flex;justify-content:center;min-height:52px;margin:0 0 17px;background:#205655;color:white;border:1px solid #205655;text-align:center}.demo-finder-dialog .demo-expert-full:hover,.demo-finder-dialog .demo-expert-full:focus-visible{background:#153f3f;color:white}.demo-finder-dialog.demo-expert-menu .demo-choice-list{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:600px){.demo-finder-dialog.demo-expert-menu .demo-choice-list{grid-template-columns:1fr}}
+
+dialog.demo-dialog.demo-industry-dialog{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(940px,calc(100vw - 32px));max-width:940px;max-height:calc(100dvh - 32px);height:fit-content;padding:29px;background:white;color:#183748;border:1px solid #d5e0e6;border-radius:12px;box-shadow:0 24px 80px #102e4750;overflow:auto;text-align:left;font:400 15px/1.5 system-ui,sans-serif}
+.demo-industry-dialog::backdrop{background:#102332bb;backdrop-filter:blur(3px)}
+.demo-industry-dialog .demo-dialog-head{margin:0 0 17px}
+.demo-industry-dialog .demo-dialog-close{border:0;background:transparent;color:#526a77;box-shadow:none;width:32px;height:32px;padding:0;min-height:0;font:400 23px/1 system-ui,sans-serif;cursor:pointer}
+.demo-industry-dialog .demo-dialog-close:hover{background:#eef3f6}
+.demo-industry-dialog h2.demo-industry-heading{font:650 clamp(23px,3vw,30px)/1.25 system-ui,sans-serif;letter-spacing:-.4px;margin:0 0 8px;color:#183748;padding:0}
+.demo-industry-dialog h2:focus{outline:none}
+.demo-industry-dialog p.demo-industry-intro{font:400 14px/1.5 system-ui,sans-serif;color:#526a77;margin:0 0 22px}
+.demo-industry-dialog .demo-industry-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:0;margin:0;background:transparent;width:100%}
+.demo-industry-dialog .demo-industry-tile{box-sizing:border-box;display:flex;align-items:center;justify-content:flex-start;gap:12px;min-height:74px;padding:12px;margin:0;border:1px solid #c5d5df;border-radius:7px;background:#f8fafb;color:#183748;text-decoration:none;text-align:left;white-space:normal;box-shadow:none;line-height:1.35}
+.demo-industry-dialog a.demo-industry-tile:hover,.demo-industry-dialog a.demo-industry-tile:focus-visible{background:#e5edf5;border-color:#8faec1;outline:2px solid #42698f;outline-offset:2px;color:#183748}
+.demo-industry-dialog .demo-industry-tile.is-current{border-color:#729b93;background:#e8f1ed}
+.demo-industry-dialog .demo-industry-tile.is-locked{background:#f6f7f8;color:#526a77}
+.demo-industry-dialog .demo-industry-icon{display:grid;place-items:center;flex:0 0 43px;width:43px;height:43px;border-radius:7px;box-shadow:0 1px 3px #102e4714}
+.demo-industry-dialog .demo-industry-icon svg{width:29px;height:29px;display:block}
+.demo-industry-dialog .demo-industry-name{display:flex;flex-direction:column;gap:3px;min-width:0}
+.demo-industry-dialog .demo-industry-name strong{font:650 13.5px/1.4 system-ui,sans-serif;overflow-wrap:anywhere}
+.demo-industry-dialog .demo-industry-name small{font:400 11px/1.35 system-ui,sans-serif;color:#627883}
+@media(max-width:780px){.demo-industry-dialog .demo-industry-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){dialog.demo-dialog.demo-industry-dialog{padding:20px;width:calc(100vw - 24px);max-height:calc(100dvh - 24px)}.demo-industry-dialog .demo-industry-grid{grid-template-columns:1fr;gap:8px}.demo-industry-dialog .demo-industry-tile{min-height:61px;padding:9px 12px}.demo-industry-dialog .demo-industry-icon{flex-basis:38px;width:38px;height:38px}}
 `;document.head.append(s);}
 function dialog(lang,kicker,title){styles();const old=document.querySelector("dialog.demo-dialog");if(old){old.close();old.remove();}const d=element("dialog","demo-dialog");d.setAttribute("aria-label",title);const top=element("div","demo-dialog-head");top.append(element("small","",kicker));const close=element("button","demo-dialog-close","×");close.type="button";close.setAttribute("aria-label",word(lang,"Cerrar","Tancar","Close"));close.onclick=()=>d.close();top.append(close);const body=element("div","demo-dialog-body");d.append(top,body);document.body.append(d);d.addEventListener("close",()=>d.remove(),{once:true});return {d,body};}
 function choice(label,href){const n=element(href?"a":"button","demo-choice");if(href)n.href=href;else n.type="button";n.append(element("span","",label));return n;}
@@ -93,3 +114,56 @@ export function installChallengeFinder(trigger,lang,groups,{expert=false,fullHre
  function categories(){body.replaceChildren(element("h2","",title),element("p","",w("Selecciona una categoría.","Tria una categoria.","Choose a category.")));const list=element("div","demo-choice-list");groups.forEach(g=>{const a=choice(g.label);a.onclick=()=>cases(g);list.append(a);});body.append(list);}
  function cases(g){const back=element("button","demo-dialog-back",w("Cambiar categoría","Canviar categoria","Change category"));back.type="button";back.onclick=()=>{categories();body.querySelector("button.demo-choice")?.focus();};body.replaceChildren(element("h2","",g.label),element("p","",w("Selecciona el reto que quieres explorar.","Tria el repte que vols explorar.","Choose the challenge to explore.")));const list=element("div","demo-choice-list cases");g.cases.forEach(c=>list.append(choice(c.label,c.href)));body.append(list,back);list.querySelector("a")?.focus();}
  if(expert&&fullHref){body.replaceChildren(element("h2","",w("¿Por dónde empezamos?","Per on comencem?","Where shall we start?")));const full=choice(w("Explorar la solución completa","Explorar la solució completa","Explore the full solution"),fullHref);full.classList.add("demo-expert-full");body.append(full,element("p","",w("O elige una solución concreta.","O tria una solució concreta.","Or choose a specific solution.")));const list=element("div","demo-choice-list");groups.flatMap(g=>g.cases).forEach(c=>list.append(choice(c.label,c.href)));body.append(list);d.classList.add("demo-expert-menu");}else categories();d.showModal();});}
+
+export const industries=[
+["SC01","Logística y transporte","Logística i transport","Logistics & transport","Rutas, asignación, puntualidad y margen","Rutes, assignació, puntualitat i marge","Routing, capacity, delivery performance and margin"],
+["SC02","Distribución mayorista","Distribució majorista","Wholesale distribution","Stock, reposición y capital","Estoc, reposició i capital","Stock, replenishment and working capital"],
+["SC03","Industria manufacturera","Indústria manufacturera","Manufacturing","Producción, cuellos de botella y recursos","Producció, colls d'ampolla i recursos","Production, bottlenecks and resources"],
+["SC04","Alimentación y bebidas","Alimentació i begudes","Food & beverage","Demanda, caducidad y merma","Demanda, caducitat i minva","Demand, shelf life and waste"],
+["SC05","Farmacéutico y químico","Farmacèutic i químic","Pharma & chemicals","Lotes, rendimiento y trazabilidad","Lots, rendiment i traçabilitat","Batches, yield and traceability"],
+["SC06","Restauración organizada","Restauració organitzada","Restaurant groups","Turnos, ingredientes y servicio","Torns, ingredients i servei","Staffing, ingredients and service"],
+["SC07","Hoteles y alojamientos","Hotels i allotjaments","Hotels & accommodation","Ocupación, ingresos y personal","Ocupació, ingressos i personal","Occupancy, revenue and staffing"],
+["SC08","Retail y e-commerce","Retail i comerç electrònic","Retail & e-commerce","Promociones, margen y devoluciones","Promocions, marge i devolucions","Promotions, margins and returns"],
+["SC09","Clínicas y centros sanitarios","Clíniques i centres sanitaris","Healthcare clinics","Agendas y capacidad","Agendes i capacitat","Scheduling and capacity"],
+["SC10","Construcción e instalaciones","Construcció i instal·lacions","Construction & installation","Coste, planificación y materiales","Cost, planificació i materials","Costs, schedules and materials"],
+["SC11","Inmobiliario y gestión de activos","Immobiliari i gestió d'actius","Real estate & asset management","Ocupación, caja y mantenimiento","Ocupació, caixa i manteniment","Occupancy, cash flow and maintenance"],
+["SC12","Finanzas y seguros","Finances i assegurances","Finance & insurance","Riesgo, alertas y siniestros","Risc, alertes i sinistres","Risk, alerts and claims"],
+["SC13","Consultorías y servicios profesionales","Consultories i serveis professionals","Consulting & professional services","Proyectos, capacidad y rentabilidad","Projectes, capacitat i rendibilitat","Projects, capacity and profitability"],
+["SC14","Servicios y mantenimiento","Serveis i manteniment","Field service & maintenance","Técnicos, SLA y repuestos","Tècnics, SLA i recanvis","Technicians, SLAs and spare parts"],
+["SC15","Tecnología, software y SaaS","Tecnologia, software i SaaS","Technology, software & SaaS","Retención, activación e IA","Retenció, activació i IA","Retention, activation and AI"],
+["SC16","Educación y formación","Educació i formació","Education & training","Abandono, horarios y recursos","Abandonament, horaris i recursos","Retention, schedules and resources"],
+["SC17","Energía y servicios industriales","Energia i serveis industrials","Energy & industrial services","Picos, consumo y equipos","Pics, consum i equips","Peaks, energy usage and equipment"],
+["SC18","Turismo, ocio y eventos","Turisme, oci i esdeveniments","Tourism, leisure & events","Aforo, demanda y precios","Aforament, demanda i preus","Attendance, demand and pricing"]
+];
+export const iconPaths=["<rect x=\"5\" y=\"13\" width=\"23\" height=\"20\" rx=\"3\"/><path d=\"M28 21h8l7 8v4H28\"/><circle cx=\"14\" cy=\"35\" r=\"4\"/><circle cx=\"36\" cy=\"35\" r=\"4\"/>","<path d=\"M5 14 24 5l19 9v20L24 43 5 34Z\"/><path d=\"m5 14 19 10 19-10M24 24v19M14 10l19 10\"/>","<path d=\"M5 41V20l12-8v10l13-10v10h13v19Z\"/><path d=\"M34 22V6h6v16M12 29h5v5h-5zm11 0h5v5h-5zm11 0h5v5h-5z\"/>","<path d=\"M12 6h10v6l4 5v22a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3V17l4-5Z\"/><path d=\"M8 23h18v12H8M32 15h11l-2 26h-7zm-1 0h13M38 15l2-9\"/>","<path d=\"M17 6h14M20 6v14L8 37a3 3 0 0 0 3 5h26a3 3 0 0 0 3-5L28 20V6M14 30h20\"/><circle cx=\"21\" cy=\"35\" r=\"1.5\"/><circle cx=\"28\" cy=\"38\" r=\"1\"/>","<circle cx=\"24\" cy=\"24\" r=\"13\"/><circle cx=\"24\" cy=\"24\" r=\"8\"/><path d=\"M5 7v12m-3-12v7h6V7M5 19v22M43 7v34m0-34c-5 5-6 13 0 17\"/>","<path d=\"M7 40V7h34v33M4 40h40M18 40V28h12v12\"/><path d=\"M13 13h6v5h-6zm16 0h6v5h-6zM13 23h6m10 0h6\"/><path d=\"M21 9h6\"/>","<path d=\"M9 16h30l4 26H5Z\"/><path d=\"M17 18v-6a7 7 0 0 1 14 0v6\"/><path d=\"M16 32h16\"/>","<rect x=\"5\" y=\"10\" width=\"38\" height=\"32\" rx=\"5\"/><path d=\"M18 10V6h12v4M21 16h6v7h7v6h-7v7h-6v-7h-7v-6h7Z\"/>","<path d=\"M6 42h36M14 42V6h4v36M6 13h36L18 6M7 13l11 10 10-10M34 13v16m-3 0h6v5h-6z\"/>","<path d=\"M5 22 24 6l19 16M10 20v22h28V20M19 42V29h10v13\"/><path d=\"M14 24h4m12 0h4\"/>","<path d=\"M5 16 24 6l19 10v4H5ZM4 44h40M7 40h34M10 36h28M13 20v16m11-16v16m11-16v16\"/>","<rect x=\"6\" y=\"15\" width=\"36\" height=\"27\" rx=\"4\"/><path d=\"M18 15v-6h12v6M6 27h36M21 27v5h6v-5\"/>","<path d=\"m9 39 17-17a11 11 0 0 1 14-14l-7 7 4 4 7-7a11 11 0 0 1-14 14L13 43Z\"/><circle cx=\"13\" cy=\"39\" r=\"1\"/>","<rect x=\"5\" y=\"7\" width=\"38\" height=\"29\" rx=\"4\"/><path d=\"M17 42h14M24 36v6M17 15l-6 6 6 6m14-12 6 6-6 6m-4-14-6 16\"/>","<path d=\"m4 18 20-11 20 11-20 11Z\"/><path d=\"M12 23v12c8 7 16 7 24 0V23m8-5v16\"/>","<path d=\"m27 4-17 25h13l-2 15 17-26H25Z\"/>","<path d=\"M6 12h36v9a6 6 0 0 0 0 12v9H6v-9a6 6 0 0 0 0-12Z\"/><path d=\"M27 15v5m0 5v5m0 5v4M13 27h8\"/>"];
+export const tones=["#537d8c","#7386a3","#9a7256","#718a56","#6a80a6","#b07871","#b19162","#987caf","#5d8991","#9d815e","#719384","#637eaa","#8176aa","#7b967e","#687db3","#a18065","#558e8a","#a67b96"];
+
+const industryPickerBindings=new WeakSet();
+const sectorRoot=()=>new URL("./",import.meta.url);
+export async function publishedIndustries(){
+ try{const response=await fetch(new URL("releases.json",sectorRoot()),{cache:"no-store"});if(!response.ok)return new Set();const data=await response.json();return new Set(Array.isArray(data.publicSectors)?data.publicSectors:[]);}catch{return new Set();}
+}
+export function openIndustryPicker(lang,allowed=null,current=""){
+ const w=(es,ca,en)=>word(lang,es,ca,en),title=w("Elige tu industria","Tria la teva indústria","Choose your industry");
+ const {d,body}=dialog(lang,"SC-ANALYTICS",title);d.classList.add("demo-industry-dialog");
+ const h=element("h2","demo-industry-heading",title);h.tabIndex=-1;
+ body.append(h,element("p","demo-industry-intro",w("Selecciona el sector que quieres explorar.","Selecciona el sector que vols explorar.","Select the industry you want to explore.")));
+ const grid=element("div","demo-industry-grid"),index=({es:1,ca:2,en:3})[lang]||1;
+ for(let i=0;i<industries.length;i++){
+  const item=industries[i],code=item[0],available=allowed===null||allowed.has(code);
+  const a=element(available?"a":"div","demo-industry-tile");a.dataset.sector=code;
+  if(available){const u=new URL(code.toLowerCase()+"/overview/",sectorRoot());u.searchParams.set("lang",lang);for(const k of ["utm_source","utm_medium","utm_campaign","utm_content"]){const v=new URL(location.href).searchParams.get(k);if(v)u.searchParams.set(k,v);}a.href=u.href;}
+  else{a.classList.add("is-locked");a.setAttribute("aria-disabled","true");}
+  if(code===current){a.classList.add("is-current");if(available)a.setAttribute("aria-current","page");}
+  const icon=element("span","demo-industry-icon");icon.setAttribute("aria-hidden","true");icon.style.color=tones[i];icon.style.background=tones[i]+"24";
+  icon.innerHTML='<svg width="29" height="29" viewBox="0 0 48 48" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">'+iconPaths[i]+'</svg>';
+  const copy=element("span","demo-industry-name");copy.append(element("strong","",item[index]));
+  if(!available)copy.append(element("small","",w("Próximamente","Properament","Coming soon")));
+  a.append(icon,copy);grid.append(a);
+ }
+ body.append(grid);d.showModal();h.focus({preventScroll:true});
+}
+export function installIndustryPicker(trigger,{enabled=()=>true,allowed=()=>null,current=()=>""}={}){
+ if(!trigger||industryPickerBindings.has(trigger))return;industryPickerBindings.add(trigger);trigger.setAttribute("aria-haspopup","dialog");
+ trigger.addEventListener("click",async ev=>{if(!enabled()||ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.altKey||ev.button!==0)return;ev.preventDefault();const lang=document.documentElement.lang||"es";const value=allowed();const sectors=value&&typeof value.then==="function"?await value:value;openIndustryPicker(lang,sectors,current());});
+}

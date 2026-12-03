@@ -1,3 +1,4 @@
+import {installIndustryPicker} from "./commercial-navigation.js";
 import {installCaseContext} from "./deep-case-context.js";
 import {modelMechanism,modelLimits} from "./journey-assumptions.js";
 import {inputOrigin} from "./journey-provenance.js";
@@ -702,5 +703,6 @@ function configure(){
  chooseLanguage(language,applyLanguage);
 }
 configure();
+installIndustryPicker(document.querySelector('.toplinks a[data-i18n="all"]'),{current:()=>sector.code});
 
 window.addEventListener("pageshow",e=>{if(e.persisted)location.reload();});

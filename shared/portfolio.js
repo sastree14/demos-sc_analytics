@@ -204,4 +204,6 @@ $("reset").addEventListener("click",()=>{if(busy)return;inputs=getInitial(active
 $("calculate").addEventListener("click",()=>{reviewed=new Set();execute()});
 $("print").addEventListener("click",experience.printFullReport);
 $("download-report").addEventListener("click",experience.downloadFullReport);
-paintCases();choose(active,false);
+const deepQuery=new URLSearchParams(location.search);const deepCase=deepQuery.get("case");
+paintCases();choose(module.cases.some(c=>c.id===deepCase)?deepCase:active,false);
+if(deepQuery.get("from")==="service-journey"){const link=create("a","light-link","← Volver a la experiencia");link.href="../shared/service-experience.html?service="+encodeURIComponent(module.id)+"&case="+encodeURIComponent(active)+"&lang="+encodeURIComponent(deepQuery.get("lang")||"es");link.style.cssText="display:inline-block;margin:12px 0;font-weight:700";document.querySelector(".hero-copy")?.prepend(link);}

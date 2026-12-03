@@ -20,7 +20,7 @@ assert(allowed.length===manifest.publicSectors.length&&allowed.every(x=>typeof x
 if(allowed.length)assert(source,'Commercial source checkout required for an opening.');
 await fs.mkdir(out,{recursive:true});
 assert((await fs.readdir(out)).length===0,'Refusing to overwrite an existing output directory.');
-const shell=['index.html','vercel.json','industry-lab/index.html','industry-lab/app.js','industry-lab/app.css','industry-lab/executive-index.css','industry-lab/language.css','industry-lab/editorial-layout.js','industry-lab/sector-copy.js','industry-lab/language.js','industry-lab/demo-analytics.js'];
+const shell=['index.html','vercel.json','industry-lab/index.html','industry-lab/app.js','industry-lab/app.css','industry-lab/executive-index.css','industry-lab/language.css','industry-lab/editorial-layout.js','industry-lab/sector-copy.js','industry-lab/language.js','industry-lab/demo-analytics.js','industry-lab/services/index.html','industry-lab/services/preview.js','industry-lab/services/catalog.js','industry-lab/services/services.css'];
 async function copy(src,rel){
   const dest=path.resolve(out,rel);
   assert(dest.startsWith(out+path.sep),'Path escapes output: '+rel);
@@ -29,7 +29,7 @@ async function copy(src,rel){
 }
 for(const rel of shell)await copy(path.join(root,rel),rel);
 const lab=path.join(out,'industry-lab');
-await fs.writeFile(path.join(lab,'releases.json'),JSON.stringify({publicSectors:allowed,mode:'public',version:1})+'\n');
+await fs.writeFile(path.join(lab,'releases.json'),JSON.stringify({publicSectors:allowed,publicServices:manifest.publicServices||[],mode:'public',version:2})+'\n');
 const permitted=/\.(?:html|css|js|mjs|json|svg|png|jpe?g|webp|woff2?|ico)$/i;
 const excluded=/(?:^|[.\/_-])(?:test|tests|spec|qa|browser_qa|journey-browser-qa)(?:[.\/_-]|$)/i;
 async function copySector(dir,rel){

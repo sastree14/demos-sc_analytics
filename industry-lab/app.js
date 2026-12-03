@@ -43,6 +43,7 @@ function applyLanguage(next){
  document.querySelectorAll("[data-i18n]").forEach(node=>node.textContent=tr(node.dataset.i18n));
  document.querySelectorAll("[data-lang]").forEach(btn=>btn.setAttribute("aria-pressed",String(btn.dataset.lang===lang)));
  renderIndustries();renderCapabilities();renderTour();
+ updateTabHero(!byId("industries").hidden);
  const home=byId("catalogue-home");if(home)home.href="./?tab=industries&lang="+lang;
 
  try{sessionStorage.setItem("scLabLocale",lang);}catch(_){}
@@ -57,19 +58,96 @@ let publicServices=new Set();
 let publicSectors=new Set();
 const requestLabel={es:"Solicitar acceso anticipado",ca:"Demanar accés anticipat",en:"Request early access"};
 const upcoming={es:"Próximamente",ca:"Properament",en:"Coming soon"};
+const servicePrompts = {
+  "predictive-models": [
+    "¿Qué necesitas saber antes de comprometerte?",
+    "Què necessites saber abans de comprometre’t?",
+    "What do you need to know before you commit?",
+    "Anticipar demanda, coste o riesgo",
+    "Anticipar demanda, cost o risc",
+    "Anticipate demand, cost or risk"
+  ],
+  "optimization": [
+    "¿Dónde rendiría más la próxima hora de tu equipo?",
+    "On rendiria més la propera hora del teu equip?",
+    "Where would one more hour of team time help most?",
+    "Comparar repartos de recursos",
+    "Comparar repartiments de recursos",
+    "Compare resource allocations"
+  ],
+  "automation-ai": [
+    "¿Qué trabajo sigue esperando a que alguien copie un dato?",
+    "Quina feina encara espera que algú copiï una dada?",
+    "What work is waiting for someone to copy a figure?",
+    "Elegir qué automatizar",
+    "Triar què automatitzar",
+    "Choose what to automate"
+  ],
+  "modelling-scenarios": [
+    "¿Cuánto margen te queda si cambias el precio?",
+    "Quin marge et queda si canvies el preu?",
+    "How much margin would a price change leave?",
+    "Probar una hipótesis de negocio",
+    "Provar una hipòtesi de negoci",
+    "Test a business assumption"
+  ],
+  "simulations": [
+    "¿Aguantaría tu plan una mala semana?",
+    "El teu pla aguantaria una mala setmana?",
+    "Could your plan withstand a bad week?",
+    "Poner a prueba un plan",
+    "Posar a prova un pla",
+    "Stress-test a plan"
+  ],
+  "bi-reporting": [
+    "¿Qué cifra debería hacerte actuar hoy?",
+    "Quina xifra t’hauria de fer actuar avui?",
+    "Which number should prompt action today?",
+    "Investigar una desviación",
+    "Investigar una desviació",
+    "Investigate a variance"
+  ],
+  "custom-apps": [
+    "¿Qué aprobación se ha quedado sin responsable?",
+    "Quina aprovació s’ha quedat sense responsable?",
+    "Which approval is waiting for an owner?",
+    "Seguir una operación de principio a fin",
+    "Seguir una operació de principi a fi",
+    "Trace a transaction from start to finish"
+  ]
+};
+const serviceHero = {
+  "es": [
+    "¿Qué decisión te cuesta tomar hoy?",
+    "Elige una pregunta que reconozcas en tu empresa. Descubre qué podrías medir y qué decisión cambiaría con esa información.",
+    "Encontrar mi reto"
+  ],
+  "ca": [
+    "Quina decisió et costa prendre avui?",
+    "Tria una pregunta que reconeguis a la teva empresa. Descobreix què podries mesurar i quina decisió canviaria amb aquesta informació.",
+    "Trobar el meu repte"
+  ],
+  "en": [
+    "Which decision is holding you up today?",
+    "Choose a question you recognise from your business. See what you could measure and which decision that information could change.",
+    "Find my challenge"
+  ]
+};
 function makeCard(item,i,isService){
  const code=item[0],available=!onPublicPages||(isService?publicServices:publicSectors).has(code), tone=tones[i];
- const card=document.createElement("article");card.className="industry-card"+(available?"":" industry-locked");card.style.setProperty("--industry-tone",tone);
- const entry=document.createElement(available?"a":"div");entry.className="industry-entry";
- if(available){entry.href=isService?"./services/"+code+"/?lang="+lang:"./"+code.toLowerCase()+"/overview/?lang="+lang;entry.setAttribute("aria-label",cardTitle(item)+" · "+tr("open"));}
+ const prompt = isService ? servicePrompts[code] : null;
+ const column = ["es","ca","en"].indexOf(lang);
+ const card=document.createElement("article");card.className="industry-card"+(available||isService?"":" industry-locked");card.style.setProperty("--industry-tone",tone);
+ const entry=document.createElement(available||isService?"a":"div");entry.className="industry-entry";
+ if(available||isService){entry.href=isService?(available?"./services/"+code+"/?lang="+lang:"./services/?service="+code+"&lang="+lang):"./"+code.toLowerCase()+"/overview/?lang="+lang;entry.setAttribute("aria-label",cardTitle(item)+" · "+tr("open"));}
  const visual=document.createElement("span");visual.className="release-visual";
  const icon=document.createElement("span");icon.className="industry-icon release-icon";icon.setAttribute("aria-hidden","true");icon.style.color=tone;icon.style.background=tone+"24";
  icon.innerHTML='<svg width="86" height="86" viewBox="0 0 48 48" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">'+(isService?serviceIcons:iconPaths)[i]+'</svg>';
- visual.append(icon);if(!available)visual.insertAdjacentHTML("beforeend",lockMarkup);
- const h=document.createElement("h3");h.textContent=cardTitle(item);
- const p=document.createElement("p");p.textContent=cardDesc(item);
+ visual.append(icon);if(!available&&!isService)visual.insertAdjacentHTML("beforeend",lockMarkup);
+ const h=document.createElement("h3");h.textContent=isService?prompt[column]:cardTitle(item);
+ const p=document.createElement("p");p.textContent=isService?cardTitle(item)+" · "+cardDesc(item):cardDesc(item);
  const status=document.createElement("span");status.className="release-status";status.textContent=available?({es:"Disponible",ca:"Disponible",en:"Available"})[lang]:upcoming[lang];
- entry.append(visual,h,p,status);if(available){const action=document.createElement("span");action.className="release-action";action.textContent=tr("open")+" →";entry.append(action);}
+ entry.append(visual,h,p);if(!isService)entry.append(status);if(available||isService){const action=document.createElement("span");action.className="release-action";action.textContent=(isService?prompt[column+3]:tr("open"))+" →";entry.append(action);}
  card.append(entry);return card;
 }
 const earlyCopy={"es":{"tag":"ACCESO ANTICIPADO","title":"Solicita una demo privada","desc":"¿Te interesa alguna industria o servicio antes de su lanzamiento? Te enseñamos las experiencias personalmente y exploramos tu caso, sin compromiso.","contact":"Solicitar una demo privada","email":"Escríbenos por email","subject":"SC-Analytics | Solicitud de demostración privada","body":"Hola,\n\nMe gustaría conocer una demostración privada de SC-Analytics.\n\nIndustria o servicio de interés: \nEmpresa: \n\nGracias."},"ca":{"tag":"ACCÉS ANTICIPAT","title":"Demana una demo privada","desc":"T’interessa alguna indústria o servei abans del llançament? T’ensenyem les experiències personalment i explorem el teu cas, sense compromís.","contact":"Demanar una demo privada","email":"Escriu-nos per correu","subject":"SC-Analytics | Sol·licitud de demostració privada","body":"Hola,\n\nM’agradaria conèixer una demostració privada de SC-Analytics.\n\nIndústria o servei d’interès: \nEmpresa: \n\nGràcies."},"en":{"tag":"EARLY ACCESS","title":"Request a private demo","desc":"Interested in an industry or service before its launch? We can walk you through the experience and explore your business needs, with no commitment.","contact":"Request a private demo","email":"Email us directly","subject":"SC-Analytics | Private demo request","body":"Hello,\n\nI would like to explore a private SC-Analytics demo.\n\nIndustry or service of interest: \nCompany: \n\nThank you."}};
@@ -88,8 +166,16 @@ function releaseSummary(id){
 }
 function renderIndustries(){byId("industry-grid").replaceChildren(...industries.map((x,i)=>makeCard(x,i,false)));releaseSummary("release-summary");}
 function renderCapabilities(){byId("capability-grid").replaceChildren(...capabilities.map((x,i)=>makeCard(x,i,true)));releaseSummary("service-release-summary");}
+function updateTabHero(industriesTab){
+ const keys=["heroTitle","heroLead","explore"];
+ keys.forEach((key,i)=>{
+   const node=document.querySelector('[data-i18n="'+key+'"]');
+   if(node)node.textContent=industriesTab?tr(key):serviceHero[lang][i];
+ });
+}
 function selectTab(target,updateUrl=true){
  const industriesTab=target==="industries";
+ updateTabHero(industriesTab);
  byId("industries").hidden=!industriesTab;byId("capabilities").hidden=industriesTab;
  byId("tab-industries").setAttribute("aria-selected",String(industriesTab));
  byId("tab-capabilities").setAttribute("aria-selected",String(!industriesTab));

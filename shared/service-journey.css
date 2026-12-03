@@ -58,3 +58,5 @@
 .path-grid .path-link {align-items:flex-start}
 
 .series-scroll{overflow-x:auto}.series-scroll svg{min-width:470px}.chart .legend,.chart .paired,.chart .cost-band small{font-size:16px;line-height:1.45}
+
+.sj-input-help{grid-column:1/-1;color:#425e72;font-size:12px;line-height:1.45}.sj-input-help summary{display:flex;align-items:center;gap:6px;list-style:none;cursor:pointer;font-weight:600;padding:3px 0}.sj-input-help summary::-webkit-details-marker{display:none}.sj-input-help summary i{font:700 12px/18px system-ui;text-align:center;width:18px;height:18px;border:1px solid #aebec9;border-radius:50%;background:#fff}.sj-input-help p{margin:6px 0 0;background:#f5f8fa;border:1px solid #dbe5e9;padding:9px;border-radius:5px;font-size:13px}.control:has(.sj-input-help){row-gap:6px}

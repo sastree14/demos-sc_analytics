@@ -1,3 +1,4 @@
+import {chooseLanguage,preferredLanguage,rememberLanguage} from "./language.js";
 
 
 
@@ -159,12 +160,14 @@ byId("close-tour").addEventListener("click",closeTour);byId("tour-skip").addEven
 byId("tour-back").addEventListener("click",()=>{step=Math.max(0,step-1);renderTour();});
 byId("tour-next").addEventListener("click",()=>{if(step<3){step++;renderTour();}else{closeTour();byId("discover").scrollIntoView({behavior:"smooth"});}});
 tour.addEventListener("close",()=>{try{sessionStorage.setItem("scLabTourSeen","1");}catch(_){}});
-document.querySelectorAll("[data-lang]").forEach(btn=>btn.addEventListener("click",()=>applyLanguage(btn.dataset.lang)));
+document.querySelectorAll("[data-lang]").forEach(btn=>btn.addEventListener("click",()=>{rememberLanguage(btn.dataset.lang);applyLanguage(btn.dataset.lang);}));
 byId("tab-industries").addEventListener("click",()=>selectTab("industries"));byId("tab-capabilities").addEventListener("click",()=>selectTab("capabilities"));
 try{const stored=sessionStorage.getItem("scLabLocale");if(["es","ca","en"].includes(stored))lang=stored;}catch(_){}
 const requestedLang=new URLSearchParams(location.search).get("lang");if(["es","ca","en"].includes(requestedLang))lang=requestedLang;
+lang=preferredLanguage(lang);
 applyLanguage(lang);
 selectTab(new URLSearchParams(location.search).get("tab")==="services"?"capabilities":"industries",false);
+chooseLanguage(lang,applyLanguage);
 // Analytics is non-critical and must not prevent the catalogue from rendering.
 import("./demo-analytics.js").catch(()=>{});
 

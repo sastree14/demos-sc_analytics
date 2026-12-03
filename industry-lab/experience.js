@@ -7,7 +7,7 @@ import {installExecutive} from "./sector-executive.js";
 import {scenarioBoard} from "./scenarios.js";
 import {routeStudio} from "./route.js";
 import {allocationPlot,stockGroups} from "./decision-plots.js";
-import {chooseLanguage} from "./language.js";
+import {chooseLanguage,preferredLanguage,rememberLanguage} from "./language.js";
 import {INDUSTRY_CATALOG} from "./catalog.js";
 import {BUSINESS_QUESTIONS} from "./problem-copy.js";
 import {MODELS,modelNames,calculate,defaultInputs,metricLabel} from "./models.js";
@@ -682,7 +682,7 @@ function renderTour(){
 function openTour(){tutorialStep=0;renderTour();dialog.showModal();}
 function configure(){
  colorInit();
- document.querySelectorAll("[data-locale]").forEach(btn=>btn.addEventListener("click",()=>applyLanguage(btn.dataset.locale)));
+ document.querySelectorAll("[data-locale]").forEach(btn=>btn.addEventListener("click",()=>{rememberLanguage(btn.dataset.locale);applyLanguage(btn.dataset.locale);}));
  $("mobile-case").addEventListener("change",e=>chooseProblem(e.target.value));
  $("run").addEventListener("click",()=>executive?executive.run():execute());
  $("reset").addEventListener("click",()=>{values=defaultInputs(problem.model,problem.scenario_seed);result=calculate(problem.model,values);lastValues={...values};renderInputs();renderResults();renderComparison();$("unsaved").hidden=true;});
@@ -697,6 +697,7 @@ function configure(){
  $("guide-next").addEventListener("click",()=>{if(tutorialStep===4){closeTour();$("input-grid").scrollIntoView({block:"center",behavior:"smooth"});}else{tutorialStep++;renderTour();}});
  dialog.addEventListener("close",()=>{try{sessionStorage.setItem("scIndustryTourSeen","yes");}catch(_){}});
  if(enhanced)executive=installExecutive({get:()=>({sector,problem,values,lastValues,result,language,snapshots}),MODELS,calculate,defaultInputs,metricLabel,format,tr,word,caseName,sectorName,labelFor,seriesName,chooseProblem,buildNav,renderInputs,execute,renderChart,apply:(next)=>{values={...next};renderInputs();execute();},palette});
+ language=preferredLanguage(language);
  applyLanguage(language);
  chooseLanguage(language,applyLanguage);
 }

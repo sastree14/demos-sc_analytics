@@ -1,3 +1,4 @@
+import {preferredLanguage,choosePageLanguage,rememberLanguage} from "../industry-lab/language.js";
 import {services,getService,extraIds} from './service-journey-catalog.js';
 import {extraControls,extraDefaults,runExtra} from './service-journey-models.js';
 import {byId,initial as predictionDefaults,controlSpecs,runCase} from '../predictive-models/studio-engine.js';
@@ -6,7 +7,7 @@ import {optimizationCase,initialOptimization,runOptimizationCase} from './optimi
 
 const q=new URLSearchParams(location.search),service=getService(q.get('service')),selected=service.paths.find(c=>c.id===q.get('case')),publicView=document.body.dataset.audience==='public',deep=!publicView&&q.get('layer')==='deep'&&!!selected;
 const stored=(()=>{try{return sessionStorage.getItem('scLabLocale')}catch{return null}})();
-const lang=['es','ca','en'].includes(q.get('lang'))?q.get('lang'):['es','ca','en'].includes(stored)?stored:'es';
+const lang=preferredLanguage(navigator.language?.startsWith('ca')?'ca':navigator.language?.startsWith('en')?'en':'es');
 const L=(es,ca,en)=>({es,ca,en})[lang],title=x=>x.title[lang],E=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
 const fmt=x=>new Intl.NumberFormat(lang,{maximumFractionDigits:2}).format(x);
@@ -141,7 +142,7 @@ function display(v,c){
 }
 function controlHtml(c){
  const v=draft[c.key],label=ctlLabel(c),hint=c.hint||L('Modifica este valor y aplica la hipótesis para ver su efecto en las métricas.','Modifica aquest valor i aplica la hipòtesi per veure l’efecte.','Change this value and apply the hypothesis to see its effect.');
- return '<div class="control"><label for="ctrl-'+E(c.key)+'">'+E(label)+'</label><output id="out-'+E(c.key)+'">'+E(display(v,c))+'</output>'+(c.kind==='range'?'<input id="ctrl-'+E(c.key)+'" data-control="'+E(c.key)+'" type="range" min="'+E(c.min)+'" max="'+E(c.max)+'" step="'+E(c.step||1)+'" value="'+E(v)+'">':'<select id="ctrl-'+E(c.key)+'" data-control="'+E(c.key)+'">'+(c.values||c.choices||[]).map(([k,n],i)=>'<option value="'+i+'" '+(v===k?'selected':'')+'>'+E(n)+'</option>').join('')+'</select>')+(c.hint?'<small>'+E(hint)+'</small>':'')+'</div>';
+ return '<div class="control"><label for="ctrl-'+E(c.key)+'">'+E(label)+'</label><output id="out-'+E(c.key)+'">'+E(display(v,c))+'</output>'+(c.kind==='range'?'<input id="ctrl-'+E(c.key)+'" data-control="'+E(c.key)+'" type="range" min="'+E(c.min)+'" max="'+E(c.max)+'" step="'+E(c.step||1)+'" value="'+E(v)+'">':'<select id="ctrl-'+E(c.key)+'" data-control="'+E(c.key)+'">'+(c.values||c.choices||[]).map(([k,n],i)=>'<option value="'+i+'" '+(v===k?'selected':'')+'>'+E(n)+'</option>').join('')+'</select>')+(c.hint?'<details class="sj-input-help"><summary><i aria-hidden="true">i</i>'+E(L('Qué significa','Què significa','What it means'))+'</summary><p>'+E(hint)+'</p></details>':'')+'</div>';
 }
 function paintControls(){
  $('controls').innerHTML=visible.map(controlHtml).join('');
@@ -284,7 +285,8 @@ function assistantPanel(){
 }
 function downloadCsv(){const rows=[['SC-Analytics',title(selected),txt.honest],['Metric','Value','Meaning'],...result.metrics.map(m=>[metricName(m),m.value,metricMeaning(m)]),[],['Input','Value'],...Object.entries(executed),[],...(result.table?[result.table.columns,...result.table.rows]:[])];const blob=new Blob(['\ufeff'+rows.map(row=>row.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='sc-analytics-'+selected.id+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 $('service-root').innerHTML=selected?tryPage():overview();
-$('lang').addEventListener('change',ev=>{const u=new URL(location.href);u.searchParams.set('lang',ev.target.value);try{sessionStorage.setItem('scLabLocale',ev.target.value)}catch{}location.href=u.href;});
+choosePageLanguage(lang);
+$('lang').addEventListener('change',ev=>{const u=new URL(location.href);u.searchParams.set('lang',ev.target.value);rememberLanguage(ev.target.value);location.href=u.href;});
 if(selected){
  
  full=controlsFor(selected);const keys=important[selected.id]||full.map(c=>c.key);visible=deep?full:keys.map(k=>full.find(c=>c.key===k)).filter(Boolean);if(!visible.length)visible=full.slice(0,3);

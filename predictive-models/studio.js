@@ -372,4 +372,5 @@ $("print-report-top").addEventListener("click",()=>experience.openReport(0));
 $("download-report").addEventListener("click",experience.downloadFullReport);
 const deepQuery=new URLSearchParams(location.search);const deepCase=deepQuery.get("case");
 renderCards();selectCase(cases.some(c=>c.id===deepCase)?deepCase:"demand");
+if(deepQuery.get("from")==="service-journey"&&deepQuery.get("params")){try{const p=JSON.parse(deepQuery.get("params"));for(const s of controlDescriptor(byId(active).kind)){if(s.kind==="slider"&&Number.isFinite(p[s.key]))inputs[s.key]=Math.max(s.min,Math.min(s.max,p[s.key]));else if((s.choices||[]).some(v=>v[0]===p[s.key]))inputs[s.key]=p[s.key];}controlsForCase();renderCase(runCase(active,inputs));}catch{}}
 if(deepQuery.get("from")==="service-journey"){const link=dom("a","action-text","← Volver a la experiencia");link.href="../shared/service-experience.html?service=predictive-models&case="+encodeURIComponent(active)+"&lang="+encodeURIComponent(deepQuery.get("lang")||"es");link.style.cssText="display:inline-block;margin:12px 0;font-weight:700";document.querySelector(".hero-copy")?.prepend(link);}

@@ -139,7 +139,7 @@ function makeCard(item,i,isService){
  const column = ["es","ca","en"].indexOf(lang);
  const card=document.createElement("article");card.className="industry-card"+(available||isService?"":" industry-locked");card.style.setProperty("--industry-tone",tone);
  const entry=document.createElement(available||isService?"a":"div");entry.className="industry-entry";
- if(available||isService){entry.href=isService?"./services/?service="+encodeURIComponent(code)+"&lang="+lang:"./"+code.toLowerCase()+"/overview/?lang="+lang;entry.setAttribute("aria-label",cardTitle(item)+" · "+tr("open"));}
+ if(available||isService){entry.href=isService?"./services/?service="+encodeURIComponent(code)+"&lang="+lang:"./"+code.toLowerCase()+"/overview/?lang="+lang;entry.setAttribute("aria-label",isService?prompt[column]+" · "+prompt[column+3]:cardTitle(item)+" · "+tr("open"));}
  const visual=document.createElement("span");visual.className="release-visual";
  const icon=document.createElement("span");icon.className="industry-icon release-icon";icon.setAttribute("aria-hidden","true");icon.style.color=tone;icon.style.background=tone+"24";
  icon.innerHTML='<svg width="86" height="86" viewBox="0 0 48 48" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">'+(isService?serviceIcons:iconPaths)[i]+'</svg>';
@@ -159,6 +159,7 @@ function releaseSummary(id){
 function renderIndustries(){byId("industry-grid").replaceChildren(...industries.map((x,i)=>makeCard(x,i,false)));releaseSummary("release-summary");}
 function renderCapabilities(){byId("capability-grid").replaceChildren(...capabilities.map((x,i)=>makeCard(x,i,true)));releaseSummary("service-release-summary");}
 function updateTabHero(industriesTab){
+ document.getElementById("explore-title").textContent=industriesTab?tr("discoverTitle"):({es:"Elige la decisión que quieres mejorar",ca:"Tria la decisió que vols millorar",en:"Choose the decision you want to improve"})[lang];
  const keys=["heroTitle","heroLead","explore"];
  keys.forEach((key,i)=>{
    const node=document.querySelector('[data-i18n="'+key+'"]');

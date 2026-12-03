@@ -111,3 +111,14 @@ body{font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:16px;color:#172c3b;
 
 /* Prominent early access conversion block, shared across both public tabs. */
 .release-summary.early-access{display:flex;align-items:center;justify-content:space-between;gap:32px;background:linear-gradient(115deg,#102b3c,#184e4b);color:#fff;border:1px solid #426e6c;border-radius:16px;padding:28px 32px;margin:12px 0 30px;box-shadow:0 6px 24px #102b3c18}.early-copy{max-width:680px}.early-kicker{display:block;color:#a8dfcd;font-size:11px;letter-spacing:.14em;font-weight:750;margin-bottom:8px}.early-copy h3{margin:0 0 8px;color:#fff;font-size:clamp(25px,3vw,34px);line-height:1.15;font-weight:750;letter-spacing:-.025em}.early-copy p{font-size:15px;line-height:1.65;color:#e3efed;margin:0}.early-actions{display:flex;flex-direction:column;align-items:stretch;gap:10px;flex-shrink:0;min-width:240px}.early-access .early-primary,.early-access .early-email{display:block;text-align:center;padding:13px 20px;border-radius:8px;font-size:14px;font-weight:700;text-decoration:none;transition:background .15s,box-shadow .15s}.early-access .early-primary{background:#d6f1e4;color:#12382f;border:1px solid #d6f1e4}.early-access .early-primary:hover{background:#fff;box-shadow:0 0 0 3px #ffffff30}.early-access .early-email{border:1px solid #89b5b2;background:transparent;color:#fff}.early-access .early-email:hover{background:#ffffff16}.early-actions a:focus-visible{outline:3px solid #fff;outline-offset:3px}@media(max-width:850px){.release-summary.early-access{flex-direction:column;align-items:stretch;padding:22px;gap:20px}.early-actions{min-width:0}.early-copy{max-width:none}}
+
+/* Each visual, heading, description and link shares its row with adjacent cards. */
+@supports (grid-template-rows:subgrid) {
+ .industry-grid>.industry-card {display:grid;grid-row:span 5;grid-template-rows:subgrid}
+ #capability-grid>.industry-card {grid-row:span 4}
+ .industry-grid .industry-card .industry-entry {display:grid;grid-row:1/-1;grid-template-rows:subgrid;justify-items:center;align-items:start;height:auto}
+ .industry-entry .release-action {align-self:end}
+}
+.industry-grid .industry-entry p {font-size:16px!important;line-height:1.45}
+.industry-grid .release-action,.industry-grid .release-status {font-size:15px}
+@media(max-width:550px){.industry-grid{grid-template-columns:minmax(0,1fr)}.industry-grid .industry-entry h3{font-size:22px!important}}

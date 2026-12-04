@@ -49,3 +49,7 @@ Serve the repo with 'python -m http.server 8000' and open http://localhost:8000/
 The GitHub Pages action builds the static release with Node.js 22, runs all tests, and copies all seven service branches and the shared assets into dist. Confirm GitHub Pages is configured to publish from GitHub Actions and the last workflow succeeded before treating the public links as live.
 
 © 2026 SC-Analytics. All rights reserved. No general licence granted by default.
+
+## Commercial positioning
+
+These demonstrations show technical capabilities using synthetic data, not products for sale. SC-Analytics provides specialist consulting, bespoke decision-system engineering, integration with existing technology subject to feasibility, joint validation and agreed support. For a new problem or review of an existing system, [discuss your context](https://sc-analytics.io/contact?intent=problem).

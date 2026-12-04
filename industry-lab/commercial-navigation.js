@@ -168,3 +168,38 @@ export function installIndustryPicker(trigger,{enabled=()=>true,allowed=()=>null
  if(!trigger||industryPickerBindings.has(trigger))return;industryPickerBindings.add(trigger);trigger.setAttribute("aria-haspopup","dialog");
  trigger.addEventListener("click",async ev=>{if(!enabled()||ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.altKey||ev.button!==0)return;ev.preventDefault();const lang=document.documentElement.lang||"es";const value=allowed();const sectors=value&&typeof value.then==="function"?await value:value;openIndustryPicker(lang,sectors,current());});
 }
+
+// One shared service directory for the catalogue and both navigation dialogs.
+export const serviceDirectory=[{"id":"predictive-models","names":["Machine Learning","Machine Learning","Machine Learning"],"description":["Predicción, clasificación y patrones","Pronòstics, risc i classificació","Forecasts, risk and classification"],"color":"#365d91"},{"id":"optimization","names":["Optimización matemática","Optimització matemàtica","Mathematical optimisation"],"description":["Asignación, inventario y planificación","Assignació, inventari i planificació","Allocation, inventory and planning"],"color":"#37685e"},{"id":"automation-ai","names":["Automatización, RPA y agentes","Automatització, RPA i agents","Automation, RPA and agents"],"description":["Workflows, reglas y supervisión","Fluxos, regles i supervisió","Workflows, rules and review"],"color":"#387779"},{"id":"modelling-scenarios","names":["Modelización y escenarios","Modelització i escenaris","Modelling and scenarios"],"description":["Precio, inversión y rentabilidad","Preu, inversió i rendibilitat","Pricing, investment and profit"],"color":"#815572"},{"id":"simulations","names":["Simulación y riesgo","Simulació i risc","Simulation and risk"],"description":["Incertidumbre y contingencias","Incertesa i contingències","Uncertainty and contingencies"],"color":"#695789"},{"id":"bi-reporting","names":["Business Intelligence y estadística","Business Intelligence i estadística","Business intelligence and statistics"],"description":["Indicadores y reporting ejecutivo","Indicadors i reporting executiu","Metrics and executive reports"],"color":"#966831"},{"id":"custom-apps","names":["CRM, ERP y aplicaciones a medida","CRM, ERP i aplicacions a mida","CRM, ERP and custom applications"],"description":["CRM, aprobaciones y gestión","CRM, aprovacions i gestió","CRM, approvals and management"],"color":"#a16355"}];
+export const serviceIcons=["<path d=\"M5 38V10M5 38h38M10 31l9-10 8 5 13-16\"/><circle cx=\"19\" cy=\"21\" r=\"3\"/><circle cx=\"40\" cy=\"10\" r=\"3\"/>","<path d=\"M8 36 24 8l16 28Z\"/><circle cx=\"24\" cy=\"25\" r=\"5\"/><path d=\"M24 8v12M8 36l12-8m20 8-12-8\"/>","<rect x=\"17\" y=\"5\" width=\"14\" height=\"10\" rx=\"3\"/><rect x=\"4\" y=\"32\" width=\"16\" height=\"11\" rx=\"3\"/><rect x=\"28\" y=\"32\" width=\"16\" height=\"11\" rx=\"3\"/><path d=\"M24 15v9H12v8m12-8h12v8\"/>","<path d=\"M7 39V9m0 30h35M12 32l10-17 10 8 10-13M12 32l10-5 10 5 10-3\"/>","<path d=\"M5 39h38M8 36c8 0 7-25 16-25s8 25 16 25\"/><path d=\"M24 11v28M13 25v14M35 25v14\"/>","<rect x=\"5\" y=\"7\" width=\"38\" height=\"34\" rx=\"3\"/><path d=\"M12 34V22h6v12m5 0V15h6v19m5 0V25h5v9M5 12h38\"/>","<rect x=\"5\" y=\"6\" width=\"38\" height=\"36\" rx=\"4\"/><path d=\"M5 16h38M17 16v26M23 23h13m-13 8h13\"/>"];
+const servicePickerBindings=new WeakSet();
+export async function publishedServices(){
+ try{const response=await fetch(new URL("releases.json",sectorRoot()),{cache:"no-store"});if(!response.ok)return new Set();const data=await response.json();return new Set(Array.isArray(data.publicServices)?data.publicServices:[]);}catch{return new Set();}
+}
+export function openServicePicker(lang,allowed=null,current=""){
+ const w=(es,ca,en)=>word(lang,es,ca,en),title=w("Elige tu servicio","Tria el teu servei","Choose your service");
+ const {d,body}=dialog(lang,"SC-ANALYTICS",title);d.classList.add("demo-industry-dialog","demo-service-dialog");
+ const h=element("h2","demo-industry-heading",title);h.tabIndex=-1;
+ body.append(h,element("p","demo-industry-intro",w("Selecciona el servicio que quieres explorar.","Selecciona el servei que vols explorar.","Select the service you want to explore.")));
+ const grid=element("div","demo-industry-grid"),index=({es:0,ca:1,en:2})[lang]??0;
+ serviceDirectory.forEach((item,i)=>{
+ const available=allowed===null||allowed.has(item.id),a=element(available?"a":"div","demo-industry-tile");a.dataset.service=item.id;
+ if(available){const u=new URL("services/",sectorRoot());u.searchParams.set("service",item.id);u.searchParams.set("lang",lang);for(const k of ["utm_source","utm_medium","utm_campaign","utm_content"]){const v=new URL(location.href).searchParams.get(k);if(v)u.searchParams.set(k,v);}a.href=u.href;}else{a.classList.add("is-locked");a.setAttribute("aria-disabled","true");}
+ if(item.id===current){a.classList.add("is-current");if(available)a.setAttribute("aria-current","page");}
+ const icon=element("span","demo-industry-icon");icon.setAttribute("aria-hidden","true");icon.style.color=item.color;icon.style.background=item.color+"24";icon.innerHTML='<svg width="29" height="29" viewBox="0 0 48 48" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">'+serviceIcons[i]+'</svg>';
+ const copy=element("span","demo-industry-name");copy.append(element("strong","",item.names[index]));if(!available)copy.append(element("small","",w("Próximamente","Properament","Coming soon")));
+ a.append(icon,copy);grid.append(a);
+ });body.append(grid);d.showModal();h.focus({preventScroll:true});
+}
+export function installServicePicker(trigger,{enabled=()=>true,allowed=()=>null,current=()=>""}={}){
+ if(!trigger||servicePickerBindings.has(trigger))return;servicePickerBindings.add(trigger);trigger.setAttribute("aria-haspopup","dialog");
+ trigger.addEventListener("click",async ev=>{if(!enabled()||ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.altKey||ev.button!==0)return;ev.preventDefault();const lang=document.documentElement.lang||"es";const value=allowed();const services=value&&typeof value.then==="function"?await value:value;openServicePicker(lang,services,current());});
+}
+export function installCatalogueButtons(nav,{lang="es",industryAllowed=()=>null,serviceAllowed=()=>null,currentIndustry=()=>"",currentService=()=>""}={}){
+ if(!nav)return;const w=(es,ca,en)=>word(lang,es,ca,en);
+ let industry=nav.querySelector("[data-industry-picker]")||nav.querySelector("#catalogue-home");if(!industry){industry=element("a","demo-nav-button");nav.prepend(industry);}
+ industry.removeAttribute("data-i18n");industry.dataset.industryPicker="true";industry.textContent=w("Industrias","Indústries","Industries");industry.classList.add("demo-nav-button");
+ const root=new URL("./",sectorRoot());root.searchParams.set("tab","industries");root.searchParams.set("lang",lang);industry.href=root.href;
+ let service=nav.querySelector("[data-service-picker]");if(!service){service=element("a","demo-nav-button");industry.after(service);}service.dataset.servicePicker="true";service.textContent=w("Servicios","Serveis","Services");service.classList.add("demo-nav-button");root.searchParams.set("tab","services");service.href=root.href;
+ installIndustryPicker(industry,{allowed:industryAllowed,current:currentIndustry});installServicePicker(service,{allowed:serviceAllowed,current:currentService});
+}

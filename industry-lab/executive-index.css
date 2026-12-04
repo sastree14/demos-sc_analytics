@@ -112,10 +112,13 @@ body{font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:16px;color:#172c3b;
 /* Each visual, heading, description and link shares its row with adjacent cards. */
 @supports (grid-template-rows:subgrid) {
  .industry-grid>.industry-card {display:grid;grid-row:span 5;grid-template-rows:subgrid}
- #capability-grid>.industry-card {grid-row:span 4}
+ #capability-grid>.industry-card {grid-row:span 5}
  .industry-grid .industry-card .industry-entry {display:grid;grid-row:1/-1;grid-template-rows:subgrid;justify-items:center;align-items:start;height:auto}
  .industry-entry .release-action {align-self:end}
 }
 .industry-grid .industry-entry p {font-size:16px!important;line-height:1.45}
 .industry-grid .release-action,.industry-grid .release-status {font-size:15px}
 @media(max-width:550px){.industry-grid{grid-template-columns:minmax(0,1fr)}.industry-grid .industry-entry h3{font-size:22px!important}}
+
+/* Five distinct catalogue rows in both views; no overlap between state and CTA. */
+.industry-grid .release-status,.industry-grid .release-action{position:static!important;transform:none!important;line-height:1.35;white-space:normal;margin:0!important;align-self:center;justify-self:center}.industry-grid .release-action{padding:3px 4px;display:block}.industry-grid .industry-card .industry-entry{min-width:0}.industry-grid .release-status{display:inline-block}

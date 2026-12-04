@@ -1,5 +1,5 @@
 import {chooseLanguage,preferredLanguage,rememberLanguage,syncLanguage} from "./language.js";
-import {installCommercialNav,installIndustryPicker,industries,iconPaths,tones} from "./commercial-navigation.js";
+import {installCommercialNav,installIndustryPicker,installServicePicker,installCatalogueButtons,industries,iconPaths,tones,serviceDirectory,serviceIcons} from "./commercial-navigation.js";
 
 
 
@@ -28,7 +28,7 @@ function applyLanguage(next){
  document.querySelectorAll("[data-lang]").forEach(btn=>btn.setAttribute("aria-pressed",String(btn.dataset.lang===lang)));
  renderIndustries();renderCapabilities();renderTour();
  updateTabHero(!byId("industries").hidden);
- const home=byId("catalogue-home");if(home)home.href="./?tab=industries&lang="+lang;
+ installCatalogueButtons(document.querySelector(".header-links"),{lang,industryAllowed:()=>onPublicPages?publicSectors:null,serviceAllowed:()=>onPublicPages?publicServices:null});
 
  syncLanguage(lang);
 }
@@ -36,7 +36,7 @@ for(const [l,copy] of Object.entries({es:["Servicios","Solicitar acceso anticipa
 for(const [l,c] of Object.entries({es:["Por servicios","18 industrias. Descubre sus retos y las próximas experiencias.","Siete familias de servicios con experiencias interactivas y soluciones a medida.","Ejemplos interactivos de decisiones empresariales. Explora las industrias y servicios que iremos abriendo progresivamente."],ca:["Per serveis","18 indústries. Descobreix els reptes i les properes experiències.","Set famílies de serveis amb experiències interactives i solucions a mida.","Exemples interactius de decisions empresarials. Explora les indústries i serveis que obrirem progressivament."],en:["By service","18 industries. Discover their challenges and upcoming experiences.","Seven service families with interactive experiences and tailored solutions.","Interactive examples of business decisions. Explore industries and services as we release them."]})){labels[l].capabilityTab=c[0];labels[l].industriesIntro=c[1];labels[l].capabilitiesIntro=c[2];labels[l].heroLead=c[3];}
 const onPublicPages=false;
 const capabilities=[["predictive-models","Machine Learning","Predicció i ML","Predictive intelligence","Predicción, clasificación y patrones","Pronòstics, risc i classificació","Forecasts, risk and classification"],["optimization","Optimización matemática","Optimització matemàtica","Mathematical optimisation","Asignación, inventario y planificación","Assignació, inventari i planificació","Allocation, inventory and planning"],["automation-ai","Automatización e IA","Automatització i IA","Automation & AI","Workflows, reglas y supervisión","Fluxos, regles i supervisió","Workflows, rules and review"],["modelling-scenarios","Modelización y escenarios","Modelització i escenaris","Modelling & scenarios","Precio, inversión y rentabilidad","Preu, inversió i rendibilitat","Pricing, investment and profit"],["simulations","Simulación y riesgo","Simulació i risc","Simulation & risk","Incertidumbre y contingencias","Incertesa i contingències","Uncertainty and contingencies"],["bi-reporting","BI y reporting","BI i reporting","BI & reporting","Indicadores y reporting ejecutivo","Indicadors i reporting executiu","Metrics and executive reports"],["custom-apps","Aplicaciones a medida","Aplicacions a mida","Custom applications","CRM, aprobaciones y gestión","CRM, aprovacions i gestió","CRM, approvals and management"]];
-const serviceIcons=["<path d=\"M5 38V10M5 38h38M10 31l9-10 8 5 13-16\"/><circle cx=\"19\" cy=\"21\" r=\"3\"/><circle cx=\"40\" cy=\"10\" r=\"3\"/>","<path d=\"M8 36 24 8l16 28Z\"/><circle cx=\"24\" cy=\"25\" r=\"5\"/><path d=\"M24 8v12M8 36l12-8m20 8-12-8\"/>","<rect x=\"17\" y=\"5\" width=\"14\" height=\"10\" rx=\"3\"/><rect x=\"4\" y=\"32\" width=\"16\" height=\"11\" rx=\"3\"/><rect x=\"28\" y=\"32\" width=\"16\" height=\"11\" rx=\"3\"/><path d=\"M24 15v9H12v8m12-8h12v8\"/>","<path d=\"M7 39V9m0 30h35M12 32l10-17 10 8 10-13M12 32l10-5 10 5 10-3\"/>","<path d=\"M5 39h38M8 36c8 0 7-25 16-25s8 25 16 25\"/><path d=\"M24 11v28M13 25v14M35 25v14\"/>","<rect x=\"5\" y=\"7\" width=\"38\" height=\"34\" rx=\"3\"/><path d=\"M12 34V22h6v12m5 0V15h6v19m5 0V25h5v9M5 12h38\"/>","<rect x=\"5\" y=\"6\" width=\"38\" height=\"36\" rx=\"4\"/><path d=\"M5 16h38M17 16v26M23 23h13m-13 8h13\"/>"];
+
 const lockMarkup="<span class=\"release-lock\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"5\" y=\"10\" width=\"14\" height=\"11\" rx=\"2\"/><path d=\"M8 10V7a4 4 0 0 1 8 0v3m-4 5v2\"/></svg></span>";
 let publicServices=new Set();
 let publicSectors=new Set();
@@ -81,7 +81,7 @@ const serviceNames = {
 };
 const serviceHero = {"es": ["Explora nuestros servicios", "Elige un servicio y descubre sus aplicaciones en tu empresa.", "Ver servicios"], "ca": ["Explora els nostres serveis", "Tria un servei i descobreix les seves aplicacions a la teva empresa.", "Veure serveis"], "en": ["Explore our services", "Choose a service to discover its business applications.", "Explore services"]};
 function makeCard(item,i,isService){
- const code=item[0],available=!onPublicPages||(isService?publicServices:publicSectors).has(code), tone=tones[i];
+ const code=item[0],available=!onPublicPages||(isService?publicServices:publicSectors).has(code), tone=isService?serviceDirectory[i].color:tones[i];
  const prompt = isService ? serviceNames[code] : null;
  const column = ["es","ca","en"].indexOf(lang);
  const card=document.createElement("article");card.className="industry-card"+(available||isService?"":" industry-locked");card.style.setProperty("--industry-tone",tone);
@@ -138,6 +138,7 @@ function renderTour(){
  }
 }
 installIndustryPicker(document.querySelector('[data-i18n="explore"]'),{enabled:()=>!byId("industries").hidden,allowed:()=>onPublicPages?publicSectors:null});
+installServicePicker(document.querySelector('[data-i18n="explore"]'),{enabled:()=>!byId("capabilities").hidden,allowed:()=>onPublicPages?publicServices:null});
 const tour=byId("tour");
 function closeTour(){tour.close();try{sessionStorage.setItem("scLabTourSeen","1");}catch(_){}}
 byId("open-tour").addEventListener("click",()=>{step=0;renderTour();tour.showModal();});

@@ -3,11 +3,11 @@
 // Set these to the measurement IDs of TWO separate verified GA4 properties.
 // Fail closed until provisioning is complete; preview and unknown hosts never track.
 const WEBSITE_ID="G-3E1DK7935G";
-const PUBLIC_DEMO_ID="";
-const COMMERCIAL_DEMO_ID="";
+const PUBLIC_DEMO_ID="G-CC1MNXC0RQ";
+const COMMERCIAL_DEMO_ID="G-93HT0YNC0Y";
 const DEMO_HOSTS=Object.freeze({
   "sc-analytics-demos-public.vercel.app":"public",
-  "sc-analytics-sector-demos-git-featur-ddd849-sastree14s-projects.vercel.app":"commercial"
+  "sc-analytics-sector-demos.vercel.app":"commercial"
 });
 export function resolveDemoAnalytics(host,publicId=PUBLIC_DEMO_ID,commercialId=COMMERCIAL_DEMO_ID){
   const environment=Object.hasOwn(DEMO_HOSTS,host)?DEMO_HOSTS[host]:null;

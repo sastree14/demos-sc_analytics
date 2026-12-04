@@ -94,12 +94,12 @@ function makeCard(item,i,isService){
  const h=document.createElement("h3");h.textContent=isService?prompt[column]:cardTitle(item);
  const p=document.createElement("p");p.textContent=isService?cardDesc(item):cardDesc(item);
  const status=document.createElement("span");status.className="release-status";status.textContent=available?({es:"Disponible",ca:"Disponible",en:"Available"})[lang]:upcoming[lang];
- entry.append(visual,h,p);if(!isService)entry.append(status);if(available||isService){const action=document.createElement("span");action.className="release-action";action.textContent=(isService?({es:"Explorar aplicaciones",ca:"Explorar aplicacions",en:"Explore applications"})[lang]:tr("open"))+" →";entry.append(action);}
+ entry.append(visual,h,p);if(!isService||!onPublicPages)entry.append(status);if(available||isService){const action=document.createElement("span");action.className="release-action";action.textContent=(isService&&onPublicPages?({es:"Explorar aplicaciones",ca:"Explorar aplicacions",en:"Explore applications"})[lang]:tr("open"))+" →";entry.append(action);}
  card.append(entry);return card;
 }
 function releaseSummary(id){
  const node=byId(id);if(!node)return;node.replaceChildren();
- if(!onPublicPages&&id==="release-summary"){node.remove();return;}
+ if(!onPublicPages){node.remove();return;}
  if(!onPublicPages){node.textContent=({es:"Acceso comercial · Experiencias completas.",ca:"Accés comercial · Experiències completes.",en:"Commercial access · Full experiences."})[lang];return;}
  node.append(({es:"¿Quieres conocer una experiencia antes de su lanzamiento? ",ca:"Vols conèixer una experiència abans del llançament? ",en:"Want to explore an experience before launch? "})[lang]);
  const a=document.createElement("a");a.href="https://www.sc-analytics.io/contact?intent=opportunity";a.textContent=({es:"Solicita una demostración privada, sin compromiso.",ca:"Demana una demostració privada, sense compromís.",en:"Request a private walkthrough, with no commitment."})[lang];node.append(a);

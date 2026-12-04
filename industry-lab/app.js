@@ -83,8 +83,10 @@ function renderCapabilities(){
   const card=document.createElement("article");card.className="capability-card";
   const h=document.createElement("h3");h.textContent=cardTitle(item);
   const p=document.createElement("p");p.textContent=cardDesc(item);
-  const a=document.createElement("a");a.href="../"+item[0]+"/";a.textContent=tr("open");
-  card.append(h,p,a);grid.append(card);
+  const a=document.createElement("a");a.href="../shared/service-experience.html?service="+encodeURIComponent(item[0])+"&lang="+encodeURIComponent(lang);a.className="capability-entry";
+  const icon=document.createElement("span");icon.className="capability-symbol";icon.setAttribute("aria-hidden","true");icon.textContent=({"predictive-models":"↗","optimization":"⌘","automation-ai":"⇄","modelling-scenarios":"◈","simulations":"≈","bi-reporting":"▥","custom-apps":"▦"})[item[0]]||"•";
+  const action=document.createElement("span");action.className="capability-action";action.textContent=lang==="es"?"Descubrir aplicaciones":lang==="ca"?"Descobrir aplicacions":"Discover applications";
+  a.append(icon,h,p,action);card.append(a);grid.append(card);
  });
 }
 function selectTab(target){

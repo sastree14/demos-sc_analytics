@@ -66,6 +66,8 @@ dialog.demo-dialog.demo-industry-dialog{box-sizing:border-box;position:fixed;ins
 @media(max-width:780px){.demo-industry-dialog .demo-industry-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){dialog.demo-dialog.demo-industry-dialog{padding:20px;width:calc(100vw - 24px);max-height:calc(100dvh - 24px)}.demo-industry-dialog .demo-industry-grid{grid-template-columns:1fr;gap:8px}.demo-industry-dialog .demo-industry-tile{min-height:61px;padding:9px 12px}.demo-industry-dialog .demo-industry-icon{flex-basis:38px;width:38px;height:38px}}
 .demo-finder-dialog.demo-expert-menu .demo-choice-list .demo-choice{gap:10px}.demo-finder-dialog .demo-expert-number{display:inline-grid;place-items:center;flex:0 0 28px;width:28px;height:28px;background:#e2ebef;border:1px solid #c8d8df;color:#244c5d;border-radius:5px;font:750 13px/1 system-ui,sans-serif;font-variant-numeric:tabular-nums}.demo-finder-dialog .demo-expert-label{font:700 17px/1.4 system-ui,sans-serif;color:#183748;margin:22px 0 13px}
+
+.demo-industry-dialog a.demo-catalogue-all{box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-height:48px;margin:0 0 20px;padding:12px 16px;border:1px solid #205655;border-radius:7px;background:#205655;color:white;text-decoration:none;text-align:center;font:650 15px/1.4 system-ui,sans-serif}.demo-industry-dialog a.demo-catalogue-all:hover,.demo-industry-dialog a.demo-catalogue-all:focus-visible{background:#153f3f;color:white;outline:2px solid #729b93;outline-offset:2px}
 `;document.head.append(s);}
 function dialog(lang,kicker,title){styles();const old=document.querySelector("dialog.demo-dialog");if(old){old.close();old.remove();}const d=element("dialog","demo-dialog");d.setAttribute("aria-label",title);const top=element("div","demo-dialog-head");top.append(element("small","",kicker));const close=element("button","demo-dialog-close","×");close.type="button";close.setAttribute("aria-label",word(lang,"Cerrar","Tancar","Close"));close.onclick=()=>d.close();top.append(close);const body=element("div","demo-dialog-body");d.append(top,body);document.body.append(d);d.addEventListener("close",()=>d.remove(),{once:true});return {d,body};}
 function choice(label,href){const n=element(href?"a":"button","demo-choice");if(href)n.href=href;else n.type="button";n.append(element("span","",label));return n;}
@@ -144,11 +146,19 @@ const sectorRoot=()=>new URL("./",import.meta.url);
 export async function publishedIndustries(){
  try{const response=await fetch(new URL("releases.json",sectorRoot()),{cache:"no-store"});if(!response.ok)return new Set();const data=await response.json();return new Set(Array.isArray(data.publicSectors)?data.publicSectors:[]);}catch{return new Set();}
 }
+function catalogueLink(lang,tab){
+ const label=tab==="industries"?word(lang,"Ver todas las industrias","Veure totes les indústries","View all industries"):word(lang,"Ver todos los servicios","Veure tots els serveis","View all services");
+ const a=element("a","demo-catalogue-all",label),u=new URL("./",sectorRoot());
+ u.searchParams.set("tab",tab);u.searchParams.set("lang",lang);
+ for(const k of ["utm_source","utm_medium","utm_campaign","utm_content"]){const v=new URL(location.href).searchParams.get(k);if(v)u.searchParams.set(k,v);}
+ a.href=u.href;return a;
+}
 export function openIndustryPicker(lang,allowed=null,current=""){
  const w=(es,ca,en)=>word(lang,es,ca,en),title=w("Elige tu industria","Tria la teva indústria","Choose your industry");
  const {d,body}=dialog(lang,"SC-ANALYTICS",title);d.classList.add("demo-industry-dialog");
  const h=element("h2","demo-industry-heading",title);h.tabIndex=-1;
  body.append(h,element("p","demo-industry-intro",w("Selecciona el sector que quieres explorar.","Selecciona el sector que vols explorar.","Select the industry you want to explore.")));
+ body.append(catalogueLink(lang,"industries"));
  const grid=element("div","demo-industry-grid"),index=({es:1,ca:2,en:3})[lang]||1;
  for(let i=0;i<industries.length;i++){
   const item=industries[i],code=item[0],available=allowed===null||allowed.has(code);
@@ -181,6 +191,7 @@ export function openServicePicker(lang,allowed=null,current=""){
  const {d,body}=dialog(lang,"SC-ANALYTICS",title);d.classList.add("demo-industry-dialog","demo-service-dialog");
  const h=element("h2","demo-industry-heading",title);h.tabIndex=-1;
  body.append(h,element("p","demo-industry-intro",w("Selecciona el servicio que quieres explorar.","Selecciona el servei que vols explorar.","Select the service you want to explore.")));
+ body.append(catalogueLink(lang,"services"));
  const grid=element("div","demo-industry-grid"),index=({es:0,ca:1,en:2})[lang]??0;
  serviceDirectory.forEach((item,i)=>{
  const available=allowed===null||allowed.has(item.id),a=element(available?"a":"div","demo-industry-tile");a.dataset.service=item.id;

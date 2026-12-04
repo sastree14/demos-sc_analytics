@@ -42,43 +42,7 @@ let publicServices=new Set();
 let publicSectors=new Set();
 const requestLabel={es:"Solicitar acceso anticipado",ca:"Demanar accés anticipat",en:"Request early access"};
 const upcoming={es:"Próximamente",ca:"Properament",en:"Coming soon"};
-const serviceNames = {
-  "predictive-models": [
-    "Machine Learning",
-    "Machine Learning",
-    "Machine Learning"
-  ],
-  "optimization": [
-    "Optimización matemática",
-    "Optimització matemàtica",
-    "Mathematical optimisation"
-  ],
-  "simulations": [
-    "Simulación y riesgo",
-    "Simulació i risc",
-    "Simulation and risk"
-  ],
-  "automation-ai": [
-    "Automatización, RPA y agentes",
-    "Automatització, RPA i agents",
-    "Automation, RPA and agents"
-  ],
-  "modelling-scenarios": [
-    "Modelización y escenarios",
-    "Modelització i escenaris",
-    "Modelling and scenarios"
-  ],
-  "bi-reporting": [
-    "Business Intelligence y estadística",
-    "Business Intelligence i estadística",
-    "Business intelligence and statistics"
-  ],
-  "custom-apps": [
-    "CRM, ERP y aplicaciones a medida",
-    "CRM, ERP i aplicacions a mida",
-    "CRM, ERP and custom applications"
-  ]
-};
+const serviceNames = Object.fromEntries(serviceDirectory.map(s=>[s.id,s.names]));
 const serviceHero = {"es": ["Explora nuestros servicios", "Elige un servicio y descubre sus aplicaciones en tu empresa.", "Ver servicios"], "ca": ["Explora els nostres serveis", "Tria un servei i descobreix les seves aplicacions a la teva empresa.", "Veure serveis"], "en": ["Explore our services", "Choose a service to discover its business applications.", "Explore services"]};
 function makeCard(item,i,isService){
  const code=item[0],available=!onPublicPages||(isService?publicServices:publicSectors).has(code), tone=isService?serviceDirectory[i].color:tones[i];

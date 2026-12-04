@@ -200,6 +200,6 @@ export function installCatalogueButtons(nav,{lang="es",industryAllowed=()=>null,
  let industry=nav.querySelector("[data-industry-picker]")||nav.querySelector("#catalogue-home");if(!industry){industry=element("a","demo-nav-button");nav.prepend(industry);}
  industry.removeAttribute("data-i18n");industry.dataset.industryPicker="true";industry.textContent=w("Industrias","Indústries","Industries");industry.classList.add("demo-nav-button");
  const root=new URL("./",sectorRoot());root.searchParams.set("tab","industries");root.searchParams.set("lang",lang);industry.href=root.href;
- let service=nav.querySelector("[data-service-picker]");if(!service){service=element("a","demo-nav-button");industry.after(service);}service.dataset.servicePicker="true";service.textContent=w("Servicios","Serveis","Services");service.classList.add("demo-nav-button");root.searchParams.set("tab","services");service.href=root.href;
+ let service=nav.querySelector("[data-service-picker]");if(!service){service=element("a","demo-nav-button");}if(industry.nextElementSibling!==service)industry.after(service);service.dataset.servicePicker="true";service.textContent=w("Servicios","Serveis","Services");service.classList.add("demo-nav-button");root.searchParams.set("tab","services");service.href=root.href;
  installIndustryPicker(industry,{allowed:industryAllowed,current:currentIndustry});installServicePicker(service,{allowed:serviceAllowed,current:currentService});
 }

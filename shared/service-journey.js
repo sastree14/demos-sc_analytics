@@ -302,7 +302,7 @@ function downloadCsv(){const rows=[['SC-Analytics',title(selected),txt.honest],[
 if(!selected){
  // The landing shares the exact industry stylesheet, not a second approximation.
  const link=document.querySelector('link[href$="service-journey.css"]');if(link)link.href=new URL("../industry-lab/journey.css",import.meta.url).href;
- const style=document.createElement("style");style.textContent=".j-group[data-group=additional]{--group-ink:#8a596a;--group-tint:#faf0f3;--group-border:#e6cdd6}";document.head.append(style);
+ const style=document.createElement("style");style.textContent=".j-group[data-group=additional]{--group-ink:#8a596a;--group-tint:#faf0f3;--group-border:#e6cdd6}.skip{position:absolute;left:8px;top:-60px;z-index:100;background:white;padding:8px}.skip:focus{top:8px}";document.head.append(style);
  const root=document.documentElement.style;root.setProperty("--dark",service.color);root.setProperty("--mid",service.color);root.setProperty("--pale",service.color+"12");
 }
 $('service-root').innerHTML=selected?tryPage():overview();

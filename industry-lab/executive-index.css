@@ -122,3 +122,5 @@ body{font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:16px;color:#172c3b;
 
 /* Five distinct catalogue rows in both views; no overlap between state and CTA. */
 .industry-grid .release-status,.industry-grid .release-action{position:static!important;transform:none!important;line-height:1.35;white-space:normal;margin:0!important;align-self:center;justify-self:center}.industry-grid .release-action{padding:3px 4px;display:block}.industry-grid .industry-card .industry-entry{min-width:0}.industry-grid .release-status{display:inline-block}
+
+@supports (grid-template-rows:subgrid) {#capability-grid .industry-entry>.release-visual{grid-row:1}#capability-grid .industry-entry>h3{grid-row:2}#capability-grid .industry-entry>p{grid-row:3}#capability-grid .industry-entry>.release-status{grid-row:4}#capability-grid .industry-entry>.release-action{grid-row:5}}

@@ -180,3 +180,6 @@ if(selected){
  $('apply').onclick=runHypothesis;$('reset').onclick=()=>{draft={...base};paintControls();runHypothesis();};$('assistant-question').onchange=answerGuide;
  if(deep){$('print').onclick=()=>print();$('csv').onclick=downloadCsv;}
 }
+
+// Consent-gated analytics; never blocks the service experience.
+import("../industry-lab/demo-analytics.js").catch(()=>{});

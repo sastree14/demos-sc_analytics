@@ -329,3 +329,6 @@ if(selected){
  $('apply').onclick=runHypothesis;$('reset').onclick=()=>{draft={...base};paintControls();runHypothesis();};
  if(deep){$('print').onclick=()=>print();$('csv').onclick=downloadCsv;$('workspace-case').onchange=e=>{const c=service.paths.find(c=>c.id===e.target.value);if(c)location.href=advancedHref(c);};}
 }
+
+// Consent-gated analytics; never blocks the service experience.
+import("../industry-lab/demo-analytics.js").catch(()=>{});

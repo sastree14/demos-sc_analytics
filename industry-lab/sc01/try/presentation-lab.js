@@ -229,5 +229,163 @@ function mount(spec){
  actions.append(a,b);cta.append(copy,actions);
  next.replaceWith(cta);end.remove();full.remove();
 }
+
+/* Refined pilot: only the control-tower case. Other review cases retain their current layout. */
+const TOWER_STYLE=`
+body[data-tower-refinement] .j-try-head{padding-bottom:26px}
+body[data-tower-refinement] .j-try-head>.kicker{color:#254655;font-size:15px;letter-spacing:.08em;margin:0 0 15px}
+body[data-tower-refinement] .j-try-head h1{max-width:none!important;margin:0!important;padding:clamp(23px,4vw,47px);background:#205655;color:white!important;border-radius:10px;font-size:clamp(32px,4.1vw,56px);line-height:1.16;text-align:center;overflow-wrap:break-word}
+body[data-tower-refinement] .lp-context{border:0;border-radius:0;background:transparent;padding:0!important;margin:30px 0 0}
+body[data-tower-refinement] .lp-section-title{font-size:clamp(26px,3vw,36px);margin-bottom:16px}
+body[data-tower-refinement] .lp-context ul{padding:0;list-style:none;gap:12px}
+body[data-tower-refinement] .lp-context li{display:flex;align-items:center;gap:16px;background:#f0f5f5;border:1px solid #d5e2e2;border-radius:8px;padding:17px 22px;font-size:clamp(18px,2vw,22px);font-weight:550;line-height:1.4;min-height:65px}
+body[data-tower-refinement] .lp-context li:before{content:"";width:9px;height:9px;border-radius:50%;background:#437b70;flex:none}
+body[data-tower-refinement] .lp-case-question{margin:40px 0 24px;text-align:center;font-size:clamp(25px,3vw,37px);line-height:1.25}
+body[data-tower-refinement] .lp-problem-solution{width:100%;gap:16px;align-items:stretch}
+body[data-tower-refinement] .lp-problem-solution article{padding:clamp(20px,3vw,36px);display:flex;flex-direction:column;justify-content:center;text-align:center;min-height:165px;border-radius:9px}
+body[data-tower-refinement] .lp-problem-solution article:first-child{background:#f5efea;border-color:#e1d3c7}
+body[data-tower-refinement] .lp-problem-solution article+article{background:#e8f1ec;border-color:#bfd5c8}
+body[data-tower-refinement] .lp-problem-solution h3{font-size:clamp(23px,2.7vw,33px);margin-bottom:14px}
+body[data-tower-refinement] .lp-problem-solution p{font-size:clamp(18px,1.9vw,22px);line-height:1.45}
+body[data-tower-refinement] .j-start{margin-top:8px;padding:clamp(19px,3vw,30px)!important}
+body[data-tower-refinement] .j-start h2,body[data-tower-refinement] .j-controls h2,body[data-tower-refinement] .j-results h2{font-size:clamp(27px,3vw,36px);margin-bottom:21px}
+body[data-tower-refinement] .j-story-facts>div{padding:24px;gap:9px}
+body[data-tower-refinement] .j-story-facts>div span{font-size:19px}
+body[data-tower-refinement] .tower-kpi-bullets{list-style:disc;margin:6px 0 0;padding-left:22px;display:grid;gap:6px}
+body[data-tower-refinement] .tower-kpi-bullets li{font-size:17px;line-height:1.45;color:#334e5b}
+body[data-tower-refinement] .j-controls{padding:clamp(18px,3vw,30px)!important}
+body[data-tower-refinement] .lp-control-intro{font-size:20px;margin:0 0 20px}
+body[data-tower-refinement] .lp-control-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+body[data-tower-refinement] .lp-control-unit{padding:21px;display:flex;flex-direction:column;gap:12px}
+body[data-tower-refinement] .tower-control-title{font:700 clamp(20px,2.2vw,26px)/1.3 Inter,Arial,sans-serif;color:#183647}
+body[data-tower-refinement] .tower-control-select{display:block;width:100%;min-height:55px;border:1px solid #9eb4bf;border-radius:6px;padding:11px 14px;background:white;color:#183647;font:650 21px/1.3 Inter,Arial,sans-serif;cursor:pointer}
+body[data-tower-refinement] .tower-control-select:focus-visible{outline:3px solid #91b9d1;outline-offset:3px}
+body[data-tower-refinement] .tower-engine-label{display:none!important}
+body[data-tower-refinement] .tower-more{border-top:1px solid #d8e2e6;padding-top:10px;margin-top:auto}
+body[data-tower-refinement] .tower-more summary{font-size:16px;font-weight:650;color:#315e7b;cursor:pointer}
+body[data-tower-refinement] .tower-more p{font-size:16px;color:#425b69;margin:10px 0 0;line-height:1.5}
+body[data-tower-refinement] .lp-apply-row{margin-top:6px}
+body[data-tower-refinement] .lp-apply{font-size:18px;padding:14px 24px;min-height:54px}
+body[data-tower-refinement] .j-results{padding:clamp(18px,3vw,30px)!important}
+body[data-tower-refinement] .tower-analysis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:0 0 20px}
+body[data-tower-refinement] .tower-analysis article{background:#f1f5f7;border:1px solid #d5e0e6;border-radius:8px;padding:20px}
+body[data-tower-refinement] .tower-analysis article+article{background:#edf5f1;border-color:#c9ddd1}
+body[data-tower-refinement] .tower-analysis h3{font-size:clamp(20px,2.2vw,26px);margin:0 0 12px;color:#183647}
+body[data-tower-refinement] .tower-analysis ul,body[data-tower-refinement] .tower-decision ul{padding-left:22px;margin:0;display:grid;gap:8px}
+body[data-tower-refinement] .tower-analysis li,body[data-tower-refinement] .tower-decision li{font-size:17px;line-height:1.45}
+body[data-tower-refinement] .tower-conclusion{padding:19px 22px;margin:0 0 22px;background:#edf3f7;border-left:4px solid #597f97;border-radius:6px}
+body[data-tower-refinement] .tower-conclusion h3{font-size:23px;margin:0 0 9px;color:#183647}
+body[data-tower-refinement] .tower-conclusion p{font-size:18px;line-height:1.5;color:#2d4858}
+body[data-tower-refinement] .tower-decision{grid-column:1/-1;background:#eaf3ed;border:1px solid #c5dbce;border-radius:9px;padding:24px;margin-top:8px}
+body[data-tower-refinement] .tower-decision h3{font-size:clamp(23px,2.7vw,31px);margin:0 0 14px;color:#214b40}
+body[data-tower-refinement] .lp-rules{padding:0!important;overflow:hidden;border:1px solid #c8d8e2;margin-top:30px}
+body[data-tower-refinement] .lp-rules .j-assumption-story{padding:0!important}
+body[data-tower-refinement] .lp-rules h2{background:#294b60;color:white!important;padding:24px 28px;margin:0!important;font-size:clamp(27px,3.2vw,38px);text-align:center}
+body[data-tower-refinement] .lp-rules .j-business-economics{padding:22px 26px 0;margin:0;font-size:18px;line-height:1.5}
+body[data-tower-refinement] .lp-rules .j-model-rule{margin:20px 24px 24px;padding:20px;background:#edf3f7}
+body[data-tower-refinement] .lp-rules .j-model-rule>strong{font-size:21px}
+body[data-tower-refinement] .lp-rules .j-mechanism-points li{font-size:17px;line-height:1.5;margin:7px 0}
+@media(max-width:760px){body[data-tower-refinement] .lp-control-grid,body[data-tower-refinement] .tower-analysis{grid-template-columns:1fr}}
+@media(max-width:520px){body[data-tower-refinement] .lp-context li{padding:14px 16px}body[data-tower-refinement] .lp-problem-solution{grid-template-columns:1fr}body[data-tower-refinement] .lp-problem-solution article{min-height:0}body[data-tower-refinement] .lp-rules .j-model-rule{margin:15px}body[data-tower-refinement] .lp-rules .j-business-economics{padding:17px 17px 0}}
+`;
+function refineTower(){
+ const body=document.body,ctx=document.querySelector(".lp-context"),controls=document.getElementById("adjust"),outcome=document.getElementById("outcome"),metrics=document.getElementById("metrics"),start=document.querySelector(".j-start");
+ if(!ctx||!controls||!outcome||!metrics||!start)return;
+ const ix=Math.max(0,["es","ca","en"].indexOf(document.documentElement.lang)),l=(es,ca,en)=>[es,ca,en][ix];
+ const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
+ const style=el("style");style.textContent=TOWER_STYLE;document.head.append(style);body.dataset.towerRefinement="true";
+ const context=[
+ l("Cada día llegan incidencias de transporte que requieren revisión","Cada dia arriben incidències de transport que requereixen revisió","Transport exceptions arrive every day and require review"),
+ l("El equipo dispone de una capacidad limitada para revisarlas","L’equip disposa d’una capacitat limitada per revisar-les","The team has limited review capacity"),
+ l("Las incidencias pendientes pueden generar un coste operativo","Les incidències pendents poden generar un cost operatiu","Outstanding exceptions may generate operating costs")];
+ ctx.querySelector("ul").replaceChildren(...context.map(t=>el("li","",t)));
+ document.querySelector(".lp-case-question").textContent=l("¿Qué cambiaría si ajustásemos la capacidad de revisión?","Què canviaria si ajustéssim la capacitat de revisió?","What would change if we adjusted review capacity?");
+ const problemCards=document.querySelectorAll(".lp-problem-solution article p");
+ problemCards[0].textContent=l("Las incidencias sin revisar acumulan riesgo y trabajo pendiente","Les incidències sense revisar acumulen risc i feina pendent","Unreviewed exceptions accumulate risk and outstanding work");
+ problemCards[1].textContent=l("Ajustar la capacidad de revisión para reducir incidencias pendientes y valorar el coste esperado","Ajustar la capacitat de revisió per reduir incidències pendents i valorar el cost esperat","Adjust review capacity to reduce outstanding exceptions and assess expected cost");
+ const kpiBullets=[
+ [l("Coste del equipo y del refuerzo","Cost de l’equip i del reforç","Team and extra capacity costs"),l("Pérdidas esperadas por incidencias pendientes y revisadas","Pèrdues esperades per incidències pendents i revisades","Expected losses from outstanding and reviewed exceptions")],
+ [l("Casos que no se pueden revisar durante la jornada","Casos que no es poden revisar durant la jornada","Cases that cannot be reviewed during the working day"),l("Trabajo pendiente al finalizar el día","Feina pendent en acabar el dia","Outstanding work at the end of the day")]];
+ start.querySelectorAll(".j-story-facts > div").forEach((card,i)=>{
+  card.querySelector(".lp-kpi-desc")?.remove();
+  const ul=el("ul","tower-kpi-bullets");for(const t of kpiBullets[i]||[])ul.append(el("li","",t));card.append(ul);
+ });
+ // Keep the example's provenance inside the existing Sources disclosure rather than interrupting the narrative.
+ const note=start.querySelector(".lp-source-note"),source=start.querySelector("details.j-more");
+ if(note&&source){source.querySelector("div")?.prepend(note);if(note.parentElement===start||note.parentElement===start.firstElementChild)note.remove();}
+ controls.querySelector("h2").textContent=l("Modelización de escenarios","Modelització d’escenaris","Scenario modelling");
+ controls.querySelector(".lp-control-intro").textContent=l("Ajusta las decisiones y comprueba el resultado","Ajusta les decisions i comprova el resultat","Adjust the decisions and check the result");
+ const definitions=LOG_MODELS.journeyLog0.inputs;
+ const titles=[
+ l("Define el número de incidencias diarias","Defineix el nombre d’incidències diàries","Set the number of daily exceptions"),
+ l("Define las revisiones por hora","Defineix les revisions per hora","Set reviews per hour"),
+ l("Define el coste por incidencia pendiente","Defineix el cost per incidència pendent","Set the cost per outstanding exception"),
+ l("Define el impacto evitable al revisar a tiempo","Defineix l’impacte evitable en revisar a temps","Set the impact avoidable through timely review"),
+ l("Define el coste del refuerzo de capacidad","Defineix el cost del reforç de capacitat","Set the cost of extra capacity")];
+ const helps=[
+ l("¿Qué consideramos incidencias diarias?","Què considerem incidències diàries?","What counts as a daily exception?"),
+ l("¿Qué significa revisiones por hora?","Què significa revisions per hora?","What does reviews per hour mean?"),
+ l("¿Qué representa este coste?","Què representa aquest cost?","What does this cost represent?"),
+ l("¿Qué impacto se puede evitar?","Quin impacte es pot evitar?","What impact can be avoided?"),
+ l("¿Cómo se valora el refuerzo?","Com es valora el reforç?","How is extra capacity valued?")];
+ const explanations=[
+ l("Avisos de transporte que necesitan comprobarse o resolverse durante la jornada, como retrasos, errores documentales o discrepancias de servicio","Avisos de transport que cal comprovar o resoldre durant la jornada, com retards, errors documentals o discrepàncies de servei","Transport alerts requiring checks or resolution during the day, such as delays, documentation errors or service discrepancies"),
+ l("Número de incidencias que el equipo puede revisar en una hora. En este caso dispone de seis horas de revisión al día","Nombre d’incidències que l’equip pot revisar en una hora. En aquest cas disposa de sis hores de revisió al dia","Number of exceptions the team can review in an hour. This case assumes six review hours per day"),
+ l("Valor esperado del impacto de una incidencia que queda pendiente, incluidos posibles costes de gestión o penalizaciones. No implica un pago seguro","Valor esperat de l’impacte d’una incidència pendent, inclosos possibles costos de gestió o penalitzacions. No implica un pagament segur","Expected impact of an outstanding exception, including possible handling costs or penalties. It is not a guaranteed payment"),
+ l("Proporción del impacto esperado que puede evitarse al revisar a tiempo. El resto del riesgo permanece","Proporció de l’impacte esperat que es pot evitar revisant a temps. La resta del risc es manté","Share of expected impact avoidable through timely review. Remaining risk persists"),
+ l("Coste diario de añadir capacidad por encima de seis revisiones por hora. La capacidad extra debe compensar su coste","Cost diari d’afegir capacitat per sobre de sis revisions per hora. La capacitat extra ha de compensar el seu cost","Daily cost of adding capacity above six reviews per hour. Extra capacity must justify its cost")];
+ const ranges=Array.from(controls.querySelectorAll("input[type=range]"));
+ const base=ranges.map(r=>Number(r.value)),selects=[];
+ const num=v=>new Intl.NumberFormat(ix===2?"en-IE":ix===1?"ca-ES":"es-ES",{maximumFractionDigits:2}).format(v);
+ const eur=v=>new Intl.NumberFormat(ix===2?"en-IE":"es-ES",{style:"currency",currency:"EUR",maximumFractionDigits:2}).format(v);
+ ranges.forEach((range,i)=>{
+  const unit=range.closest(".lp-control-unit"),original=range.closest("label");
+  if(!unit||!original)return;
+  original.classList.add("tower-engine-label");original.setAttribute("aria-hidden","true");range.tabIndex=-1;
+  unit.querySelector(".lp-meaning")?.remove();
+  const label=el("label","tower-control-title",titles[i]);label.htmlFor="tower-select-"+i;
+  const select=el("select","tower-control-select");select.id=label.htmlFor;
+  const d=definitions[i];
+  for(let n=Number(range.min);n<=Number(range.max)+1e-8;n+=Number(range.step)){
+   const v=Number(n.toFixed(8));const suffix=d.unit==="pct"?" %":"";
+   const option=el("option","",d.unit==="eur"?eur(v):num(v)+suffix);option.value=String(v);select.append(option);
+  }
+  select.value=range.value;selects.push(select);
+  select.addEventListener("change",()=>{range.value=select.value;range.dispatchEvent(new Event("input",{bubbles:true}));range.dispatchEvent(new Event("change",{bubbles:true}));});
+  const info=el("details","tower-more");info.append(el("summary","",helps[i]),el("p","",explanations[i]));
+  unit.prepend(label,select);unit.append(info);
+ });
+ document.getElementById("reset").addEventListener("click",()=>selects.forEach((s,i)=>s.value=ranges[i].value));
+ const initial=LOG_MODELS.journeyLog0.run(...base);
+ const val=(rows,key)=>rows.find(m=>m.key===key).value;
+ const analysis=el("div","tower-analysis"),conclusion=el("section","tower-conclusion");
+ outcome.querySelector("h2").textContent=l("Análisis del escenario inicial y modelizado","Anàlisi de l’escenari inicial i modelitzat","Starting and modelled scenario analysis");
+ outcome.querySelector(".lp-result-note")?.after(analysis,conclusion);
+ function renderTowerResult(){
+  const now=ranges.map(r=>Number(r.value)),result=LOG_MODELS.journeyLog0.run(...now);
+  const a=val(initial,"pending"),b=val(result,"pending"),ca=val(initial,"totalCost"),cb=val(result,"totalCost");
+  analysis.replaceChildren();
+  for(const [title,inputs,remaining,cost] of [[l("Escenario inicial","Escenari inicial","Starting scenario"),base,a,ca],[l("Tu escenario modelizado","El teu escenari modelitzat","Your modelled scenario"),now,b,cb]]){
+   const card=el("article");card.append(el("h3","",title));const ul=el("ul");
+   for(const [label,value] of [[l("Incidencias diarias","Incidències diàries","Daily exceptions"),num(inputs[0])],[l("Revisiones por hora","Revisions per hora","Reviews per hour"),num(inputs[1])],[l("Incidencias pendientes","Incidències pendents","Outstanding exceptions"),num(remaining)],[l("Coste diario estimado","Cost diari estimat","Estimated daily cost"),eur(cost)]]){
+    const li=el("li");li.append(el("strong","",label+": "),document.createTextNode(value));ul.append(li);
+   }card.append(ul);analysis.append(card);
+  }
+  const backlog=b<a?l("Las incidencias pendientes disminuyen en ","Les incidències pendents disminueixen en ","Outstanding exceptions decrease by ")+num(a-b):b>a?l("Las incidencias pendientes aumentan en ","Les incidències pendents augmenten en ","Outstanding exceptions increase by ")+num(b-a):l("Las incidencias pendientes se mantienen","Les incidències pendents es mantenen","Outstanding exceptions remain unchanged");
+  const cost=cb<ca?l("El coste diario modelizado disminuye en ","El cost diari modelitzat disminueix en ","Modelled daily cost decreases by ")+eur(ca-cb):cb>ca?l("El coste diario modelizado aumenta en ","El cost diari modelitzat augmenta en ","Modelled daily cost increases by ")+eur(cb-ca):l("El coste diario modelizado no cambia","El cost diari modelitzat no canvia","Modelled daily cost remains unchanged");
+  const assumption=now.slice(2).some((v,i)=>v!==base[i+2]);
+  const caveat=assumption?l(" También has cambiado hipótesis económicas o de eficacia, por lo que la diferencia no equivale a una mejora operativa demostrada."," També has canviat hipòtesis econòmiques o d’eficàcia, de manera que la diferència no equival a una millora operativa demostrada."," You also changed economic or effectiveness assumptions, so the difference is not a demonstrated operational improvement."):"";
+  conclusion.replaceChildren(el("h3","",l("Conclusión","Conclusió","Conclusion")),el("p","",backlog+". "+cost+"."+caveat));
+  metrics.querySelector(".j-decision-summary")?.remove();
+  const decision=el("section","tower-decision"),ul=el("ul");
+  decision.append(el("h3","",l("¿Qué decisión podrías llegar a tomar?","Quina decisió podries arribar a prendre?","What decision could you make?")));
+  const first=b>0?l("Valorar refuerzo o redistribución de capacidad para reducir las "+num(b)+" incidencias pendientes del escenario","Valorar reforç o redistribució de capacitat per reduir les "+num(b)+" incidències pendents de l’escenari","Consider extra or redistributed capacity to reduce the "+num(b)+" outstanding exceptions in the scenario"):l("Mantener cobertura suficiente para revisar las incidencias del escenario y comprobar su coste","Mantenir cobertura suficient per revisar les incidències de l’escenari i comprovar-ne el cost","Maintain enough coverage to review the scenario’s exceptions and check its cost");
+  const second=cb>ca?l("Revisar si el mayor coste del escenario se justifica por el nivel de servicio o riesgo evitado","Revisar si el cost superior de l’escenari es justifica pel nivell de servei o risc evitat","Assess whether the higher scenario cost is justified by service levels or avoided risk"):l("Validar el coste modelizado con datos de la empresa antes de decidir","Validar el cost modelitzat amb dades de l’empresa abans de decidir","Validate the modelled cost against company data before deciding");
+  for(const t of [first,second,l("Priorizar las incidencias de mayor impacto y fijar un umbral de trabajo pendiente","Prioritzar les incidències de més impacte i fixar un llindar de feina pendent","Prioritise higher-impact exceptions and set a backlog threshold")])ul.append(el("li","",t));
+  decision.append(ul);metrics.append(decision);
+ }
+ controls.querySelector(".lp-apply").addEventListener("click",renderTowerResult);
+}
+
 const spec=presentationFor(new URLSearchParams(location.search).get("case"));
-if(document.body.dataset.sector==="SC01"&&document.body.dataset.layer==="2"&&spec)mount(spec);
+if(document.body.dataset.sector==="SC01"&&document.body.dataset.layer==="2"&&spec){mount(spec);if(spec.model==="journeyLog0")refineTower();}

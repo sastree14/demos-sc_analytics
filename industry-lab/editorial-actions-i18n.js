@@ -1021,3 +1021,166 @@ export const INDUSTRY_ACTION_COPY={
     ]
   }
 };
+
+export const LOGISTICS_ACTION_COPY={
+  "routeMargin": {
+    "ca": [
+      "Renegocia la tarifa o les condicions d’espera de les rutes amb contribució insuficient.",
+      "Redueix els quilòmetres en buit abans d’acceptar més serveis de marge baix."
+    ],
+    "en": [
+      "Renegotiate rates or waiting terms on routes with insufficient contribution.",
+      "Reduce empty mileage before accepting more low-margin work."
+    ]
+  },
+  "backhaul": {
+    "ca": [
+      "Accepta retorns amb càrrega quan els ingressos cobreixin els costos incrementals del trajecte.",
+      "Contrasta la contribució amb els terminis i la disponibilitat del vehicle."
+    ],
+    "en": [
+      "Accept loaded backhauls when revenue covers incremental journey costs.",
+      "Assess contribution against time commitments and vehicle availability."
+    ]
+  },
+  "incident": {
+    "ca": [
+      "Prioritza els enviaments compromesos amb més impacte d’incompliment.",
+      "Subcontracta només si el cost addicional compensa l’impacte de no servir-los."
+    ],
+    "en": [
+      "Prioritise committed shipments with the highest non-delivery impact.",
+      "Subcontract only when the incremental cost justifies avoiding non-delivery."
+    ]
+  },
+  "forecast": {
+    "ca": [
+      "Dimensiona la capacitat de les delegacions segons els pics previstos i el servei.",
+      "Prepara recursos flexibles si la demanda supera la previsió central."
+    ],
+    "en": [
+      "Size depot capacity for forecast peaks and service commitments.",
+      "Prepare flexible resources for demand above the central forecast."
+    ]
+  },
+  "subcontract": {
+    "ca": [
+      "Distribueix les comandes entre flota pròpia i externa segons cost i capacitat.",
+      "Negocia tarifes externes sense comprometre el nivell de servei."
+    ],
+    "en": [
+      "Allocate orders between internal and external fleets by cost and capacity.",
+      "Negotiate external rates without compromising service levels."
+    ]
+  },
+  "fleet": {
+    "ca": [
+      "Reserva vehicles i conductors per als serveis compromesos.",
+      "Redistribueix la càrrega abans de contractar més capacitat."
+    ],
+    "en": [
+      "Reserve vehicles and drivers for committed services.",
+      "Redistribute workload before hiring extra capacity."
+    ]
+  },
+  "journeyLog1": {
+    "ca": [
+      "Prioritza el manteniment dels vehicles amb més risc d’avaria.",
+      "Contrasta el cost de les inspeccions amb les pèrdues esperades."
+    ],
+    "en": [
+      "Prioritise maintenance for vehicles with the highest breakdown risk.",
+      "Compare inspection costs against expected breakdown losses."
+    ]
+  },
+  "journeyLog2": {
+    "ca": [
+      "Reserva capacitat per als pics de demanda que puguin comprometre el servei.",
+      "Evita contractar capacitat addicional que no compensi el seu cost."
+    ],
+    "en": [
+      "Reserve capacity for demand peaks that threaten service.",
+      "Avoid extra capacity that does not justify its cost."
+    ]
+  },
+  "journeyLog3": {
+    "ca": [
+      "Prioritza la revisió dels serveis amb desviacions de més impacte.",
+      "Valida les alertes abans d’atribuir-los estalvis reals."
+    ],
+    "en": [
+      "Prioritise reviewing service deviations with the highest impact.",
+      "Validate alerts before attributing actual savings to them."
+    ]
+  },
+  "journeyLog4": {
+    "ca": [
+      "Ajusta els vehicles disponibles als lliuraments compromesos.",
+      "Evita sobredimensionar la flota si no aporta cobertura addicional."
+    ],
+    "en": [
+      "Match vehicle availability to committed deliveries.",
+      "Avoid overprovisioning the fleet without additional coverage."
+    ]
+  },
+  "journeyLog5": {
+    "ca": [
+      "Actua sobre les alertes de més risc abans que es produeixi el retard.",
+      "Verifica l’eficàcia de les intervencions amb dades de lliuraments."
+    ],
+    "en": [
+      "Act on higher-risk alerts before delays occur.",
+      "Verify intervention effectiveness against delivery data."
+    ]
+  },
+  "journeyLog6": {
+    "ca": [
+      "Adapta els molls disponibles als pics d’arribades.",
+      "Compara el cost d’obrir capacitat amb el de les esperes."
+    ],
+    "en": [
+      "Adjust available loading bays to arrival peaks.",
+      "Compare the cost of adding capacity against waiting costs."
+    ]
+  },
+  "journeyLog7": {
+    "ca": [
+      "Avalua el transportista pel cost total i la puntualitat, no només per la tarifa.",
+      "Negocia nivells de servei segons l’impacte dels retards."
+    ],
+    "en": [
+      "Assess carriers on total cost and punctuality, not just rates.",
+      "Negotiate service levels consistent with delay impact."
+    ]
+  },
+  "journeyLog8": {
+    "ca": [
+      "Coordina entrades i sortides per evitar superar la capacitat.",
+      "Prioritza l’expedició o la redistribució si augmenta l’ocupació."
+    ],
+    "en": [
+      "Coordinate inbound and outbound flows to stay within capacity.",
+      "Prioritise dispatch or redistribution if occupancy rises."
+    ]
+  },
+  "journeyLog9": {
+    "ca": [
+      "Automatitza els documents elegibles i conserva la revisió d’excepcions.",
+      "Valida el temps realment alliberat abans de reassignar recursos."
+    ],
+    "en": [
+      "Automate eligible documents and retain exception review.",
+      "Validate time actually released before reallocating resources."
+    ]
+  },
+  "journeyRoute": {
+    "ca": [
+      "Ajusta la càrrega i el torn a les parades compromeses.",
+      "Replanifica els lliuraments pendents abans d’ampliar recursos."
+    ],
+    "en": [
+      "Match load and shifts to committed stops.",
+      "Replan outstanding deliveries before adding resources."
+    ]
+  }
+};

@@ -623,4 +623,4 @@ function editorialTower(spec){
  ranges[1].value=String(Math.min(+ranges[1].max,base[1]+1));ranges[1].dispatchEvent(new Event("input",{bubbles:true}));render();
 }
 
-if(document.body.dataset.sector==="SC01"&&document.body.dataset.layer==="2"&&spec){if(spec.model==="journeyLog0")editorialTower(spec);else mount(spec);}
+if(document.body.dataset.sector==="SC01"&&document.body.dataset.layer==="2"&&spec){if(spec.model==="journeyLog0")editorialTower(spec);else if(!document.body.dataset.editorialShared)mount(spec);}

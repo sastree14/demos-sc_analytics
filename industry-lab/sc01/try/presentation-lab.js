@@ -401,8 +401,20 @@ function editorialTower(spec){
  const list=(items,cls="")=>{const u=E("ul",cls);items.forEach(t=>u.append(E("li","",t)));return u};
  const heading=(t)=>E("h2","et-heading",t);
  const section=(cls)=>E("section","et-band "+cls);
- const icon=(kind)=>{const v=E("span","et-icon");v.setAttribute("aria-hidden","true");v.innerHTML=({warning:'<svg viewBox="0 0 32 32"><path d="M16 3 30 28H2Z"/><path d="M16 11v9m0 4v1"/></svg>',bars:'<svg viewBox="0 0 32 32"><path d="M4 28h24M7 25V17h5v8m5 0V10h5v15m5 0V4"/></svg>',gear:'<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="6"/><path d="m13 3 6 0 1 4 4 2 4-1 3 5-3 3v3l3 3-3 5-4-1-4 2-1 3h-6l-1-4-4-2-4 1-3-5 3-3v-3L1 12l3-5 4 1 4-2Z"/></svg>',target:'<svg viewBox="0 0 32 32"><circle cx="15" cy="17" r="12"/><circle cx="15" cy="17" r="6"/><path d="m15 17 13-13m-7 0h7v7"/></svg>'})[kind];return v};
+ const icon=(kind)=>{
+ const v=E("span","et-icon");v.setAttribute("aria-hidden","true");
+ const paths={
+ warning:'<path d="M10.3 4.9 2.4 18.5A1.7 1.7 0 0 0 3.9 21h16.2a1.7 1.7 0 0 0 1.5-2.5L13.7 4.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4.5"/><circle cx="12" cy="17" r=".65" fill="currentColor"/>',
+ bars:'<path d="M3 3v18h18"/><rect x="6" y="13" width="3" height="5" rx=".5"/><rect x="11" y="9" width="3" height="9" rx=".5"/><rect x="16" y="5" width="3" height="13" rx=".5"/><path d="m6 9 5-4 3 1 5-4m-4 0h4v4"/>',
+ gear:'<path d="M10 2h4l.6 3.1 1.8.8 2.7-1.8 2.8 2.8-1.8 2.7.8 1.8 3.1.6v4l-3.1.6-.8 1.8 1.8 2.7-2.8 2.8-2.7-1.8-1.8.8L14 26h-4l-.6-3.1-1.8-.8-2.7 1.8-2.8-2.8 1.8-2.7-.8-1.8L0 16v-4l3.1-.6.8-1.8-1.8-2.7 2.8-2.8 2.7 1.8 1.8-.8Z" transform="translate(2.4 .8) scale(.8)"/><circle cx="12" cy="12" r="3.5"/>',
+ target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="2"/><path d="m12 12 9-9m-4 0h4v4"/>',
+ document:'<path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/>',
+ down:'<path d="M12 4v15m-6-6 6 6 6-6"/>',up:'<path d="M12 20V5m-6 6 6-6 6 6"/>',equal:'<path d="M5 9h14M5 15h14"/>'
+ };v.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">'+(paths[kind]||paths.target)+'</svg>';return v;
+ };
  document.body.dataset.editorialTower="true";
+ const brand=document.querySelector(".j-brand"),brandImage=brand?.querySelector("img");
+ if(brand&&brandImage){const fallback=E("span","et-brand-fallback");fallback.setAttribute("aria-hidden","true");fallback.innerHTML='<svg viewBox="0 0 48 48" width="48" height="48" fill="currentColor"><rect x="6" y="29" width="8" height="13" rx="1"/><rect x="20" y="19" width="8" height="23" rx="1"/><rect x="34" y="6" width="8" height="36" rx="1"/></svg>';brandImage.after(fallback);const fail=()=>brand.classList.add("et-logo-failed");brandImage.addEventListener("error",fail);if(brandImage.complete&&!brandImage.naturalWidth)fail();}
  const style=E("style");style.textContent=`
  body[data-editorial-tower] {--et-ink:#102b3b;--et-teal:#205655;--et-sage:#8cad78;--et-serif:var(--font-display,Georgia,serif);background:#faf9f7}
  body[data-editorial-tower] main>.j-width{max-width:none!important;width:100%!important;padding:0!important;margin:0!important}
@@ -513,6 +525,37 @@ function editorialTower(spec){
  @media(max-width:1050px){.et-root .et-work{grid-template-columns:1fr}}
  @media(max-width:850px){.et-root .et-band{padding-left:22px;padding-right:22px}.et-root .et-endgrid{grid-template-columns:1fr}.et-root .et-endgrid>section h2{min-height:0}}
  @media(max-width:620px){.et-root .et-results-grid{grid-template-columns:1fr}.et-root .et-trend-key{grid-template-columns:1fr}.et-root .et-chart{padding:16px}.et-root .et-endgrid>section{padding:20px}.et-root .et-chart-top{min-height:0}.et-root .et-band{padding-left:16px;padding-right:16px}}
+
+ /* V4 final details */
+ body[data-editorial-tower] .j-brand img{display:block!important;visibility:visible!important;opacity:1!important;object-fit:contain;flex:0 0 auto;width:76px!important;height:48px!important}
+ body[data-editorial-tower] .j-brand .et-brand-fallback{display:none;width:48px;height:48px;flex:none;color:inherit}
+ body[data-editorial-tower] .j-brand.et-logo-failed img{display:none!important}
+ body[data-editorial-tower] .j-brand.et-logo-failed .et-brand-fallback{display:inline-flex}
+ .et-root .et-icon{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;box-sizing:border-box}
+ .et-root .et-icon svg{display:block;flex:none;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.65}
+ .et-root .et-model-label .et-icon{width:64px;height:64px;border-radius:16px;background:#dce8df}
+ .et-root .et-model-label .et-icon svg{width:40px;height:40px}
+ .et-root .et-card .et-icon svg{width:48px;height:48px}
+ .et-root .et-horizon{display:flex;align-items:center;gap:8px;align-self:flex-start;border:1px solid #d5e0dc;border-radius:6px;padding:8px 14px;color:#365c53;background:#edf3ef;font-size:15px;font-weight:600;line-height:1.3}
+ .et-root .et-trend-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-bottom:8px}
+ .et-root .et-trend-head h3{flex:1 1 250px}
+ .et-root .et-insight{display:grid;grid-template-columns:minmax(210px,1.15fr) minmax(0,1fr) minmax(0,1fr);align-items:stretch;gap:0;max-width:none;margin:0;padding:0;overflow:hidden;text-align:left;background:#f3f5f2;border:1px solid #d7e1d8;box-shadow:0 4px 16px #17382c08;border-radius:13px;font-weight:400}
+ .et-root .et-insight-heading{display:flex;align-items:center;gap:15px;padding:24px;background:#e8efea}
+ .et-root .et-insight-heading .et-icon{width:52px;height:52px;border-radius:13px;background:#d6e5dc;color:#205655}
+ .et-root .et-insight-heading .et-icon svg{width:34px;height:34px}
+ .et-root .et-insight-heading h3{font-size:clamp(21px,2vw,28px);line-height:1.22}
+ .et-root .et-insight-heading p{font-size:13px;font-weight:500;color:#526960;margin-top:5px}
+ .et-root .et-insight-metric{display:flex;flex-direction:column;justify-content:center;padding:23px 26px;border-left:1px solid #d7e1d8;min-width:0;background:#f9fbf8}
+ .et-root .et-insight-metric.good{background:#edf5eb;color:#337147}
+ .et-root .et-insight-metric.bad{background:#fbefed;color:#a44940}
+ .et-root .et-insight-metric.neutral{background:#f1f3f2;color:#53645f}
+ .et-root .et-insight-metric .et-delta-value{display:flex;align-items:center;gap:9px;font:600 clamp(28px,3vw,42px)/1.1 var(--et-serif);font-variant-numeric:tabular-nums}
+ .et-root .et-insight-metric .et-icon{width:28px;height:28px;color:inherit}
+ .et-root .et-insight-metric .et-icon svg{width:24px;height:24px}
+ .et-root .et-insight-metric p{color:#344d47;font-size:15px;font-weight:600;line-height:1.35;margin-top:8px}
+ .et-root .et-insight-metric small{font-size:12px;color:#50635e;margin-top:5px}
+ @media(max-width:850px){.et-root .et-insight{grid-template-columns:repeat(2,minmax(0,1fr))}.et-root .et-insight-heading{grid-column:1/-1}.et-root .et-insight-metric{border-top:1px solid #d7e1d8;padding:18px}.et-root .et-insight-metric:nth-child(2){border-left:0}}
+ @media(max-width:480px){.et-root .et-insight{grid-template-columns:1fr}.et-root .et-insight-metric{border-left:0}.et-root .et-card .et-icon svg{width:34px;height:34px}}
  `;document.head.append(style);
  const root=E("div","et-root"),hero=E("section","et-hero");hero.append(E("h1","",title));root.append(hero);
  const context=section("et-context");context.append(heading(l("Contexto","Context","Context")),list([l("Cada día llegan incidencias de transporte que requieren revisión.","Cada dia arriben incidències de transport que requereixen revisió.","Transport exceptions arrive every day and require review."),l("El equipo dispone de una capacidad de revisión limitada.","L’equip disposa d’una capacitat de revisió limitada.","The team has limited review capacity."),l("Las incidencias no revisadas pueden generar costes, retrasos y trabajo pendiente.","Les incidències no revisades poden generar costos, retards i feina pendent.","Unreviewed exceptions can lead to costs, delays and outstanding work.")]));root.append(context);
@@ -522,8 +565,9 @@ function editorialTower(spec){
  const work=section("et-work"),panel=E("section","et-controls"),results=E("section","et-results"),grid=E("div","et-results-grid");panel.id="editorial-adjust";results.id="editorial-outcome";panel.append(E("h2","",l("Ajusta el escenario","Ajusta l’escenari","Adjust the scenario")),E("p","et-control-note",l("Modifica las variables y observa la comparativa al instante.","Modifica les variables i observa la comparativa a l’instant.","Change inputs and see the comparison instantly.")));
  ranges.forEach((r,i)=>{const label=r.closest("label");panel.append(label);r.setAttribute("aria-label",defs[i].label[lang]||defs[i].label.es)});const reset=document.getElementById("reset");panel.append(reset);
  results.append(E("h2","",l("Resultados: comparación de escenarios","Resultats: comparació d’escenaris","Results: scenario comparison")),grid);work.append(panel,results);root.append(work);
- const insight=E("div","et-insight"),it=E("span");insight.append(icon("target"),it);const insBand=section("et-insight-band");insBand.style.paddingTop="0";insBand.style.paddingBottom="10px";insBand.append(insight);root.append(insBand);
- const bottom=section("et-endgrid"),dec=E("section"),rules=E("section","et-rules"),dl=E("ul");dec.append(E("h2","",l("Conclusiones y decisiones a tomar","Conclusions i decisions a prendre","Conclusions and decisions")),dl);rules.append(E("h2","",l("Reglas del caso","Regles del cas","Case rules")),list([l("Ejemplo parametrizable: los resultados no son ahorros garantizados.","Exemple parametritzable: els resultats no són estalvis garantits.","Parameterized example: results are not guaranteed savings."),l("Seis horas de revisión al día; coste fijo de equipo: 180 €/día.","Sis hores de revisió al dia; cost fix d’equip: 180 €/dia.","Six review hours per day; fixed team cost: €180/day."),l("El coste total incluye riesgo pendiente, riesgo residual tras revisar y refuerzo.","El cost total inclou risc pendent, risc residual i reforç.","Total cost includes outstanding risk, residual reviewed risk and extra capacity."),l("Validar las hipótesis con datos reales antes de decidir.","Validar les hipòtesis amb dades reals abans de decidir.","Validate assumptions with actual data before deciding.")]));dec.querySelector("h2").prepend(icon("target"));rules.querySelector("h2").prepend(icon("gear"));bottom.append(dec,rules);root.append(bottom);
+ const insight=E("div","et-insight"),insHeading=E("div","et-insight-heading"),insCopy=E("div"),incMetric=E("div","et-insight-metric"),costMetric=E("div","et-insight-metric");
+ insCopy.append(E("h3","",l("Impacto de tu escenario","Impacte del teu escenari","Impact of your scenario")),E("p","",l("Comparación con la situación inicial","Comparació amb la situació inicial","Compared with the starting situation")));insHeading.append(icon("target"),insCopy);insight.append(insHeading,incMetric,costMetric);insight.setAttribute("aria-live","polite");const insBand=section("et-insight-band");insBand.style.paddingTop="0";insBand.style.paddingBottom="10px";insBand.append(insight);root.append(insBand);
+ const bottom=section("et-endgrid"),dec=E("section"),rules=E("section","et-rules"),dl=E("ul");dec.append(E("h2","",l("Conclusiones y decisiones a tomar","Conclusions i decisions a prendre","Conclusions and decisions")),dl);rules.append(E("h2","",l("Reglas del caso","Regles del cas","Case rules")),list([l("Ejemplo parametrizable: los resultados no son ahorros garantizados.","Exemple parametritzable: els resultats no són estalvis garantits.","Parameterized example: results are not guaranteed savings."),l("Seis horas de revisión al día; coste fijo de equipo: 180 €/día.","Sis hores de revisió al dia; cost fix d’equip: 180 €/dia.","Six review hours per day; fixed team cost: €180/day."),l("El coste total incluye riesgo pendiente, riesgo residual tras revisar y refuerzo.","El cost total inclou risc pendent, risc residual i reforç.","Total cost includes outstanding risk, residual reviewed risk and extra capacity."),l("Validar las hipótesis con datos reales antes de decidir.","Validar les hipòtesis amb dades reals abans de decidir.","Validate assumptions with actual data before deciding.")]));dec.querySelector("h2").prepend(icon("target"));rules.querySelector("h2").prepend(icon("document"));bottom.append(dec,rules);root.append(bottom);
  const cta=section("et-cta"),copy=E("div"),actions=E("div","et-actions");copy.append(E("h2","",l("Contactar con SC-Analytics","Contactar amb SC-Analytics","Contact SC-Analytics")),E("p","",l("Analiza tus escenarios de logística y toma decisiones basadas en datos.","Analitza els teus escenaris logístics i pren decisions basades en dades.","Analyse logistics scenarios and make data-driven decisions.")));if(contact){contact.textContent=l("Solicitar una demo →","Sol·licitar una demo →","Request a demo →");actions.append(contact)}if(deep){deep.textContent=l("Explorar la solución completa →","Explorar la solució completa →","Explore the full solution →");actions.append(deep)}cta.append(copy,actions);root.append(cta);head.before(root);
  const actual=l("Baseline actual","Escenari actual","Current baseline"),proposed=l("Escenario propuesto","Escenari proposat","Proposed scenario");
  const val=(rows,key)=>rows.find(m=>m.key===key).value,initial=LOG_MODELS.journeyLog0.run(...base);
@@ -544,7 +588,7 @@ function editorialTower(spec){
   card.append(wrap,labels,E("p","et-caption",desc));return card;
  }
  function trend(a,b){
-  const card=E("article","et-chart et-trend");card.append(E("h3","",l("Incidencias acumuladas sin revisar · 30 días","Incidències acumulades sense revisar · 30 dies","Cumulative unreviewed exceptions · 30 days")));
+  const card=E("article","et-chart et-trend"),trendHead=E("div","et-trend-head");trendHead.append(E("h3","",l("Incidencias acumuladas sin revisar","Incidències acumulades sense revisar","Cumulative unreviewed exceptions")),E("span","et-horizon",l("Horizonte: 30 días","Horitzó: 30 dies","Horizon: 30 days")));card.append(trendHead);
   const better=b<a,worse=b>a,col=better?"#63945a":worse?"#be6c5e":"#879997",scenarioColor=worse?"#be6c5e":"#78a46c",step=nice(Math.max(a,b)*30*1.12),max=step*4,L=57,R=110,T=24,B=220,W=700,H=273,x=d=>L+d*(W-L-R)/30,y=v=>B-v/max*(B-T);
   const gapLabel=better?l("Mejora acumulada","Millora acumulada","Cumulative improvement"):worse?l("Incidencias adicionales","Incidències addicionals","Additional exceptions"):l("Sin diferencia","Sense diferència","No difference");
   const key=E("div","et-trend-key");
@@ -569,7 +613,10 @@ function editorialTower(spec){
  }
 
  function render(){const now=ranges.map(r=>+r.value),res=LOG_MODELS.journeyLog0.run(...now),a=val(initial,"pending"),b=val(res,"pending"),ca=val(initial,"totalCost"),cb=val(res,"totalCost");grid.replaceChildren(bar(l("Incidencias pendientes / día","Incidències pendents / dia","Outstanding exceptions / day"),a,b,n,l("Incidencias no revisadas al finalizar la jornada.","Incidències no revisades al final de la jornada.","Exceptions not reviewed by end of day.")),bar(l("Coste esperado / día","Cost esperat / dia","Expected cost / day"),ca,cb,money,l("Equipo, refuerzo y pérdidas esperadas.","Equip, reforç i pèrdues esperades.","Team, extra capacity and expected losses.")),trend(a,b));
- const d=a-b,c=ca-cb;it.textContent=l("Variación frente al escenario actual: ","Variació respecte a l’escenari actual: ","Change versus current baseline: ")+(d>0?"−":d<0?"+":"")+n(Math.abs(d))+" "+l("incidencias/día","incidències/dia","exceptions/day")+" · "+(c>0?"−":c<0?"+":"")+money(Math.abs(c))+" "+l("de coste esperado al día.","de cost esperat al dia.","expected daily cost.");
+ const d=a-b,c=ca-cb;
+ function deltaMetric(node,difference,format,label){const tone=difference>0?"good":difference<0?"bad":"neutral";node.className="et-insight-metric "+tone;const v=E("div","et-delta-value");v.append(icon(difference>0?"down":difference<0?"up":"equal"),E("span","",(difference>0?"−":difference<0?"+":"")+format(Math.abs(difference))));node.replaceChildren(v,E("p","",label),E("small","",difference>0?l("Reducción estimada","Reducció estimada","Estimated reduction"):difference<0?l("Aumento estimado","Augment estimat","Estimated increase"):l("Sin cambios","Sense canvis","No change")));}
+ deltaMetric(incMetric,d,n,l("Incidencias pendientes al día","Incidències pendents al dia","Outstanding exceptions per day"));
+ deltaMetric(costMetric,c,money,l("Coste esperado al día","Cost esperat al dia","Expected cost per day"));
  const items=[b>0?l("Refuerza o redistribuye capacidad: quedan "+n(b)+" incidencias/día.","Queden "+n(b)+" incidències diàries sense revisar; valora ampliar o redistribuir capacitat.","There are "+n(b)+" unreviewed exceptions/day; consider reallocating or increasing capacity."):l("Mantén la capacidad: todas las incidencias quedan cubiertas.","La capacitat cobreix totes les incidències de l’escenari.","Capacity covers all scenario exceptions."),cb>ca?l("El coste aumenta: comprueba si el riesgo evitado justifica el refuerzo.","El cost augmenta: comprova si el risc evitat justifica el reforç.","Cost rises: check whether avoided risk justifies additional capacity."):l("Valida que el refuerzo compense las pérdidas evitadas.","Compara el cost del reforç amb les pèrdues esperades evitades.","Compare extra capacity cost with avoided expected losses."),now.slice(2).some((v,i)=>v!==base[i+2])?l("Has cambiado hipótesis económicas o de eficacia; no atribuyas toda la diferencia a la capacidad.","Has canviat hipòtesis econòmiques o d’eficàcia; no atribueixis tota la diferència a la capacitat.","Economic or effectiveness assumptions changed; do not attribute the entire difference to capacity."):l("Prioriza las incidencias de mayor impacto.","Prioritza incidències de més impacte i fixa un llindar de feina pendent.","Prioritise higher-impact exceptions and set an outstanding-work threshold.")];dl.replaceChildren(...items.map(t=>E("li","",t)));}
  ranges.forEach(r=>r.addEventListener("input",render));reset.addEventListener("click",render);
  // Pre-populate a useful alternative while leaving the original baseline unchanged.

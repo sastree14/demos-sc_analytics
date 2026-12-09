@@ -1,6 +1,6 @@
 import {INDUSTRY_ACTION_COPY,LOGISTICS_ACTION_COPY} from "./editorial-actions-i18n.js";
 import {mountEditorial} from "./editorial-journey.js";
-import {preferredLanguage,choosePageLanguage} from "./language.js";
+import {preferredLanguage,choosePageLanguage,rememberLanguage} from "./language.js";
 import {installCommercialNav,installChallengeFinder,installIndustryPicker} from "./commercial-navigation.js";
 import {INDUSTRY_CATALOG} from "./catalog.js";
 import {FEATURED_CASES} from "./featured-cases.js";
@@ -127,7 +127,7 @@ document.body.innerHTML=header+(level==="1"?discover():tryPage());
 installCommercialNav({lang,nav:document.querySelector(".j-header nav"),back:level==="1"?link("../../"):overview,context:name});
 installIndustryPicker(document.querySelector("[data-industry-picker]"),{current:()=>code});
 if(level==="1"){const categories={control:L("Control e incidencias","Control i incidències","Control & incidents"),capacity:L("Capacidad y planificación","Capacitat i planificació","Capacity & planning"),financial:L("Costes y rentabilidad","Costos i rendibilitat","Costs & profitability"),forecast:L("Previsión y anticipación","Previsió i anticipació","Forecasting & anticipation")};installChallengeFinder($("find-challenge"),lang,groupCases(displayCases,kind).map(g=>({label:categories[g.id]||tr(g.title),cases:g.cases.map(x=>({label:question(x),href:scenario(x)}))})));}
-choosePageLanguage(lang);
+if(level==="2"&&/\/industry-lab\/sc\d{2}\/try\/?(?:index\.html)?$/i.test(location.pathname)&&["es","ca","en"].includes(new URLSearchParams(location.search).get("lang")))rememberLanguage(lang);else choosePageLanguage(lang);
 if(level==="1"){$("open-expert").onclick=()=>$("expert-dialog").showModal();$("more-challenges").onclick=()=>$("find-challenge").click();}if(level==="2"){if(preset&&$("preset"))$("preset").onclick=()=>{values={...preset.candidate};inputs.forEach((d,i)=>{$("control-"+i).value=values[d.key];$("out-"+i).textContent=fmt(values[d.key],d.unit);});update();$("outcome").focus();trackDemo("layer2_preset",code,p.id);};inputs.forEach((d,i)=>{const el=$("control-"+i);el.addEventListener("input",()=>{values[d.key]=Number(el.value);$("out-"+i).textContent=fmt(values[d.key],d.unit);update();});el.addEventListener("change",()=>trackDemo("layer2_change",code,p.id));});$("reset").onclick=()=>{values={...base};inputs.forEach((d,i)=>{$("control-"+i).value=base[d.key];$("out-"+i).textContent=fmt(base[d.key],d.unit);});update();};update();}
 
 /* Only commercial industry layer two. The approved SC01-P07 retains its dedicated V4. */

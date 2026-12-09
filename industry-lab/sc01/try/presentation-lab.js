@@ -422,6 +422,58 @@ function editorialTower(spec){
  .et-cta{background:linear-gradient(110deg,#205655,#153e42);color:white;display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap}.et-cta h2{font-size:30px;color:white!important;margin-bottom:6px}.et-cta p{color:#e4eeee}.et-actions{display:flex;gap:10px;flex-wrap:wrap}.et-actions a{background:#f1f5ed!important;color:#163d3b!important;border:1px solid #f1f5ed;padding:12px 16px;border-radius:5px;font-size:14px;font-weight:650;text-decoration:none}.et-actions a+ a{background:transparent!important;color:white!important}
  @media(max-width:850px){.et-work,.et-pair,.et-endgrid{grid-template-columns:1fr}.et-rules{border-left:0;padding-left:0}.et-model-box{grid-template-columns:1fr}.et-model-box ul{border-left:0;padding-left:23px}.et-band{padding-left:20px;padding-right:20px}.et-controls .j-control{padding:9px 0}}
  @media(max-width:480px){.et-results-grid{grid-template-columns:1fr}.et-trend{grid-column:auto}.et-card{padding:17px;gap:12px}.et-card>div{padding-left:12px}.et-card .et-icon{width:32px}.et-card .et-icon svg{width:28px}}
+
+ /* Editorial spacing and visual polish, isolated to SC01-P07. */
+ .et-root{font-size:18px;line-height:1.6}
+ .et-hero{padding:clamp(30px,4vw,55px) 25px}
+ .et-band{padding-top:48px;padding-bottom:48px}
+ .et-heading{font-size:clamp(30px,3.2vw,43px);margin-bottom:28px!important}
+ .et-context ul{font-size:clamp(18px,1.55vw,21px);gap:10px}
+ .et-pair{gap:28px}
+ .et-card{padding:34px;gap:26px;min-height:180px;background:#fcf1ef;border-color:#e6c6bf;box-shadow:0 4px 16px #38232007}
+ .et-card:first-child h3,.et-card:first-child .et-icon{color:#a44940}
+ .et-card+.et-card{background:#edf5eb;border-color:#c8dfc7}
+ .et-card+.et-card h3,.et-card+.et-card .et-icon{color:#337147}
+ .et-card h3{font-size:34px;margin-bottom:12px}
+ .et-card p{font-size:19px;line-height:1.55}
+ .et-card .et-icon{width:80px;height:80px;border-radius:20px;background:#f6ddd7}
+ .et-card+.et-card .et-icon{background:#dcebd8}
+ .et-icon svg{width:48px;height:48px;stroke-width:1.8}
+ .et-model{padding-bottom:32px}.et-model-box{max-width:1120px;padding:32px 38px;gap:32px}
+ .et-model-label h3{font-size:29px}.et-model-box ul{gap:8px;font-size:18px}
+ .et-work{gap:24px;padding-top:20px;padding-bottom:32px;grid-template-columns:minmax(285px,.8fr) minmax(0,2fr)}
+ .et-controls,.et-results{padding:24px;box-shadow:0 5px 22px #19362d08}
+ .et-controls h2,.et-results h2{font-size:clamp(26px,2.4vw,34px);margin-bottom:20px}
+ .et-controls .et-control-note{font-size:16px;line-height:1.5;margin-bottom:12px}
+ .et-controls .j-control{font-size:16px;padding:19px 0;gap:12px}
+ .et-controls .j-control output{font-size:19px;padding:5px 9px}
+ .et-controls .j-control small{font-size:13px}
+ .et-controls #reset{font-size:16px;padding:13px;margin-top:20px}
+ .et-results-grid{gap:17px}
+ .et-chart{padding:17px;background:#fff;border-color:#dfdfd8;box-shadow:0 3px 12px #20362e06}
+ .et-chart-top{flex-wrap:wrap;align-items:center;margin-bottom:10px}
+ .et-chart h3{font-size:clamp(21px,1.8vw,26px)}
+ .et-change{font-size:15px;padding:5px 9px}
+ .et-chart svg text{font-size:12px}.et-chart svg .value{font-size:15px}
+ .et-chart p{font-size:14px;line-height:1.5;margin-top:8px}
+ .et-legend{font-size:15px;gap:18px;margin-top:12px}
+ .et-chart .et-hover{cursor:crosshair;outline:none}
+ .et-chart .et-hover:focus{stroke:#203d39;stroke-width:2}
+ .et-chart .et-area{opacity:.22;transition:opacity .15s}
+ .et-chart .et-area:hover{opacity:.42}
+ .et-chart .et-tooltip{font-size:15px;min-height:3em;margin:10px 0 3px;padding:10px 14px;background:#edf3ee;border:1px solid #d5e4d7;border-radius:7px;color:#234b40;font-weight:600}
+ .et-insight{padding:20px 26px;font-size:19px;max-width:1200px;gap:16px}
+ .et-insight .et-icon{width:44px}.et-insight .et-icon svg{width:40px;height:40px}
+ .et-endgrid{gap:40px;padding-top:32px}.et-endgrid h2{font-size:clamp(27px,2.6vw,36px);margin-bottom:24px}
+ .et-endgrid ul{gap:13px;font-size:18px}
+ .et-endgrid>section:first-child ul{padding:0;list-style:none}
+ .et-endgrid>section:first-child li{position:relative;padding:15px 16px 15px 49px;border:1px solid #dbe5d8;background:#f5f8f2;border-radius:9px;line-height:1.45}
+ .et-endgrid>section:first-child li:before{content:"→";position:absolute;left:15px;top:15px;color:#337147;background:#e1ebdd;width:25px;height:25px;border-radius:50%;text-align:center;font-weight:700;line-height:25px}
+ .et-rules{padding-left:32px}.et-rules ul{font-size:16px;padding:24px 25px 24px 42px}
+ .et-cta{padding-top:38px;padding-bottom:38px}.et-cta h2{font-size:35px}.et-actions a{font-size:16px;padding:14px 20px}
+ @media(max-width:1000px){.et-work{grid-template-columns:1fr}.et-controls{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}.et-controls h2,.et-controls .et-control-note,.et-controls #reset{grid-column:1/-1}}
+ @media(max-width:850px){.et-band{padding-top:32px;padding-bottom:32px}.et-card{min-height:0;padding:24px}.et-rules{padding-left:0}.et-model-box{padding:24px}.et-endgrid{gap:28px}}
+ @media(max-width:580px){.et-controls{display:block}.et-controls,.et-results{padding:15px}.et-results-grid{grid-template-columns:1fr}.et-trend{grid-column:auto}.et-card .et-icon{width:54px;height:54px;border-radius:13px}.et-card .et-icon svg{width:36px;height:36px}.et-card h3{font-size:28px}.et-card p{font-size:17px}.et-chart .et-tooltip{font-size:13px}.et-chart svg text{font-size:11px}}
  `;document.head.append(style);
  const root=E("div","et-root"),hero=E("section","et-hero");hero.append(E("h1","",title));root.append(hero);
  const context=section("et-context");context.append(heading(l("Contexto","Context","Context")),list([l("Cada día llegan incidencias de transporte que requieren revisión.","Cada dia arriben incidències de transport que requereixen revisió.","Transport exceptions arrive every day and require review."),l("El equipo dispone de una capacidad de revisión limitada.","L’equip disposa d’una capacitat de revisió limitada.","The team has limited review capacity."),l("Las incidencias no revisadas pueden generar costes, retrasos y trabajo pendiente.","Les incidències no revisades poden generar costos, retards i feina pendent.","Unreviewed exceptions can lead to costs, delays and outstanding work.")]));root.append(context);
@@ -437,11 +489,34 @@ function editorialTower(spec){
  const actual=l("Baseline actual","Escenari actual","Current baseline"),proposed=l("Escenario propuesto","Escenari proposat","Proposed scenario");
  const val=(rows,key)=>rows.find(m=>m.key===key).value,initial=LOG_MODELS.journeyLog0.run(...base);
  const svg=(content,w,h)=>'<svg viewBox="0 0 '+w+' '+h+'" role="img">'+content+'</svg>';
- function bar(title,a,b,format,desc){const card=E("article","et-chart"),top=E("div","et-chart-top"),delta=a===0?null:(b-a)/a*100,change=E("span","et-change"+(b>a?" bad":""),delta===null?n(b-a):((delta>0?"+":"")+n(delta)+" %"));top.append(E("h3","",title),change);card.append(top);const max=Math.max(1,a,b)*1.22,W=320,H=190,y=v=>138-v/max*116;let s="";for(let i=0;i<=4;i++){const v=max*i/4,yy=y(v);s+='<path d="M65 '+yy+'H310" stroke="#e5e5e0"/><text x="60" y="'+(yy+4)+'" text-anchor="end">'+format(v)+'</text>';}[a,b].forEach((v,i)=>{const x=105+i*126,yy=y(v);s+='<rect x="'+(x-28)+'" y="'+yy+'" width="56" height="'+Math.max(0,138-yy)+'" fill="'+(i?"#8cad78":"#205655")+'"/><text class="value" x="'+x+'" y="'+(yy-6)+'" text-anchor="middle">'+format(v)+'</text><text x="'+x+'" y="155" text-anchor="middle">'+(i?proposed:actual)+'</text>';});const wrap=E("div");wrap.innerHTML=svg(s,W,H);card.append(wrap,E("p","",desc));return card}
- function trend(a,b){const card=E("article","et-chart et-trend");card.append(E("h3","",l("Evolución de incidencias sin revisar","Evolució d’incidències sense revisar","Unreviewed exceptions over time")));const max=Math.max(1,a,b)*30*1.12,x=d=>65+d*550/30,y=v=>138-v/max*116;let s="";for(let i=0;i<=4;i++){const v=max*i/4,yy=y(v);s+='<path d="M65 '+yy+'H615" stroke="#e5e5e0"/><text x="59" y="'+(yy+4)+'" text-anchor="end">'+n(v)+'</text>';}for(let d=0;d<=30;d+=5)s+='<text x="'+x(d)+'" y="156" text-anchor="middle">'+d+'</text>';s+='<text x="340" y="174" text-anchor="middle">'+l("Días","Dies","Days")+'</text>';[a,b].forEach((v,i)=>{const color=i?"#8cad78":"#205655",yy=y(v*30);s+='<path d="M65 138 L615 '+yy+'" fill="none" stroke="'+color+'" stroke-width="3"/><circle cx="615" cy="'+yy+'" r="4" fill="'+color+'"><title>'+n(v*30)+'</title></circle>';});const wrap=E("div");wrap.innerHTML=svg(s,640,180);const legend=E("div","et-legend");legend.append(E("span","",actual+" · "+n(a*30)),E("span","",proposed+" · "+n(b*30)));card.append(wrap,legend,E("p","",l("Proyección a 30 días con volumen constante y sin revisión posterior de las incidencias pendientes; no es una previsión de la cola real.","Projecció a 30 dies amb volum constant i sense revisió posterior de les incidències pendents; no és una previsió de la cua real.","30-day projection with constant volume and no later clearance of outstanding exceptions; not a forecast of the actual queue.")));return card}
+ function bar(title,a,b,format,desc){const card=E("article","et-chart"),top=E("div","et-chart-top"),delta=a===0?null:(b-a)/a*100,change=E("span","et-change"+(b>a?" bad":""),delta===null?n(b-a):((delta>0?"+":"")+n(delta)+" %"));top.append(E("h3","",title),change);card.append(top);const max=Math.max(1,a,b)*1.22,W=340,H=202,y=v=>148-v/max*122;let s="";for(let i=0;i<=4;i++){const v=max*i/4,yy=y(v);s+='<path d="M65 '+yy+'H330" stroke="#e5e5e0"/><text x="60" y="'+(yy+4)+'" text-anchor="end">'+format(v)+'</text>';}[a,b].forEach((v,i)=>{const x=120+i*135,yy=y(v);s+='<rect x="'+(x-28)+'" y="'+yy+'" width="56" rx="4" height="'+Math.max(0,148-yy)+'" fill="'+(i?"#8cad78":"#205655")+'"/><text class="value" x="'+x+'" y="'+(yy-6)+'" text-anchor="middle">'+format(v)+'</text><text x="'+x+'" y="169" text-anchor="middle">'+(i?proposed:actual)+'</text>';});const wrap=E("div");wrap.innerHTML=svg(s,W,H);card.append(wrap,E("p","",desc));return card}
+
+ function trend(a,b){
+  const card=E("article","et-chart et-trend");card.append(E("h3","",l("Evolución de incidencias sin revisar","Evolució d’incidències sense revisar","Unreviewed exceptions over time")));
+  const max=Math.max(1,a,b)*30*1.14,x=d=>65+d*550/30,y=v=>188-v/max*158,better=b<a,worse=b>a,col=better?"#63945a":worse?"#be6c5e":"#879997";
+  let s="";
+  for(let i=0;i<=4;i++){const v=max*i/4,yy=y(v);s+='<path d="M65 '+yy+'H615" stroke="#e5e8e4"/><text x="58" y="'+(yy+4)+'" text-anchor="end">'+n(v)+'</text>';}
+  for(let d=0;d<=30;d+=5)s+='<text x="'+x(d)+'" y="207" text-anchor="middle">'+d+'</text>';
+  s+='<text x="340" y="230" text-anchor="middle">'+l("Días","Dies","Days")+'</text>';
+  s+='<path class="et-area" d="M65 188 L615 '+y(a*30)+' L615 '+y(b*30)+' Z" fill="'+col+'"/>';
+  [a,b].forEach((v,i)=>{const color=i?"#78a46c":"#205655",yy=y(v*30);s+='<path d="M65 188 L615 '+yy+'" fill="none" stroke="'+color+'" stroke-width="3.5" stroke-linecap="round"/>';for(let d=5;d<=30;d+=5)s+='<circle cx="'+x(d)+'" cy="'+y(v*d)+'" r="3" fill="'+color+'" stroke="white" stroke-width="1"/>';});
+  const mid=(a+b)*15/2, gap=Math.abs(a-b)*15;
+  if(gap>0)s+='<path d="M'+x(15)+' '+y(a*15)+'V'+y(b*15)+'" stroke="'+col+'" stroke-width="1.7" stroke-dasharray="4 3"/><circle cx="'+x(15)+'" cy="'+y(mid)+'" r="6" fill="'+col+'" stroke="white" stroke-width="2"/><text x="'+(x(15)+11)+'" y="'+(y(mid)+4)+'" font-weight="700">'+(better?"−":"+")+n(gap)+'</text>';
+  const wrap=E("div");wrap.innerHTML=svg(s,640,240);
+  const chart=wrap.querySelector("svg"),NS="http://www.w3.org/2000/svg";
+  chart.setAttribute("aria-label",l("Comparación de incidencias acumuladas durante 30 días","Comparació d’incidències acumulades durant 30 dies","Comparison of cumulative exceptions over 30 days"));
+  const tooltip=E("p","et-tooltip");tooltip.setAttribute("aria-live","polite");
+  const defaultText=()=>{tooltip.textContent=l("Día 30 · ","Dia 30 · ","Day 30 · ")+(better?l("Espacio de mejora: ","Espai de millora: ","Improvement gap: "):worse?l("Incidencias adicionales: ","Incidències addicionals: ","Additional exceptions: "):l("Sin diferencia: ","Sense diferència: ","No difference: "))+n(Math.abs(a-b)*30)+" "+l("incidencias acumuladas.","incidències acumulades.","cumulative exceptions.");};
+  function show(d){const av=a*d,bv=b*d;tooltip.textContent=l("Día ","Dia ","Day ")+d+" · "+actual+": "+n(av)+" · "+proposed+": "+n(bv)+" · "+(better?l("Mejora: ","Millora: ","Improvement: "):worse?l("Empeoramiento: ","Empitjorament: ","Worsening: "):l("Diferencia: ","Diferència: ","Difference: "))+n(Math.abs(av-bv))+" "+l("incidencias.","incidències.","exceptions.");}
+  for(let d=1;d<=30;d++){const hit=document.createElementNS(NS,"rect");hit.setAttribute("x",x(d)-9);hit.setAttribute("y",20);hit.setAttribute("width",18);hit.setAttribute("height",168);hit.setAttribute("fill","transparent");hit.setAttribute("class","et-hover");if(d%5===0){hit.setAttribute("tabindex","0");hit.setAttribute("aria-label",l("Día ","Dia ","Day ")+d+": "+n(a*d)+" / "+n(b*d));}hit.addEventListener("pointerenter",()=>show(d));hit.addEventListener("focus",()=>show(d));hit.addEventListener("blur",defaultText);chart.append(hit);}
+  chart.addEventListener("pointerleave",defaultText);defaultText();
+  const legend=E("div","et-legend");legend.append(E("span","",actual+" · "+n(a*30)),E("span","",proposed+" · "+n(b*30)));
+  card.append(wrap,legend,tooltip,E("p","",l("Proyección a 30 días con volumen constante y sin revisión posterior de pendientes. La zona sombreada representa la diferencia entre ambos escenarios.","Projecció a 30 dies amb volum constant i sense revisió posterior de pendents. La zona ombrejada representa la diferència entre els escenaris.","30-day projection with constant volume and no later clearance. Shading represents the gap between scenarios.")));return card;
+ }
+
  function render(){const now=ranges.map(r=>+r.value),res=LOG_MODELS.journeyLog0.run(...now),a=val(initial,"pending"),b=val(res,"pending"),ca=val(initial,"totalCost"),cb=val(res,"totalCost");grid.replaceChildren(bar(l("Incidencias pendientes / día","Incidències pendents / dia","Outstanding exceptions / day"),a,b,n,l("Incidencias no revisadas al finalizar la jornada.","Incidències no revisades al final de la jornada.","Exceptions not reviewed by end of day.")),bar(l("Coste esperado / día","Cost esperat / dia","Expected cost / day"),ca,cb,money,l("Equipo, refuerzo y pérdidas esperadas.","Equip, reforç i pèrdues esperades.","Team, extra capacity and expected losses.")),trend(a,b));
  const d=a-b,c=ca-cb;it.textContent=l("Variación frente al escenario actual: ","Variació respecte a l’escenari actual: ","Change versus current baseline: ")+(d>0?"−":d<0?"+":"")+n(Math.abs(d))+" "+l("incidencias/día","incidències/dia","exceptions/day")+" · "+(c>0?"−":c<0?"+":"")+money(Math.abs(c))+" "+l("de coste esperado al día.","de cost esperat al dia.","expected daily cost.");
- const items=[b>0?l("Quedan "+n(b)+" incidencias diarias sin revisar; valora ampliar o redistribuir capacidad.","Queden "+n(b)+" incidències diàries sense revisar; valora ampliar o redistribuir capacitat.","There are "+n(b)+" unreviewed exceptions/day; consider reallocating or increasing capacity."):l("La capacidad cubre todas las incidencias del escenario.","La capacitat cobreix totes les incidències de l’escenari.","Capacity covers all scenario exceptions."),cb>ca?l("El coste aumenta: comprueba si el riesgo evitado justifica el refuerzo.","El cost augmenta: comprova si el risc evitat justifica el reforç.","Cost rises: check whether avoided risk justifies additional capacity."):l("Compara el coste del refuerzo con las pérdidas esperadas evitadas.","Compara el cost del reforç amb les pèrdues esperades evitades.","Compare extra capacity cost with avoided expected losses."),now.slice(2).some((v,i)=>v!==base[i+2])?l("Has cambiado hipótesis económicas o de eficacia; no atribuyas toda la diferencia a la capacidad.","Has canviat hipòtesis econòmiques o d’eficàcia; no atribueixis tota la diferència a la capacitat.","Economic or effectiveness assumptions changed; do not attribute the entire difference to capacity."):l("Prioriza incidencias de mayor impacto y fija un umbral de trabajo pendiente.","Prioritza incidències de més impacte i fixa un llindar de feina pendent.","Prioritise higher-impact exceptions and set an outstanding-work threshold.")];dl.replaceChildren(...items.map(t=>E("li","",t)));}
+ const items=[b>0?l("Refuerza o redistribuye capacidad: quedan "+n(b)+" incidencias/día.","Queden "+n(b)+" incidències diàries sense revisar; valora ampliar o redistribuir capacitat.","There are "+n(b)+" unreviewed exceptions/day; consider reallocating or increasing capacity."):l("Mantén la capacidad: todas las incidencias quedan cubiertas.","La capacitat cobreix totes les incidències de l’escenari.","Capacity covers all scenario exceptions."),cb>ca?l("El coste aumenta: comprueba si el riesgo evitado justifica el refuerzo.","El cost augmenta: comprova si el risc evitat justifica el reforç.","Cost rises: check whether avoided risk justifies additional capacity."):l("Valida que el refuerzo compense las pérdidas evitadas.","Compara el cost del reforç amb les pèrdues esperades evitades.","Compare extra capacity cost with avoided expected losses."),now.slice(2).some((v,i)=>v!==base[i+2])?l("Has cambiado hipótesis económicas o de eficacia; no atribuyas toda la diferencia a la capacidad.","Has canviat hipòtesis econòmiques o d’eficàcia; no atribueixis tota la diferència a la capacitat.","Economic or effectiveness assumptions changed; do not attribute the entire difference to capacity."):l("Prioriza las incidencias de mayor impacto.","Prioritza incidències de més impacte i fixa un llindar de feina pendent.","Prioritise higher-impact exceptions and set an outstanding-work threshold.")];dl.replaceChildren(...items.map(t=>E("li","",t)));}
  ranges.forEach(r=>r.addEventListener("input",render));reset.addEventListener("click",render);
  // Pre-populate a useful alternative while leaving the original baseline unchanged.
  ranges[1].value=String(Math.min(+ranges[1].max,base[1]+1));ranges[1].dispatchEvent(new Event("input",{bubbles:true}));render();

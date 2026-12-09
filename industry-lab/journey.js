@@ -1,3 +1,4 @@
+import {mountEditorial} from "./editorial-journey.js";
 import {preferredLanguage,choosePageLanguage} from "./language.js";
 import {installCommercialNav,installChallengeFinder,installIndustryPicker} from "./commercial-navigation.js";
 import {INDUSTRY_CATALOG} from "./catalog.js";
@@ -127,3 +128,16 @@ installIndustryPicker(document.querySelector("[data-industry-picker]"),{current:
 if(level==="1"){const categories={control:L("Control e incidencias","Control i incidències","Control & incidents"),capacity:L("Capacidad y planificación","Capacitat i planificació","Capacity & planning"),financial:L("Costes y rentabilidad","Costos i rendibilitat","Costs & profitability"),forecast:L("Previsión y anticipación","Previsió i anticipació","Forecasting & anticipation")};installChallengeFinder($("find-challenge"),lang,groupCases(displayCases,kind).map(g=>({label:categories[g.id]||tr(g.title),cases:g.cases.map(x=>({label:question(x),href:scenario(x)}))})));}
 choosePageLanguage(lang);
 if(level==="1"){$("open-expert").onclick=()=>$("expert-dialog").showModal();$("more-challenges").onclick=()=>$("find-challenge").click();}if(level==="2"){if(preset&&$("preset"))$("preset").onclick=()=>{values={...preset.candidate};inputs.forEach((d,i)=>{$("control-"+i).value=values[d.key];$("out-"+i).textContent=fmt(values[d.key],d.unit);});update();$("outcome").focus();trackDemo("layer2_preset",code,p.id);};inputs.forEach((d,i)=>{const el=$("control-"+i);el.addEventListener("input",()=>{values[d.key]=Number(el.value);$("out-"+i).textContent=fmt(values[d.key],d.unit);update();});el.addEventListener("change",()=>trackDemo("layer2_change",code,p.id));});$("reset").onclick=()=>{values={...base};inputs.forEach((d,i)=>{$("control-"+i).value=base[d.key];$("out-"+i).textContent=fmt(base[d.key],d.unit);});update();};update();}
+
+/* Only commercial industry layer two. The approved SC01-P07 retains its dedicated V4. */
+if(level==="2"&&p.model!=="journeyLog0"&&/\/industry-lab\/sc\d{2}\/try\/?(?:index\.html)?$/i.test(location.pathname)){
+ const seriesLabels={historical:["Histórico","Històric","Historical"],actual:["Escenario","Escenari","Scenario"],scenario:["Escenario","Escenari","Scenario"],baseline:["Referencia","Referència","Baseline"],reference:["Referencia","Referència","Reference"],forecast:["Previsión","Previsió","Forecast"],target:["Objetivo","Objectiu","Target"],capacity:["Capacidad","Capacitat","Capacity"],upper:["Límite superior","Límit superior","Upper limit"],lower:["Límite inferior","Límit inferior","Lower limit"],revenue:["Ingresos","Ingressos","Revenue"],cost:["Coste","Cost","Cost"],contribution:["Contribución","Contribució","Contribution"],allocation:["Asignación","Assignació","Allocation"],loss:["Pérdidas","Pèrdues","Losses"],demand:["Demanda","Demanda","Demand"],served:["Demanda cubierta","Demanda coberta","Demand served"],risk:["Riesgo","Risc","Risk"],profit:["Beneficio","Benefici","Profit"],stock:["Stock","Estoc","Stock"],cash:["Caja","Caixa","Cash"],expected:["Esperado","Esperat","Expected"]};
+ const seriesName=k=>/^p\d+$/i.test(k)?k.toUpperCase():seriesLabels[k]?.[idx]||metricLabel(k,lang)||String(k);
+ const mechanism=modelMechanism(p.model,lang,lang==="es"?initial.formula:"",EXTRA_COPY[p.model]?.method?.[idx]||EXPLANATIONS[p.model]?.[idx]);
+ const story=scenarioStory(p.model,lang,title(p));
+ const details=caseEconomics(p.model,lang);
+ const sourceRows=dataSources(code,p.model,lang).map(([system,description])=>system+" · "+description);
+ const editorial=mountEditorial({lang,inputs,base,initial,metrics,calculate:v=>calculate(p.model,v),getValues:()=>values,fmt,nameOf:metricName,dir:direction,context:businessContext(),story,caseTitle:title(p),solution:businessContext(),mechanism:mechanismPoints(p.model,lang,mechanism),fixed:fixedContext(),limits:[details,modelLimits(p.model,lang,lang==="es"?initial.limitations:"",EXTRA_COPY[p.model]?.limits?.[idx])].filter(Boolean).join(" "),sources:sourceRows,controlMeaning:d=>controlMeaning(p.model,d,lang),tr,seriesName});
+ // Set a real modelled alternative without recording a user interaction; reset always restores the actual baseline.
+ if(editorial&&preset){values={...preset.candidate};inputs.forEach((d,i)=>{$("control-"+i).value=values[d.key];$("out-"+i).textContent=fmt(values[d.key],d.unit);});update();editorial();}
+}

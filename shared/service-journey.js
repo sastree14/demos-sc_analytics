@@ -234,7 +234,7 @@ function serviceEditorial(){
  const area=document.createElement("section");area.className="se-context";
  const context=selected.why===selected.hook?L("El reto consiste en "+title(selected).toLowerCase()+". El ejemplo permite valorar una decisión antes de aplicarla.","El repte consisteix en "+title(selected).toLowerCase()+".","The challenge is to "+title(selected).toLowerCase()+"."):localizedCase(selected);
  const problem=lang==="es"?selected.hook:title(selected);
- const solution=lang==="es"?selected.act:L("Explora les alternatives del model i valida els resultats amb dades pròpies.","Explora les alternatives del model i valida els resultats amb dades pròpies.","Explore the model alternatives and validate the results against your own data.");
+ const solution=lang==="es"?selected.act:L("Explora las alternativas del modelo y valida los resultados con tus propios datos.","Explora les alternatives del model i valida els resultats amb dades pròpies.","Explore the model alternatives and validate the results against your own data.");
  area.innerHTML='<h2>'+E(L("Contexto","Context","Context"))+'</h2><ul><li>'+E(context)+'</li><li>'+E(L("Compara la situación de partida con una hipótesis antes de comprometer recursos.","Compara la situació de partida amb una hipòtesi abans de comprometre recursos.","Compare the starting situation against a hypothesis before committing resources."))+'</li></ul><h2>'+E(L("¿Qué decisión puedes mejorar?","Quina decisió pots millorar?","Which decision can you improve?"))+'</h2><div class="se-pair"><article><div class="se-icon"><svg viewBox="0 0 24 24"><path d="M12 3 2 21h20Z"/><path d="M12 9v5m0 3v.5"/></svg></div><div><h3>'+E(L("Problema","Problema","Problem"))+'</h3><p>'+E(problem)+'</p></div></article><article><div class="se-icon"><svg viewBox="0 0 24 24"><path d="M3 3v18h18M7 17v-5h3v5m3 0V8h3v9m3 0V5h2v12"/></svg></div><div><h3>'+E(L("Solución","Solució","Solution"))+'</h3><p>'+E(solution)+'</p></div></article></div><div class="se-model"><h2>'+E(L("Modelización de escenarios","Modelització d’escenaris","Scenario modelling"))+'</h2><ul>'+visible.map(c=>'<li>'+E(ctlLabel(c))+'</li>').join("")+'</ul></div>';
  head.after(area);
  const st=document.createElement("style");st.textContent=SERVICE_EDITORIAL_CSS;document.head.append(st);
@@ -259,18 +259,28 @@ function serviceComparison(r){
   const aa=convert(a),bb=convert(b);
   if(aa.length&&aa.map(x=>x.label).join("|")===bb.map(x=>x.label).join("|")){
    if(a.chart.kind==="line"&&b.chart.kind==="line")chart=lineChart([{label:baseline,points:aa.map((v,i)=>({x:i+1,y:v.a}))},{label:proposed,points:bb.map((v,i)=>({x:i+1,y:v.a}))}]);
+   else if(selected.calculate&&["automation-ai","custom-apps"].includes(service.id)&&aa.length===3&&aa.concat(bb).every(x=>x.a>=0))chart=servicePairedDonuts(aa,bb,baseline,proposed);
    else chart=servicePairedBars(aa,bb);
   }
  }
  if(!chart){const first=chartHtml(a),second=chartHtml(b);if(first||second)chart='<div class="se-native-pair"><section><h4>'+E(baseline)+'</h4>'+first+'</section><section><h4>'+E(proposed)+'</h4>'+second+'</section></div><p class="muted">'+E(L("Cada gráfico conserva su escala y estructura originales; compara los valores etiquetados.","Cada gràfic conserva la seva escala original.","Each chart retains its original scale; compare the labelled values."))+'</p>';}
  return '<section class="se-compare"><h3>'+E(L("Comparación de escenarios","Comparació d’escenaris","Scenario comparison"))+'</h3>'+legend+chart+'</section>';
 }
+
 function servicePairedBars(a,b){
- const max=Math.max(1,...a.concat(b).map(x=>Math.abs(x.a)));
- return '<div class="se-paired-bars">'+a.map((x,i)=>'<div class="se-paired-row"><strong>'+E(x.label)+'</strong>'+[x,b[i]].map((v,j)=>'<div class="se-paired"><span>'+E(j?L("Propuesto","Proposat","Proposed"):L("Actual","Actual","Baseline"))+'</span><div class="se-bar-track"><i style="width:'+100*Math.abs(v.a)/max+'%;background:'+(j?"#83a971":"#205655")+'"></i></div><b>'+E(fmt(v.a))+'</b></div>').join("")+'</div>').join("")+'</div>';
+ const vals=a.concat(b).map(x=>x.a),lo=Math.min(0,...vals),hi=Math.max(0,...vals),scale=hi-lo||1,z=100*(-lo)/scale;
+ return '<div class="se-paired-bars">'+a.map((x,i)=>'<div class="se-paired-row"><strong>'+E(x.label)+'</strong>'+[x,b[i]].map((v,j)=>'<div class="se-paired"><span>'+E(j?L("Propuesto","Proposat","Proposed"):L("Actual","Actual","Baseline"))+'</span><div class="se-bar-track" style="position:relative"><i style="position:absolute;left:'+Math.min(z,100*(v.a-lo)/scale)+'%;width:'+100*Math.abs(v.a)/scale+'%;background:'+(j?"#83a971":"#205655")+'"></i></div><b>'+E(fmt(v.a))+'</b></div>').join("")+'</div>').join("")+'</div>';
 }
+function servicePairedDonuts(a,b,baseline,proposed){
+ const colors=["#205655","#a3bf8e","#c98473"],render=(data,name)=>{const total=data.reduce((n,x)=>n+x.a,0);let angle=-Math.PI/2,p="";
+ data.forEach((v,i)=>{const fraction=total?v.a/total:0,span=fraction*2*Math.PI,end=angle+span;if(fraction>.999999)p+='<circle cx="120" cy="85" r="57" stroke="'+colors[i]+'" stroke-width="25" fill="none"><title>'+E(v.label+": "+fmt(v.a))+'</title></circle>';else if(fraction>0)p+='<path d="M'+(120+57*Math.cos(angle))+' '+(85+57*Math.sin(angle))+' A57 57 0 '+(span>Math.PI?1:0)+' 1 '+(120+57*Math.cos(end))+' '+(85+57*Math.sin(end))+'" stroke="'+colors[i]+'" stroke-width="25" fill="none"><title>'+E(v.label+": "+fmt(v.a))+'</title></path>';angle=end;});
+ if(!total)p+='<circle cx="120" cy="85" r="57" stroke="#e4e9e3" stroke-width="25" fill="none"/>';
+ return '<section><h4>'+E(name)+'</h4><svg viewBox="0 0 240 170" role="img" aria-label="'+E(name)+'">'+p+'<text x="120" y="85" text-anchor="middle" font-size="21" font-weight="700" fill="#205655">'+E(fmt(total))+'</text><text x="120" y="102" text-anchor="middle" font-size="12" fill="#52665f">Total</text></svg><ul style="padding:0;list-style:none">'+data.map((v,i)=>'<li style="display:flex;align-items:center;gap:7px;justify-content:space-between;margin:8px 0;font-size:13px"><span><i style="display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:2px;background:'+colors[i]+'"></i>'+E(v.label)+'</span><b>'+E(fmt(v.a))+'</b></li>').join("")+'</ul></section>';};
+ return '<div class="se-native-pair">'+render(a,baseline)+render(b,proposed)+'</div>';
+}
+
 function serviceActions(r){
- const action=lang==="es"?selected.act:L("Evalua alternatives per a "+title(selected).toLowerCase()+".","Avalua alternatives per a "+title(selected).toLowerCase()+".","Evaluate alternatives for "+title(selected).toLowerCase()+".");
+ const action=lang==="es"?selected.act:L("Evalúa alternativas para "+title(selected).toLowerCase()+".","Avalua alternatives per a "+title(selected).toLowerCase()+".","Evaluate alternatives for "+title(selected).toLowerCase()+".");
  const actions=[String(action||"").replace(/\d+/g,"").trim()];
  if(r.kind==="classification")actions.push(r.probability>=r.threshold?L("Prioriza la revisión del caso antes de decidir y comprueba el motivo de la alerta.","Prioritza la revisió del cas abans de decidir.","Prioritise review before deciding; investigate the alert."):L("Mantén el seguimiento habitual sin interpretar la ausencia de alerta como garantía.","Mantén el seguiment habitual.","Maintain routine monitoring; absence of an alert is not a guarantee."));
  else if(r.kind==="forecast"){const future=r.future||[];const exceeds=future.some(v=>Number(v.high??v.value)>Number(r.params?.capacity));actions.push(exceeds?L("Prepara capacidad de reserva para los periodos en que la previsión pueda superar los recursos.","Prepara capacitat de reserva per als períodes de risc.","Prepare reserve capacity for periods when forecasts may exceed resources."):L("Mantén un plan flexible y revisa la previsión conforme lleguen nuevos datos.","Mantén un pla flexible i revisa la previsió.","Keep a flexible plan and update the forecast with new data."));}

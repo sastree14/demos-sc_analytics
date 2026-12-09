@@ -474,6 +474,45 @@ function editorialTower(spec){
  @media(max-width:1000px){.et-work{grid-template-columns:1fr}.et-controls{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}.et-controls h2,.et-controls .et-control-note,.et-controls #reset{grid-column:1/-1}}
  @media(max-width:850px){.et-band{padding-top:32px;padding-bottom:32px}.et-card{min-height:0;padding:24px}.et-rules{padding-left:0}.et-model-box{padding:24px}.et-endgrid{gap:28px}}
  @media(max-width:580px){.et-controls{display:block}.et-controls,.et-results{padding:15px}.et-results-grid{grid-template-columns:1fr}.et-trend{grid-column:auto}.et-card .et-icon{width:54px;height:54px;border-radius:13px}.et-card .et-icon svg{width:36px;height:36px}.et-card h3{font-size:28px}.et-card p{font-size:17px}.et-chart .et-tooltip{font-size:13px}.et-chart svg text{font-size:11px}}
+
+ /* V3: balanced charts, explanatory callouts and aligned decision cards */
+ .et-root .et-band{box-sizing:border-box;padding-left:max(32px,calc((100% - 1320px)/2));padding-right:max(32px,calc((100% - 1320px)/2))}
+ .et-root .et-work{grid-template-columns:minmax(265px,.77fr) minmax(0,2fr);gap:24px}
+ .et-root .et-results-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+ .et-root .et-chart{display:flex;flex-direction:column;gap:12px;padding:22px;overflow:hidden;border:1px solid #dfe5df;border-radius:13px;background:linear-gradient(180deg,#fff,#fbfcfa)}
+ .et-root .et-chart-top{min-height:64px;align-items:flex-start;justify-content:space-between;margin:0;gap:9px}
+ .et-root .et-chart-top h3{flex:1 1 155px;line-height:1.23}
+ .et-root .et-chart .et-plot{width:100%;margin:auto 0;min-width:0}
+ .et-root .et-chart svg{width:100%;height:auto;overflow:hidden}
+ .et-root .et-chart .et-caption{font-size:14px;line-height:1.5;color:#516765;margin-top:auto;padding-top:10px;border-top:1px solid #e6e9e3}
+ .et-root .et-chart .et-bar-labels{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center;padding:0 6px}
+ .et-root .et-bar-labels span{font-size:13px;line-height:1.3;color:#526662;font-weight:600}
+ .et-root .et-bar-labels strong{display:block;font-size:20px;color:#143c3c;font-variant-numeric:tabular-nums;margin-bottom:4px}
+ .et-root .et-chart svg .et-hover{outline:none!important;stroke:none!important}
+ .et-root .et-chart svg .et-hover:focus-visible{stroke:#456b62!important;stroke-dasharray:3 4;stroke-width:1!important}
+ .et-root .et-trend-key{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+ .et-root .et-trend-key article{background:#edf3f1;border-radius:9px;padding:12px;min-width:0;border-top:3px solid #205655}
+ .et-root .et-trend-key article:nth-child(2){background:#f0f5eb;border-color:#78a46c}
+ .et-root .et-trend-key article:nth-child(3){background:#f3f5ef;border-color:#63945a}
+ .et-root .et-trend-key article.bad{background:#fcf0ed;border-color:#be6c5e}
+ .et-root .et-trend-key b{font-size:15px;display:block;color:#193e3b}
+ .et-root .et-trend-key strong{display:block;font:600 clamp(25px,2.4vw,36px)/1.2 var(--et-serif);margin:7px 0;color:#205655}
+ .et-root .et-trend-key p{font-size:13px;line-height:1.45;margin:0;color:#49615a}
+ .et-root .et-tooltip{min-height:0;margin:0;font-size:14px}
+ .et-root .et-endgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:stretch;padding-top:30px}
+ .et-root .et-endgrid>section{min-width:0;display:flex;flex-direction:column;padding:30px;border-radius:14px;border:1px solid #c9dec8;background:#eaf3e7;box-shadow:0 5px 16px #17382c08}
+ .et-root .et-endgrid>section.et-rules{background:#edf1f3;border:1px solid #d0dde2}
+ .et-root .et-endgrid>section h2{display:flex;align-items:center;gap:13px;min-height:60px;font-size:clamp(25px,2.35vw,33px);line-height:1.2;margin:0 0 20px}
+ .et-root .et-endgrid h2 .et-icon{width:48px;height:48px;border-radius:12px;background:#d6e8d4}
+ .et-root .et-endgrid h2 .et-icon svg{width:30px;height:30px}
+ .et-root .et-endgrid .et-rules h2 .et-icon{background:#dce7ec;color:#426477}
+ .et-root .et-endgrid>section ul{display:grid;align-content:start;gap:10px;padding:0;margin:0;background:transparent;list-style:none;border-radius:0;font-size:16px;flex:1}
+ .et-root .et-endgrid>section li{position:relative;line-height:1.45;background:#ffffffb8;border:1px solid #ffffff;border-radius:8px;padding:13px 15px 13px 46px;min-height:52px}
+ .et-root .et-endgrid>section li:before{content:"→";position:absolute;left:13px;top:13px;width:23px;height:23px;line-height:23px;text-align:center;border-radius:50%;background:#dcebd8;color:#316c47;font-weight:700}
+ .et-root .et-endgrid>.et-rules li:before{content:"•";background:#dae6ed;color:#426477}
+ @media(max-width:1050px){.et-root .et-work{grid-template-columns:1fr}}
+ @media(max-width:850px){.et-root .et-band{padding-left:22px;padding-right:22px}.et-root .et-endgrid{grid-template-columns:1fr}.et-root .et-endgrid>section h2{min-height:0}}
+ @media(max-width:620px){.et-root .et-results-grid{grid-template-columns:1fr}.et-root .et-trend-key{grid-template-columns:1fr}.et-root .et-chart{padding:16px}.et-root .et-endgrid>section{padding:20px}.et-root .et-chart-top{min-height:0}.et-root .et-band{padding-left:16px;padding-right:16px}}
  `;document.head.append(style);
  const root=E("div","et-root"),hero=E("section","et-hero");hero.append(E("h1","",title));root.append(hero);
  const context=section("et-context");context.append(heading(l("Contexto","Context","Context")),list([l("Cada día llegan incidencias de transporte que requieren revisión.","Cada dia arriben incidències de transport que requereixen revisió.","Transport exceptions arrive every day and require review."),l("El equipo dispone de una capacidad de revisión limitada.","L’equip disposa d’una capacitat de revisió limitada.","The team has limited review capacity."),l("Las incidencias no revisadas pueden generar costes, retrasos y trabajo pendiente.","Les incidències no revisades poden generar costos, retards i feina pendent.","Unreviewed exceptions can lead to costs, delays and outstanding work.")]));root.append(context);
@@ -484,34 +523,49 @@ function editorialTower(spec){
  ranges.forEach((r,i)=>{const label=r.closest("label");panel.append(label);r.setAttribute("aria-label",defs[i].label[lang]||defs[i].label.es)});const reset=document.getElementById("reset");panel.append(reset);
  results.append(E("h2","",l("Resultados: comparación de escenarios","Resultats: comparació d’escenaris","Results: scenario comparison")),grid);work.append(panel,results);root.append(work);
  const insight=E("div","et-insight"),it=E("span");insight.append(icon("target"),it);const insBand=section("et-insight-band");insBand.style.paddingTop="0";insBand.style.paddingBottom="10px";insBand.append(insight);root.append(insBand);
- const bottom=section("et-endgrid"),dec=E("section"),rules=E("section","et-rules"),dl=E("ul");dec.append(E("h2","",l("Conclusiones y decisiones a tomar","Conclusions i decisions a prendre","Conclusions and decisions")),dl);rules.append(E("h2","",l("Reglas del caso","Regles del cas","Case rules")),list([l("Ejemplo parametrizable: los resultados no son ahorros garantizados.","Exemple parametritzable: els resultats no són estalvis garantits.","Parameterized example: results are not guaranteed savings."),l("Seis horas de revisión al día; coste fijo de equipo: 180 €/día.","Sis hores de revisió al dia; cost fix d’equip: 180 €/dia.","Six review hours per day; fixed team cost: €180/day."),l("El coste total incluye riesgo pendiente, riesgo residual tras revisar y refuerzo.","El cost total inclou risc pendent, risc residual i reforç.","Total cost includes outstanding risk, residual reviewed risk and extra capacity."),l("Validar las hipótesis con datos reales antes de decidir.","Validar les hipòtesis amb dades reals abans de decidir.","Validate assumptions with actual data before deciding.")]));bottom.append(dec,rules);root.append(bottom);
+ const bottom=section("et-endgrid"),dec=E("section"),rules=E("section","et-rules"),dl=E("ul");dec.append(E("h2","",l("Conclusiones y decisiones a tomar","Conclusions i decisions a prendre","Conclusions and decisions")),dl);rules.append(E("h2","",l("Reglas del caso","Regles del cas","Case rules")),list([l("Ejemplo parametrizable: los resultados no son ahorros garantizados.","Exemple parametritzable: els resultats no són estalvis garantits.","Parameterized example: results are not guaranteed savings."),l("Seis horas de revisión al día; coste fijo de equipo: 180 €/día.","Sis hores de revisió al dia; cost fix d’equip: 180 €/dia.","Six review hours per day; fixed team cost: €180/day."),l("El coste total incluye riesgo pendiente, riesgo residual tras revisar y refuerzo.","El cost total inclou risc pendent, risc residual i reforç.","Total cost includes outstanding risk, residual reviewed risk and extra capacity."),l("Validar las hipótesis con datos reales antes de decidir.","Validar les hipòtesis amb dades reals abans de decidir.","Validate assumptions with actual data before deciding.")]));dec.querySelector("h2").prepend(icon("target"));rules.querySelector("h2").prepend(icon("gear"));bottom.append(dec,rules);root.append(bottom);
  const cta=section("et-cta"),copy=E("div"),actions=E("div","et-actions");copy.append(E("h2","",l("Contactar con SC-Analytics","Contactar amb SC-Analytics","Contact SC-Analytics")),E("p","",l("Analiza tus escenarios de logística y toma decisiones basadas en datos.","Analitza els teus escenaris logístics i pren decisions basades en dades.","Analyse logistics scenarios and make data-driven decisions.")));if(contact){contact.textContent=l("Solicitar una demo →","Sol·licitar una demo →","Request a demo →");actions.append(contact)}if(deep){deep.textContent=l("Explorar la solución completa →","Explorar la solució completa →","Explore the full solution →");actions.append(deep)}cta.append(copy,actions);root.append(cta);head.before(root);
  const actual=l("Baseline actual","Escenari actual","Current baseline"),proposed=l("Escenario propuesto","Escenari proposat","Proposed scenario");
  const val=(rows,key)=>rows.find(m=>m.key===key).value,initial=LOG_MODELS.journeyLog0.run(...base);
  const svg=(content,w,h)=>'<svg viewBox="0 0 '+w+' '+h+'" role="img">'+content+'</svg>';
- function bar(title,a,b,format,desc){const card=E("article","et-chart"),top=E("div","et-chart-top"),delta=a===0?null:(b-a)/a*100,change=E("span","et-change"+(b>a?" bad":""),delta===null?n(b-a):((delta>0?"+":"")+n(delta)+" %"));top.append(E("h3","",title),change);card.append(top);const max=Math.max(1,a,b)*1.22,W=340,H=202,y=v=>148-v/max*122;let s="";for(let i=0;i<=4;i++){const v=max*i/4,yy=y(v);s+='<path d="M65 '+yy+'H330" stroke="#e5e5e0"/><text x="60" y="'+(yy+4)+'" text-anchor="end">'+format(v)+'</text>';}[a,b].forEach((v,i)=>{const x=120+i*135,yy=y(v);s+='<rect x="'+(x-28)+'" y="'+yy+'" width="56" rx="4" height="'+Math.max(0,148-yy)+'" fill="'+(i?"#8cad78":"#205655")+'"/><text class="value" x="'+x+'" y="'+(yy-6)+'" text-anchor="middle">'+format(v)+'</text><text x="'+x+'" y="169" text-anchor="middle">'+(i?proposed:actual)+'</text>';});const wrap=E("div");wrap.innerHTML=svg(s,W,H);card.append(wrap,E("p","",desc));return card}
 
+ function nice(v){const raw=Math.max(v,1)/4,p=Math.pow(10,Math.floor(Math.log10(raw))),q=raw/p;return Math.max(1,(q<=1?1:q<=2?2:q<=2.5?2.5:q<=5?5:10)*p);}
+ function bar(title,a,b,format,desc){
+  const card=E("article","et-chart"),top=E("div","et-chart-top"),delta=a===0?null:(b-a)/a*100,change=E("span","et-change"+(b>a?" bad":""),delta===null?n(b-a):((delta>0?"+":"")+n(delta)+" %"));
+  top.append(E("h3","",title),change);card.append(top);
+  const step=nice(Math.max(a,b)*1.12),max=step*4,W=360,H=210,L=64,R=16,T=18,B=185,ww=W-L-R,y=v=>B-v/max*(B-T),xx=i=>L+ww*(i===0?.25:.75);
+  const colors=["#205655",b>a?"#be6c5e":"#78a46c"];let p='<defs><linearGradient id="et-b0" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#347775"/><stop offset="1" stop-color="#205655"/></linearGradient><linearGradient id="et-b1" x1="0" x2="0" y1="0" y2="1"><stop stop-color="'+(b>a?"#d39b8b":"#a8c99a")+'"/><stop offset="1" stop-color="'+colors[1]+'"/></linearGradient></defs>';
+  // Use solid colors to avoid duplicate gradient IDs across the two SVGs.
+  p="";
+  for(let i=0;i<=4;i++){const v=step*i,yy=y(v);p+='<path d="M'+L+' '+yy+'H'+(W-R)+'" stroke="#e1e7e1" stroke-width="1"/><text x="'+(L-9)+'" y="'+(yy+4)+'" text-anchor="end">'+format(v)+'</text>';}
+  [a,b].forEach((v,i)=>{const x=xx(i),yy=y(v),h=Math.max(0,B-yy);p+='<rect x="'+(x-35)+'" y="'+yy+'" width="70" rx="5" height="'+h+'" fill="'+colors[i]+'"><title>'+(i?proposed:actual)+': '+format(v)+'</title></rect><text class="value" x="'+x+'" y="'+(yy-8)+'" text-anchor="middle">'+format(v)+'</text>';});
+  const wrap=E("div","et-plot");wrap.innerHTML=svg(p,W,H);wrap.querySelector("svg").setAttribute("aria-label",title+" · "+actual+": "+format(a)+" · "+proposed+": "+format(b));
+  const labels=E("div","et-bar-labels");[actual,proposed].forEach(t=>labels.append(E("span","",t)));
+  card.append(wrap,labels,E("p","et-caption",desc));return card;
+ }
  function trend(a,b){
-  const card=E("article","et-chart et-trend");card.append(E("h3","",l("Evolución de incidencias sin revisar","Evolució d’incidències sense revisar","Unreviewed exceptions over time")));
-  const max=Math.max(1,a,b)*30*1.14,x=d=>65+d*550/30,y=v=>188-v/max*158,better=b<a,worse=b>a,col=better?"#63945a":worse?"#be6c5e":"#879997";
-  let s="";
-  for(let i=0;i<=4;i++){const v=max*i/4,yy=y(v);s+='<path d="M65 '+yy+'H615" stroke="#e5e8e4"/><text x="58" y="'+(yy+4)+'" text-anchor="end">'+n(v)+'</text>';}
-  for(let d=0;d<=30;d+=5)s+='<text x="'+x(d)+'" y="207" text-anchor="middle">'+d+'</text>';
-  s+='<text x="340" y="230" text-anchor="middle">'+l("Días","Dies","Days")+'</text>';
-  s+='<path class="et-area" d="M65 188 L615 '+y(a*30)+' L615 '+y(b*30)+' Z" fill="'+col+'"/>';
-  [a,b].forEach((v,i)=>{const color=i?"#78a46c":"#205655",yy=y(v*30);s+='<path d="M65 188 L615 '+yy+'" fill="none" stroke="'+color+'" stroke-width="3.5" stroke-linecap="round"/>';for(let d=5;d<=30;d+=5)s+='<circle cx="'+x(d)+'" cy="'+y(v*d)+'" r="3" fill="'+color+'" stroke="white" stroke-width="1"/>';});
-  const mid=(a+b)*15/2, gap=Math.abs(a-b)*15;
-  if(gap>0)s+='<path d="M'+x(15)+' '+y(a*15)+'V'+y(b*15)+'" stroke="'+col+'" stroke-width="1.7" stroke-dasharray="4 3"/><circle cx="'+x(15)+'" cy="'+y(mid)+'" r="6" fill="'+col+'" stroke="white" stroke-width="2"/><text x="'+(x(15)+11)+'" y="'+(y(mid)+4)+'" font-weight="700">'+(better?"−":"+")+n(gap)+'</text>';
-  const wrap=E("div");wrap.innerHTML=svg(s,640,240);
-  const chart=wrap.querySelector("svg"),NS="http://www.w3.org/2000/svg";
-  chart.setAttribute("aria-label",l("Comparación de incidencias acumuladas durante 30 días","Comparació d’incidències acumulades durant 30 dies","Comparison of cumulative exceptions over 30 days"));
-  const tooltip=E("p","et-tooltip");tooltip.setAttribute("aria-live","polite");
-  const defaultText=()=>{tooltip.textContent=l("Día 30 · ","Dia 30 · ","Day 30 · ")+(better?l("Espacio de mejora: ","Espai de millora: ","Improvement gap: "):worse?l("Incidencias adicionales: ","Incidències addicionals: ","Additional exceptions: "):l("Sin diferencia: ","Sense diferència: ","No difference: "))+n(Math.abs(a-b)*30)+" "+l("incidencias acumuladas.","incidències acumulades.","cumulative exceptions.");};
-  function show(d){const av=a*d,bv=b*d;tooltip.textContent=l("Día ","Dia ","Day ")+d+" · "+actual+": "+n(av)+" · "+proposed+": "+n(bv)+" · "+(better?l("Mejora: ","Millora: ","Improvement: "):worse?l("Empeoramiento: ","Empitjorament: ","Worsening: "):l("Diferencia: ","Diferència: ","Difference: "))+n(Math.abs(av-bv))+" "+l("incidencias.","incidències.","exceptions.");}
-  for(let d=1;d<=30;d++){const hit=document.createElementNS(NS,"rect");hit.setAttribute("x",x(d)-9);hit.setAttribute("y",20);hit.setAttribute("width",18);hit.setAttribute("height",168);hit.setAttribute("fill","transparent");hit.setAttribute("class","et-hover");if(d%5===0){hit.setAttribute("tabindex","0");hit.setAttribute("aria-label",l("Día ","Dia ","Day ")+d+": "+n(a*d)+" / "+n(b*d));}hit.addEventListener("pointerenter",()=>show(d));hit.addEventListener("focus",()=>show(d));hit.addEventListener("blur",defaultText);chart.append(hit);}
-  chart.addEventListener("pointerleave",defaultText);defaultText();
-  const legend=E("div","et-legend");legend.append(E("span","",actual+" · "+n(a*30)),E("span","",proposed+" · "+n(b*30)));
-  card.append(wrap,legend,tooltip,E("p","",l("Proyección a 30 días con volumen constante y sin revisión posterior de pendientes. La zona sombreada representa la diferencia entre ambos escenarios.","Projecció a 30 dies amb volum constant i sense revisió posterior de pendents. La zona ombrejada representa la diferència entre els escenaris.","30-day projection with constant volume and no later clearance. Shading represents the gap between scenarios.")));return card;
+  const card=E("article","et-chart et-trend");card.append(E("h3","",l("Incidencias acumuladas sin revisar · 30 días","Incidències acumulades sense revisar · 30 dies","Cumulative unreviewed exceptions · 30 days")));
+  const better=b<a,worse=b>a,col=better?"#63945a":worse?"#be6c5e":"#879997",scenarioColor=worse?"#be6c5e":"#78a46c",step=nice(Math.max(a,b)*30*1.12),max=step*4,L=57,R=110,T=24,B=220,W=700,H=273,x=d=>L+d*(W-L-R)/30,y=v=>B-v/max*(B-T);
+  const gapLabel=better?l("Mejora acumulada","Millora acumulada","Cumulative improvement"):worse?l("Incidencias adicionales","Incidències addicionals","Additional exceptions"):l("Sin diferencia","Sense diferència","No difference");
+  const key=E("div","et-trend-key");
+  const entries=[[actual,n(a*30),l("Sin cambiar la capacidad inicial.","Sense canviar la capacitat inicial.","Without changing starting capacity.")],[proposed,n(b*30),l("Con los parámetros seleccionados.","Amb els paràmetres seleccionats.","With the selected inputs.")],[gapLabel,n(Math.abs(a-b)*30),l("Diferencia entre ambas situaciones al día 30.","Diferència entre les dues situacions al dia 30.","Difference between scenarios on day 30.")]];
+  entries.forEach(([label,value,description],i)=>{const c=E("article",worse&&i>0?"bad":"");c.append(E("b","",label),E("strong","",value),E("p","",description));key.append(c)});card.append(key);
+  let p="";
+  for(let i=0;i<=4;i++){const v=step*i,yy=y(v);p+='<path d="M'+L+' '+yy+'H'+(W-R)+'" stroke="#e0e7e0"/><text x="'+(L-9)+'" y="'+(yy+4)+'" text-anchor="end">'+n(v)+'</text>';}
+  for(let d=0;d<=30;d+=5)p+='<text x="'+x(d)+'" y="240" text-anchor="middle">'+d+'</text>';
+  p+='<text x="'+((L+W-R)/2)+'" y="264" text-anchor="middle">'+l("Días","Dies","Days")+'</text><path d="M'+L+' '+B+' L'+x(30)+' '+y(a*30)+' L'+x(30)+' '+y(b*30)+' Z" fill="'+col+'" opacity=".22"/>';
+  [a,b].forEach((v,i)=>{const c=i?scenarioColor:"#205655";p+='<path d="M'+L+' '+B+' L'+x(30)+' '+y(v*30)+'" fill="none" stroke="'+c+'" stroke-width="3.5" stroke-linecap="round"/>';for(let d=5;d<=30;d+=5)p+='<circle cx="'+x(d)+'" cy="'+y(v*d)+'" r="3.5" fill="'+c+'" stroke="#fff" stroke-width="1.2"/>';});
+  function bubble(px,py,value,c){return '<rect x="'+px+'" y="'+py+'" rx="5" width="72" height="24" fill="#fff" stroke="'+c+'" stroke-opacity=".5"/><text class="value" x="'+(px+36)+'" y="'+(py+16)+'" text-anchor="middle" fill="'+c+'">'+value+'</text>';}
+  const ya=y(a*30),yb=y(b*30),split=Math.abs(ya-yb)<29,byA=Math.max(3,Math.min(B-12,ya-12-(split?13:0))),byB=Math.max(3,Math.min(B+8,yb-12+(split?13:0)));
+  p+=bubble(x(30)+9,byA,n(a*30),"#205655");if(a!==b)p+=bubble(x(30)+9,byB,n(b*30),scenarioColor);
+  const gap=Math.abs(a-b)*15,mid=y((a+b)*15/2);if(gap>0)p+='<path d="M'+x(15)+' '+y(a*15)+'V'+y(b*15)+'" stroke="'+col+'" stroke-width="1.5" stroke-dasharray="4 3"/><circle cx="'+x(15)+'" cy="'+mid+'" r="5" fill="'+col+'" stroke="white" stroke-width="2"/>'+bubble(x(15)+10,Math.max(3,mid-12),(better?"−":"+")+n(gap),col);
+  const wrap=E("div","et-plot");wrap.innerHTML=svg(p,W,H);const chart=wrap.querySelector("svg"),NS="http://www.w3.org/2000/svg";chart.setAttribute("aria-label",l("Comparación acumulada de incidencias sin revisar","Comparació acumulada d’incidències sense revisar","Cumulative comparison of unreviewed exceptions"));
+  const tooltip=E("p","et-tooltip");tooltip.setAttribute("aria-live","polite");const defaultText=()=>{tooltip.textContent=l("Pasa el cursor por el gráfico para comparar cualquier día. En 30 días: ","Passa el cursor pel gràfic per comparar qualsevol dia. En 30 dies: ","Hover over the chart to compare any day. In 30 days: ")+gapLabel.toLowerCase()+" · "+n(Math.abs(a-b)*30)+".";};
+  const marker=document.createElementNS(NS,"line");marker.setAttribute("stroke","#315f57");marker.setAttribute("stroke-width","1");marker.setAttribute("stroke-dasharray","3 4");marker.setAttribute("visibility","hidden");marker.setAttribute("pointer-events","none");chart.append(marker);
+  function show(d){marker.setAttribute("x1",x(d));marker.setAttribute("x2",x(d));marker.setAttribute("y1",T);marker.setAttribute("y2",B);marker.setAttribute("visibility","visible");tooltip.textContent=l("Día ","Dia ","Day ")+d+" · "+actual+": "+n(a*d)+" · "+proposed+": "+n(b*d)+" · "+gapLabel+": "+n(Math.abs(a-b)*d)+".";}
+  function hide(){marker.setAttribute("visibility","hidden");defaultText();}
+  for(let d=1;d<=30;d++){const hit=document.createElementNS(NS,"rect");hit.setAttribute("x",x(d)-8);hit.setAttribute("y",T);hit.setAttribute("width",16);hit.setAttribute("height",B-T);hit.setAttribute("fill","transparent");hit.setAttribute("class","et-hover");if(d%5===0){hit.setAttribute("tabindex","0");hit.setAttribute("aria-label",l("Día ","Dia ","Day ")+d+": "+n(a*d)+" / "+n(b*d));}hit.addEventListener("pointerenter",()=>show(d));hit.addEventListener("focus",()=>show(d));hit.addEventListener("blur",hide);chart.append(hit);}
+  chart.addEventListener("pointerleave",hide);defaultText();card.append(wrap,tooltip,E("p","et-caption",l("Proyección con volumen constante y sin revisión posterior de pendientes. La zona sombreada es la diferencia acumulada, no un ahorro económico.","Projecció amb volum constant i sense revisió posterior de pendents. La zona ombrejada és la diferència acumulada, no un estalvi econòmic.","Projection with constant volume and no later clearance. Shading is the cumulative difference, not monetary savings.")));return card;
  }
 
  function render(){const now=ranges.map(r=>+r.value),res=LOG_MODELS.journeyLog0.run(...now),a=val(initial,"pending"),b=val(res,"pending"),ca=val(initial,"totalCost"),cb=val(res,"totalCost");grid.replaceChildren(bar(l("Incidencias pendientes / día","Incidències pendents / dia","Outstanding exceptions / day"),a,b,n,l("Incidencias no revisadas al finalizar la jornada.","Incidències no revisades al final de la jornada.","Exceptions not reviewed by end of day.")),bar(l("Coste esperado / día","Cost esperat / dia","Expected cost / day"),ca,cb,money,l("Equipo, refuerzo y pérdidas esperadas.","Equip, reforç i pèrdues esperades.","Team, extra capacity and expected losses.")),trend(a,b));

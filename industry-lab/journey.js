@@ -1,3 +1,4 @@
+import {INDUSTRY_ACTION_COPY,LOGISTICS_ACTION_COPY} from "./editorial-actions-i18n.js";
 import {mountEditorial} from "./editorial-journey.js";
 import {preferredLanguage,choosePageLanguage} from "./language.js";
 import {installCommercialNav,installChallengeFinder,installIndustryPicker} from "./commercial-navigation.js";
@@ -182,13 +183,14 @@ if(level==="2"&&p.model!=="journeyLog0"&&/\/industry-lab\/sc\d{2}\/try\/?(?:inde
  const tailored=type!==undefined?expand[Number(type)]:null;
  if(tailored&&p.id==="SC06-P13"){tailored[0]=L("Las desviaciones en el consumo de ingredientes pueden reflejar mermas, porciones inconsistentes o errores de registro.","Les desviacions en el consum d’ingredients poden reflectir minves, porcions inconsistents o errors de registre.","Ingredient consumption deviations can reflect waste, inconsistent portions or recording errors.");tailored[2]=L("Investiga consumos atípicos por local y contrasta recetas, ventas y desperdicio antes de ajustar compras.","Investiga consums atípics per local i contrasta receptes, vendes i malbaratament abans d’ajustar compres.","Investigate unusual consumption by restaurant and reconcile recipes, sales and waste before adjusting purchases.");}
  if(tailored&&p.id==="SC17-P13"){tailored[0]=L("Un consumo energético atípico puede revelar equipos ineficientes, cambios de carga o anomalías de medición.","Un consum energètic atípic pot revelar equips ineficients, canvis de càrrega o anomalies de mesura.","Unusual energy consumption may reveal inefficient equipment, load changes or metering anomalies.");tailored[2]=L("Contrasta las desviaciones energéticas con la carga de producción y las lecturas del equipo antes de ordenar una inspección.","Contrasta les desviacions energètiques amb la càrrega de producció i les lectures de l’equip abans d’ordenar una inspecció.","Check energy deviations against production load and equipment readings before ordering an inspection.");}
- const coreActions=lang==="es"&&a?[a[4],a[5]].filter(Boolean).map(t=>t.replace(/\.$/,"")+"."):[];
+ const coreActions=lang==="es"&&a?[a[4],a[5]].filter(Boolean).map(t=>t.replace(/\.$/,"")+"."):INDUSTRY_ACTION_COPY[p.model]?.[lang]||[];
+ const logActions=code==="SC01"?(lang==="es"?logisticsAdvice[p.model]:LOGISTICS_ACTION_COPY[p.model]?.[lang]):null;
  const inputAction=(d,i)=>L("Evalúa cómo ajustar ","Avalua com ajustar ","Evaluate how to adjust ")+fieldNames[i]+L(" sin comprometer el objetivo de "," sense comprometre l’objectiu de "," without compromising the objective of ")+subject.toLowerCase()+".";
  const advice=rows=>{
-  let candidates=lang==="es"&&logisticsAdvice[p.model]?logisticsAdvice[p.model]:tailored?tailored.slice(2):coreActions.length?coreActions:inputs.slice(0,2).map(inputAction);
+  let candidates=logActions|| (tailored?tailored.slice(2):coreActions.length?coreActions:inputs.slice(0,2).map(inputAction));
   if(!candidates.length)candidates=[genericAdvice[strategy]||L("Evalúa las restricciones antes de aplicar la alternativa.","Avalua les restriccions abans d’aplicar l’alternativa.","Assess constraints before applying the alternative.")];
   // The catalogue actions are candidates, not an automatic instruction to change a setting.
-  if(!tailored&&!(lang==="es"&&logisticsAdvice[p.model])&&coreActions.length&&rows.some(x=>x.tone==="bad")){
+  if(!tailored&&!logActions&&coreActions.length&&rows.some(x=>x.tone==="bad")){
    candidates=candidates.map((t,i)=>i===0?L("Reconsidera esta medida si perjudica el resultado: ","Reconsidera aquesta mesura si perjudica el resultat: ","Reconsider this measure if it worsens results: ")+t.charAt(0).toLowerCase()+t.slice(1):t);
   }
   return candidates.map(t=>t.replace(/\bP\d+\b/gi,L("percentil de riesgo","percentil de risc","risk percentile")).replace(/\d+/g,"").replace(/\s{2,}/g," ").trim());

@@ -4,7 +4,7 @@
 // Fail closed until provisioning is complete; preview and unknown hosts never track.
 const WEBSITE_ID="G-3E1DK7935G";
 const PUBLIC_DEMO_ID="G-CC1MNXC0RQ";
-const COMMERCIAL_DEMO_ID="G-93HT0YNC0Y";
+const COMMERCIAL_DEMO_ID="G-HXZBKJ4P36";
 const DEMO_HOSTS=Object.freeze({
   "sc-analytics-demos-public.vercel.app":"public",
   "sc-analytics-sector-demos.vercel.app":"commercial"

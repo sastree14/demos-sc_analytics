@@ -247,6 +247,10 @@ function serviceComparison(r){
  if(a.kind==="forecast"&&b.kind==="forecast"){
   const points=x=>(x.future||x.chart?.future||[]).map((v,i)=>({x:i+1,y:v.value}));
   chart=lineChart([{label:baseline,points:points(a)},{label:proposed,points:points(b)}]);
+ }else if(a.kind==="regression"&&b.kind==="regression"&&Array.isArray(a.chart?.points)&&Array.isArray(b.chart?.points)){
+  const points=x=>x.chart.points.map(v=>({x:v.x,y:v.predicted}));
+  chart=lineChart([{label:baseline,points:points(a)},{label:proposed,points:points(b)}],true);
+  chart+='<p class="muted">'+E(L("Cada punto compara costes estimados según el volumen. Las observaciones originales se conservan en el modelo; estas series muestran las predicciones de cada escenario.","Cada punt mostra costos estimats segons el volum.","Each point shows estimated costs by volume; these series represent each scenario's predictions."))+'</p>';
  }else if(a.kind==="classification"&&b.kind==="classification"&&Array.isArray(a.rows)&&Array.isArray(b.rows)){
   const counts=x=>Array.from({length:5},(_,i)=>({label:i*20+"–"+(i+1)*20+" %",a:x.rows.filter(v=>Math.min(4,Math.floor(v.prob*5))===i).length}));
   chart=servicePairedBars(counts(a),counts(b));
@@ -283,6 +287,7 @@ function serviceActions(r){
  const action=lang==="es"?selected.act:L("Evalúa alternativas para "+title(selected).toLowerCase()+".","Avalua alternatives per a "+title(selected).toLowerCase()+".","Evaluate alternatives for "+title(selected).toLowerCase()+".");
  const actions=[String(action||"").replace(/\d+/g,"").trim()];
  if(r.kind==="classification")actions.push(r.probability>=r.threshold?L("Prioriza la revisión del caso antes de decidir y comprueba el motivo de la alerta.","Prioritza la revisió del cas abans de decidir.","Prioritise review before deciding; investigate the alert."):L("Mantén el seguimiento habitual sin interpretar la ausencia de alerta como garantía.","Mantén el seguiment habitual.","Maintain routine monitoring; absence of an alert is not a guarantee."));
+ else if(r.kind==="forecast"&&selected.id==="revenue")actions.push(L("Ajusta el presupuesto y las previsiones de tesorería al rango esperado de ingresos; prepara un plan si las ventas se quedan por debajo.","Ajusta el pressupost i la tresoreria al rang esperat d’ingressos.","Align budget and cash forecasts with the expected revenue range; prepare a downside plan."));
  else if(r.kind==="forecast"){const future=r.future||[];const exceeds=future.some(v=>Number(v.high??v.value)>Number(r.params?.capacity));actions.push(exceeds?L("Prepara capacidad de reserva para los periodos en que la previsión pueda superar los recursos.","Prepara capacitat de reserva per als períodes de risc.","Prepare reserve capacity for periods when forecasts may exceed resources."):L("Mantén un plan flexible y revisa la previsión conforme lleguen nuevos datos.","Mantén un pla flexible i revisa la previsió.","Keep a flexible plan and update the forecast with new data."));}
  else if(r.kind==="regression")actions.push(L("Utiliza el intervalo estimado y valida el error antes de fijar compromisos comerciales.","Utilitza l’interval estimat i valida l’error.","Use the estimated interval and validate error before making commercial commitments."));
  else if(r.kind==="anomaly")actions.push(L("Investiga las señales detectadas y comprueba falsas alarmas antes de cambiar el umbral.","Investiga els senyals i comprova falses alarmes.","Investigate flagged signals and check false alarms before changing thresholds."));
@@ -291,7 +296,8 @@ function serviceActions(r){
 }
 
 function renderOutput(){
- $('output').innerHTML='<p class="kicker">'+E(L('MÉTRICAS DE DECISIÓN','MÈTRIQUES DE DECISIÓ','DECISION METRICS'))+'</p><h2>'+E(txt.results)+'</h2><div class="metric-grid">'+result.metrics.map(metricHtml).join('')+'</div>'+((publicView||deep)?chartHtml(result)+imageHtml(result)+decisionReading(result):serviceComparison(result)+imageHtml(result)+serviceActions(result));
+ $('output').innerHTML='<p class="kicker">'+E(L('MÉTRICAS DE DECISIÓN','MÈTRIQUES DE DECISIÓ','DECISION METRICS'))+'</p><h2>'+E(txt.results)+'</h2><div class="metric-grid">'+result.metrics.map(metricHtml).join('')+'</div>'+((publicView||deep)?chartHtml(result)+imageHtml(result)+decisionReading(result):serviceComparison(result)+imageHtml(result));
+ if(!publicView&&!deep){document.querySelector(".se-decisions")?.remove();document.querySelector(".sj-sim")?.insertAdjacentHTML("afterend",serviceActions(result));}
  $('choices').innerHTML=plans.map(optionHtml).join('');
  $('reference').innerHTML='<h2>'+E(txt.base)+'</h2><div class="metric-grid">'+baseResult.metrics.map(metricHtml).join('')+'</div>';
  $('choices').querySelectorAll('[data-option]').forEach(button=>button.onclick=()=>{

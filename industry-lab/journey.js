@@ -137,7 +137,30 @@ if(level==="2"&&p.model!=="journeyLog0"&&/\/industry-lab\/sc\d{2}\/try\/?(?:inde
  const story=scenarioStory(p.model,lang,title(p));
  const details=caseEconomics(p.model,lang);
  const sourceRows=dataSources(code,p.model,lang).map(([system,description])=>system+" · "+description);
- const editorial=mountEditorial({lang,inputs,base,initial,metrics,calculate:v=>calculate(p.model,v),getValues:()=>values,fmt,nameOf:metricName,dir:direction,context:businessContext(),story,caseTitle:title(p),solution:businessContext(),mechanism:mechanismPoints(p.model,lang,mechanism),fixed:fixedContext(),limits:[details,modelLimits(p.model,lang,lang==="es"?initial.limitations:"",EXTRA_COPY[p.model]?.limits?.[idx])].filter(Boolean).join(" "),sources:sourceRows,controlMeaning:d=>controlMeaning(p.model,d,lang),tr,seriesName});
+ const logisticsAdvice={
+ journeyLog1:["Prioriza el mantenimiento de los vehículos con mayor riesgo de avería.","Contrasta el coste de las inspecciones con las pérdidas esperadas."],
+ journeyLog2:["Reserva capacidad para los picos de demanda que puedan comprometer el servicio.","Evita contratar capacidad adicional que no compense su coste."],
+ journeyLog3:["Prioriza la revisión de servicios con desviaciones de mayor impacto.","Valida las alertas antes de atribuirles un ahorro real."],
+ journeyLog4:["Ajusta los vehículos disponibles a las entregas comprometidas.","Evita sobredimensionar la flota si no aporta cobertura adicional."],
+ journeyLog5:["Actúa sobre las alertas de mayor riesgo antes de que se produzca el retraso.","Verifica la efectividad de las intervenciones con datos de entregas."],
+ journeyLog6:["Adapta los muelles disponibles a los picos de llegadas.","Compara el coste de abrir capacidad con el de las esperas."],
+ journeyLog7:["Evalúa al transportista por coste total y puntualidad, no solo por tarifa.","Negocia niveles de servicio acordes con el impacto de los retrasos."],
+ journeyLog8:["Coordina las entradas y salidas para evitar superar la capacidad.","Prioriza la expedición o la redistribución si aumenta la ocupación."],
+ journeyLog9:["Automatiza los documentos elegibles y conserva la revisión de excepciones.","Valida el tiempo realmente liberado antes de reasignar recursos."],
+ journeyRoute:["Ajusta la carga y el turno a las paradas comprometidas.","Replanifica las entregas pendientes antes de ampliar recursos."]
+ };
+ const strategy=kind(p);
+ const genericAdvice={
+ "finanzas":L("Contrasta la rentabilidad con los costes y riesgos asociados.","Contrasta la rendibilitat amb els costos i riscos associats.","Compare profitability against associated costs and risks."),
+ "optimización":L("Ajusta los recursos a la demanda y comprueba las restricciones operativas.","Ajusta els recursos a la demanda i comprova les restriccions operatives.","Match resources to demand and check operational constraints."),
+ "predicción":L("Utiliza los escenarios para anticipar desviaciones y preparar una respuesta.","Utilitza els escenaris per anticipar desviacions i preparar una resposta.","Use scenarios to anticipate deviations and prepare a response."),
+ "riesgo":L("Prioriza las exposiciones de mayor impacto y valida la eficacia de los controles.","Prioritza les exposicions de més impacte i valida l’eficàcia dels controls.","Prioritise higher-impact exposures and validate control effectiveness."),
+ "inventario":L("Equilibra la disponibilidad con el coste de mantener existencias.","Equilibra la disponibilitat amb el cost de mantenir existències.","Balance availability against inventory holding cost."),
+ "automatización":L("Automatiza tareas repetitivas sin eliminar los controles necesarios.","Automatitza tasques repetitives sense eliminar els controls necessaris.","Automate repetitive tasks without removing required controls."),
+ "simulación":L("Comprueba la alternativa bajo condiciones exigentes antes de adoptarla.","Comprova l’alternativa en condicions exigents abans d’adoptar-la.","Test the alternative under demanding conditions before adopting it.")
+ };
+ const advice=lang==="es"&&logisticsAdvice[p.model]?logisticsAdvice[p.model]:[genericAdvice[strategy]||L("Evalúa las restricciones antes de aplicar la alternativa.","Avalua les restriccions abans d’aplicar l’alternativa.","Assess constraints before applying the alternative."),L("Prueba los cambios en "+inputs.map(d=>tr(d.label).toLowerCase()).join(" y ")+" antes de decidir.","Prova els canvis en "+inputs.map(d=>tr(d.label).toLowerCase()).join(" i ")+" abans de decidir.","Test changes in "+inputs.map(d=>tr(d.label).toLowerCase()).join(" and ")+" before deciding.")];
+ const editorial=mountEditorial({modelId:p.model,advice,lang,inputs,base,initial,metrics,calculate:v=>calculate(p.model,v),getValues:()=>values,fmt,nameOf:metricName,dir:direction,context:businessContext(),story,caseTitle:title(p),solution:businessContext(),mechanism:mechanismPoints(p.model,lang,mechanism),fixed:fixedContext(),limits:[details,modelLimits(p.model,lang,lang==="es"?initial.limitations:"",EXTRA_COPY[p.model]?.limits?.[idx])].filter(Boolean).join(" "),sources:sourceRows,controlMeaning:d=>controlMeaning(p.model,d,lang),tr,seriesName});
  // Set a real modelled alternative without recording a user interaction; reset always restores the actual baseline.
  if(editorial&&preset){values={...preset.candidate};inputs.forEach((d,i)=>{$("control-"+i).value=values[d.key];$("out-"+i).textContent=fmt(values[d.key],d.unit);});update();editorial();}
 }

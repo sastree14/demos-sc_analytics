@@ -138,6 +138,12 @@ if(level==="2"&&p.model!=="journeyLog0"&&/\/industry-lab\/sc\d{2}\/try\/?(?:inde
  const details=caseEconomics(p.model,lang);
  const sourceRows=dataSources(code,p.model,lang).map(([system,description])=>system+" · "+description);
  const logisticsAdvice={
+ routeMargin:["Renegocia la tarifa o las condiciones de espera en las rutas con contribución insuficiente.","Reduce kilómetros en vacío antes de aceptar servicios adicionales de bajo margen."],
+ backhaul:["Acepta retornos con carga cuando los ingresos cubran los costes incrementales del trayecto.","Compara la contribución con los compromisos de tiempo y disponibilidad del vehículo."],
+ incident:["Prioriza las expediciones comprometidas con mayor impacto de incumplimiento.","Subcontrata únicamente cuando el coste adicional compense el impacto de no servirlas."],
+ forecast:["Dimensiona la capacidad de cada delegación según los picos previstos y el nivel de servicio.","Prepara recursos flexibles para la demanda superior a la previsión central."],
+ subcontract:["Distribuye los pedidos entre flota propia y externa según coste y capacidad.","Negocia tarifas externas sin comprometer el nivel de servicio exigido."],
+ fleet:["Reserva vehículos y conductores para los servicios comprometidos.","Redistribuye la carga antes de contratar capacidad adicional."],
  journeyLog1:["Prioriza el mantenimiento de los vehículos con mayor riesgo de avería.","Contrasta el coste de las inspecciones con las pérdidas esperadas."],
  journeyLog2:["Reserva capacidad para los picos de demanda que puedan comprometer el servicio.","Evita contratar capacidad adicional que no compense su coste."],
  journeyLog3:["Prioriza la revisión de servicios con desviaciones de mayor impacto.","Valida las alertas antes de atribuirles un ahorro real."],

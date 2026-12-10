@@ -1,3 +1,4 @@
+import {serviceProfile,paletteFor} from "./commercial-visuals.js";
 import {installStudioPresentation} from "./deep-commercial.js";
 import {modules,moduleById,caseById,initial,run,presentation} from "./portfolio-engine.js";
 import {installDecisionExperience} from "./experience.js";
@@ -94,6 +95,7 @@ function pointLine(node,points,color,width=3){
  node.append(svg("polyline",{points:points.map(([x,y])=>x.toFixed(1)+","+y.toFixed(1)).join(" "),fill:"none",stroke:color,"stroke-width":width,"stroke-linecap":"round","stroke-linejoin":"round"}));
 }
 function graphChart(chart){
+ const [tone,secondTone]=paletteFor(serviceProfile(module.id,active));
  set("chart-title",chart.title);set("chart-description",chart.subtitle);
  const data=chart.series,W=860,H=305,node=elementSvg("main-chart",W,H);
  const all=data.map(x=>x.a),hasSecondary=chart.kind==="line"&&data.some(x=>Number(x.b)!==0),series=hasSecondary?data.flatMap(x=>[x.a,x.b]):all;
@@ -103,15 +105,15 @@ function graphChart(chart){
   const g=grid(node,W,H,{min:low,max:high,ticks:4,left:68,right:17,top:17,bottom:45});
   const x=i=>g.left+i/Math.max(1,data.length-1)*(W-g.left-g.right);
   const coordsA=data.map((v,i)=>[x(i),g.y(v.a)]),coordsB=hasSecondary?data.map((v,i)=>[x(i),g.y(v.b)]):[];
-  if(hasSecondary)pointLine(node,coordsB,"#b3a17e",2.5);
-  pointLine(node,coordsA,"#307854",3);
-  data.forEach((v,i)=>{const pos=coordsA[i];const dot=svg("circle",{cx:pos[0],cy:pos[1],r:3.3,fill:"#377e5a",stroke:"#fff","stroke-width":1});dot.append(svg("title",{},v.label+": "+compact(v.a)));node.append(dot);});
+  if(hasSecondary)pointLine(node,coordsB,secondTone,2.5);
+  pointLine(node,coordsA,tone,3);
+  data.forEach((v,i)=>{const pos=coordsA[i];const dot=svg("circle",{cx:pos[0],cy:pos[1],r:3.3,fill:tone,stroke:"#fff","stroke-width":1});dot.append(svg("title",{},v.label+": "+compact(v.a)));node.append(dot);});
   const every=Math.max(1,Math.ceil(data.length/7));
   data.forEach((v,i)=>{if(i%every===0||i===data.length-1)node.append(svg("text",{x:x(i),y:H-15,"text-anchor":"middle","font-size":10,fill:"#9eafa2"},v.label.length>11?v.label.slice(0,10)+"…":v.label));});
  }else if(chart.kind==="distribution"){
   const g=grid(node,W,H,{min:0,max:maxV*1.12,left:55,right:18,top:20,bottom:48});
   const band=(W-g.left-g.right)/data.length;
-  data.forEach((v,i)=>{const x=g.left+i*band+band*.13,y=g.y(Math.max(0,v.a)),bar=svg("rect",{x,y,width:band*.74,height:H-g.bottom-y,fill:i%2===0?"#83b394":"#477f62",rx:2});bar.append(svg("title",{},v.label+": "+number(v.a)+" simulated runs"));node.append(bar);
+  data.forEach((v,i)=>{const x=g.left+i*band+band*.13,y=g.y(Math.max(0,v.a)),bar=svg("rect",{x,y,width:band*.74,height:H-g.bottom-y,fill:i%2===0?tone:secondTone,rx:2});bar.append(svg("title",{},v.label+": "+number(v.a)+" simulated runs"));node.append(bar);
    if(i%Math.max(1,Math.ceil(data.length/8))===0)node.append(svg("text",{x:x+band*.36,y:H-16,"text-anchor":"middle","font-size":10,fill:"#8da295"},v.label.slice(0,15)));});
  }else{
   const left=158,right=25,top=20,bottom=18,plotWidth=W-left-right,plotH=H-top-bottom;
@@ -209,4 +211,4 @@ $("download-report").addEventListener("click",experience.downloadFullReport);
 const deepQuery=new URLSearchParams(location.search);const deepCase=deepQuery.get("case");
 paintCases();choose(module.cases.some(c=>c.id===deepCase)?deepCase:active,false);
 if(deepQuery.get("from")==="service-journey"&&deepQuery.get("params")){try{const p=JSON.parse(deepQuery.get("params"));for(const s of getCase(active).inputs){if(s.kind==="range"&&Number.isFinite(p[s.key]))inputs[s.key]=Math.max(s.min,Math.min(s.max,p[s.key]));else if((s.values||[]).some(v=>v[0]===p[s.key]))inputs[s.key]=p[s.key];}paintControls();paint(runModule(active,inputs));}catch{}}
-refreshPresentation=installStudioPresentation(module.id,()=>active);
+refreshPresentation=installStudioPresentation(module.id,()=>active,id=>runModule(id,getInitial(id)));

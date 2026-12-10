@@ -215,7 +215,7 @@ function commercialMetricMeaning(m){
  if(/\bP(?:90|95)\b|(?:90TH|95TH) PERCENTILE/i.test(m.label)){const k=/95/.test(m.label)?95:90;return L("En el "+k+" % de las simulaciones, el resultado no supera este nivel.","En el "+k+" % de les simulacions, el resultat no supera aquest nivell.","In "+k+"% of simulations, the outcome does not exceed this level.");}
  return lang==="es"?(descriptions[m.label]||""):"";
 }
-function metricHtml(m,reference=null){return '<article class="metric"><h3>'+E(metricName(m))+'</h3><strong>'+E(m.value)+'</strong>'+(reference?'<span class="se-reference">'+E(L('Situación inicial','Situació inicial','Starting position')+': '+reference.value)+'</span>':'')+'<small>'+E((!publicView?(commercialMetricMeaning(m)||metricMeaning(m)):metricMeaning(m)))+'</small></article>';}
+function metricHtml(m,reference=null){return '<article class="metric"><h3>'+E(metricName(m))+'</h3><strong>'+E(m.value)+'</strong>'+(reference?'<span class="se-reference">'+E(L('Situación inicial','Situació inicial','Starting position')+': '+reference.value)+'</span>':'')+'<small>'+E((!publicView&&!deep?commercialMetricMeaning(m):deep?(commercialMetricMeaning(m)||metricMeaning(m)):metricMeaning(m)))+'</small></article>';}
 function optionHtml(plan,i){
  const c=visible.find(x=>x.kind==='range')||visible[0],active=i===activePlan;
  const [first,second]=plan.result.metrics,letter='ABC'[i];

@@ -1,3 +1,4 @@
+import {serviceProfile,paletteFor,visualStyle,commercialVisualCSS,visualIcon,attachPresets,forecastExplorer,segmentedComparison} from "./commercial-visuals.js";
 import {SERVICE_MODEL_PLAIN_COPY} from "./service-model-plain-copy.js";
 import {SERVICE_METRIC_COPY} from "./service-commercial-metrics.js";
 import {SERVICE_NARRATIVE} from "./service-commercial-narrative.js";
@@ -15,6 +16,7 @@ const stored=(()=>{try{return sessionStorage.getItem('scLabLocale')}catch{return
 const lang=preferredLanguage(navigator.language?.startsWith('ca')?'ca':navigator.language?.startsWith('en')?'en':'es');
 const L=(es,ca,en)=>({es,ca,en})[lang],title=x=>x.title[lang],E=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
+const commercialProfile=serviceProfile(service.id,selected?.id),[visualBase,visualProposed]=paletteFor(commercialProfile);
 const fmt=x=>new Intl.NumberFormat(lang,{maximumFractionDigits:2}).format(x);
 const href=(c=null,layer=null,s=service.id)=>{const u=new URL('../industry-lab/services/',import.meta.url);u.searchParams.set('service',s);u.searchParams.set('lang',lang);if(c)u.searchParams.set('case',c.id);if(layer)u.searchParams.set('layer',layer);return u.pathname+u.search;};
 const industries=new URL('../industry-lab/?lang='+lang,import.meta.url).href;
@@ -154,7 +156,7 @@ function controlHtml(c){
 }
 function paintControls(){
  $('controls').innerHTML=visible.map(controlHtml).join('');
- $('controls').querySelectorAll('[data-control]').forEach(el=>{el.addEventListener('input',()=>{const c=visible.find(x=>x.key===el.dataset.control);draft[c.key]=c.kind==='range'?Number(el.value):(c.values||c.choices)[Number(el.value)][0];$('out-'+c.key).textContent=display(draft[c.key],c);$('status').textContent=txt.dirty;});});
+ $('controls').querySelectorAll('[data-control]').forEach(el=>{if(!publicView&&!deep&&el.type==='range'&&['capacity','allocation','route','schedule','stock'].includes(commercialProfile)){const c=visible.find(x=>x.key===el.dataset.control);if((c.max-c.min)/(c.step||1)<=40)attachPresets(el,el.parentElement,v=>display(v,c),L,[c.min,base[c.key],c.max]);}el.addEventListener('input',()=>{const c=visible.find(x=>x.key===el.dataset.control);draft[c.key]=c.kind==='range'?Number(el.value):(c.values||c.choices)[Number(el.value)][0];$('out-'+c.key).textContent=display(draft[c.key],c);$('status').textContent=txt.dirty;});});
 }
 function bars(values){
  const max=Math.max(1,...values.map(x=>Math.abs(x.a)));return '<div class="chart-bars">'+values.slice(0,12).map(x=>'<div class="bar-row"><span>'+E(x.label)+'</span><div class="bar-bg"><div class="bar-fill '+(x.a<0?'negative':'')+'" style="width:'+Math.min(100,100*Math.abs(x.a)/max)+'%"></div></div><b>'+E(fmt(x.a))+'</b></div>').join('')+'</div>';
@@ -162,7 +164,7 @@ function bars(values){
 function lineChart(groups,scatter=false){
  const points=groups.flatMap(g=>g.points).filter(p=>Number.isFinite(p.x)&&Number.isFinite(p.y));if(!points.length)return '';
  const W=600,H=250,left=Math.max(68,...points.map(p=>fmt(p.y).length*9+16)),top=18,right=16,bottom=32,xmin=Math.min(...points.map(p=>p.x)),xmax=Math.max(...points.map(p=>p.x)),ymin=Math.min(...points.map(p=>p.y)),ymax=Math.max(...points.map(p=>p.y)),xx=x=>left+(x-xmin)/(xmax-xmin||1)*(W-left-right),yy=y=>H-bottom-(y-ymin)/(ymax-ymin||1)*(H-top-bottom);
- const colors=document.body.dataset.serviceEditorial?['#205655','#83a971','#8996a1','#7a6291']:[service.color,'#b17f43','#8996a1','#7a6291'];let svg='<div class="series-scroll"><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+E(L('Gráfico de resultados','Gràfic de resultats','Results chart'))+'">';
+ const colors=document.body.dataset.serviceEditorial?[visualBase,visualProposed,'#8996a1','#7a6291']:[service.color,'#b17f43','#8996a1','#7a6291'];let svg='<div class="series-scroll"><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+E(L('Gráfico de resultados','Gràfic de resultats','Results chart'))+'">';
  for(let i=0;i<5;i++){const val=ymin+(ymax-ymin)*i/4,y=yy(val);svg+='<line x1="'+left+'" y1="'+y+'" x2="'+(W-right)+'" y2="'+y+'" stroke="#dbe4eb"/><text x="'+(left-6)+'" y="'+(y+4)+'" text-anchor="end" font-size="15" fill="#30495c">'+E(fmt(val))+'</text>';}
  groups.forEach((g,i)=>{const pp=g.points.filter(p=>Number.isFinite(p.x)&&Number.isFinite(p.y));if(!scatter)svg+='<polyline points="'+pp.map(p=>xx(p.x)+','+yy(p.y)).join(' ')+'" fill="none" stroke="'+colors[i%colors.length]+'" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>';for(const p of pp)svg+='<circle cx="'+xx(p.x)+'" cy="'+yy(p.y)+'" r="'+(scatter?2.7:2)+'" fill="'+colors[i%colors.length]+'"><title>'+E(fmt(p.x)+': '+fmt(p.y))+'</title></circle>';});
  svg+='<text x="'+left+'" y="'+(H-6)+'" font-size="15" fill="#30495c">'+E(fmt(xmin))+'</text><text x="'+(W-right)+'" y="'+(H-6)+'" text-anchor="end" font-size="15" fill="#30495c">'+E(fmt(xmax))+'</text></svg></div><p class="legend">'+groups.map((g,i)=>'<span style="color:'+colors[i%colors.length]+'">●</span> '+E(g.label)).join(' · ')+'</p>';return svg;
@@ -274,7 +276,7 @@ function serviceControlExample(c){
 function serviceEditorial(){
  if(publicView||deep||!selected)return;
  const head=document.querySelector(".case-head"),sim=document.querySelector(".sj-sim");if(!head||!sim)return;
- document.body.dataset.serviceEditorial="true";
+ document.body.dataset.serviceEditorial="true";visualStyle(document.body,commercialProfile);
  const area=document.createElement("section");area.className="se-context";
  const narrative=SERVICE_NARRATIVE[selected.id]?.[lang];
  const context=L("En este caso puedes ajustar: ","En aquest cas pots ajustar: ","In this case you can adjust: ")+visible.map(c=>ctlLabel(c).toLowerCase()).join(", ")+".";
@@ -286,19 +288,19 @@ function serviceEditorial(){
  const problem=narrative?.[0]||(lang==="es"?selected.hook:title(selected));
  const solution=narrative?.[1]||serviceEditorialAction();
  const headCopy=head.querySelector("p:not(.kicker)");if(headCopy)headCopy.remove();
- area.innerHTML='<h2>'+E(L("Contexto","Context","Context"))+'</h2><ul><li>'+E(context)+'</li><li>'+E(outcome)+'</li></ul><h2>'+E(L("¿Qué decisión puedes mejorar?","Quina decisió pots millorar?","Which decision can you improve?"))+'</h2><div class="se-pair"><article><div class="se-icon"><svg viewBox="0 0 24 24"><path d="M12 3 2 21h20Z"/><path d="M12 9v5m0 3v.5"/></svg></div><div><h3>'+E(L("Problema","Problema","Problem"))+'</h3><p>'+E(problem)+'</p></div></article><article><div class="se-icon"><svg viewBox="0 0 24 24"><path d="M3 4v17h18"/><rect x="6" y="13" width="3" height="5" rx=".5"/><rect x="11" y="10" width="3" height="8" rx=".5"/><rect x="16" y="7" width="3" height="11" rx=".5"/></svg></div><div><h3>'+E(L("Solución","Solució","Solution"))+'</h3><p>'+E(solution)+'</p></div></article></div><div class="se-model"><h2>'+E(L("Qué considera el modelo","Què considera el model","What the model considers"))+'</h2><p class="se-model-intro">'+E(L("Las variables muestran sus valores iniciales. Debajo de cada control encontrarás un ejemplo de su efecto.","Les variables mostren els valors inicials. Sota cada control trobaràs un exemple del seu efecte.","Inputs show their starting values. Below each control is a calculated example of its effect."))+'</p><ul>'+modelFacts.map((t,i)=>'<li'+(i===0?' class="se-model-explanation"':'')+'>'+E(t)+'</li>').join("")+'</ul></div>';
+ area.innerHTML='<h2>'+E(L("Contexto","Context","Context"))+'</h2><ul><li>'+E(context)+'</li><li>'+E(outcome)+'</li></ul><h2>'+E(L("¿Qué decisión puedes mejorar?","Quina decisió pots millorar?","Which decision can you improve?"))+'</h2><div class="se-pair"><article><div class="se-icon"><svg viewBox="0 0 24 24"><path d="M12 3 2 21h20Z"/><path d="M12 9v5m0 3v.5"/></svg></div><div><h3>'+E(L("Problema","Problema","Problem"))+'</h3><p>'+E(problem)+'</p></div></article><article><div class="se-icon"><svg viewBox="0 0 24 24">'+(visualIcon[commercialProfile]||visualIcon.margin)+'</svg></div><div><h3>'+E(L("Solución","Solució","Solution"))+'</h3><p>'+E(solution)+'</p></div></article></div><div class="se-model"><h2>'+E(L("Qué considera el modelo","Què considera el model","What the model considers"))+'</h2><p class="se-model-intro">'+E(L("Las variables muestran sus valores iniciales. Debajo de cada control encontrarás un ejemplo de su efecto.","Les variables mostren els valors inicials. Sota cada control trobaràs un exemple del seu efecte.","Inputs show their starting values. Below each control is a calculated example of its effect."))+'</p><ul>'+modelFacts.map((t,i)=>'<li'+(i===0?' class="se-model-explanation"':'')+'>'+E(t)+'</li>').join("")+'</ul></div>';
  head.after(area);
- const st=document.createElement("style");st.textContent=SERVICE_EDITORIAL_CSS+SERVICE_COMMERCIAL_CSS+"\n.se-control-example{grid-column:1/-1;color:#49635d;font-size:13px;line-height:1.45;margin:3px 0 8px}.se-icon svg{display:block;overflow:hidden}.se-model li{line-height:1.55}.se-model-explanation{grid-column:1/-1}.se-model-intro{text-align:center;color:#49635d;font-size:14px;line-height:1.45;margin:0 0 15px}.metric strong,.se-band-list b{font-family:var(--font-body,system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif);font-variant-numeric:tabular-nums;letter-spacing:-.02em}\n";document.head.append(st);
+ const st=document.createElement("style");st.textContent=SERVICE_EDITORIAL_CSS+SERVICE_COMMERCIAL_CSS+"\n.se-control-example{grid-column:1/-1;color:#49635d;font-size:13px;line-height:1.45;margin:3px 0 8px}.se-icon svg{display:block;overflow:hidden}.se-model li{line-height:1.55}.se-model-explanation{grid-column:1/-1}.se-model-intro{text-align:center;color:#49635d;font-size:14px;line-height:1.45;margin:0 0 15px}.metric strong,.se-band-list b{font-family:var(--font-body,system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif);font-variant-numeric:tabular-nums;letter-spacing:-.02em}\n";st.textContent+=commercialVisualCSS;document.head.append(st);
 }
 function serviceComparison(r){
  if(publicView||deep)return chartHtml(r);
  const a=baseResult,b=r,baseline=L("Situación inicial","Situació inicial","Starting position"),proposed=L("Escenario propuesto","Escenari proposat","Proposed scenario");
- const legend='<div class="se-legend"><span><i></i>'+E(baseline)+'</span><span><i></i>'+E(proposed)+'</span></div>';
+ const legend='<div class="se-legend"><span><i style="background:'+visualBase+'"></i>'+E(baseline)+'</span><span><i style="background:'+visualProposed+'"></i>'+E(proposed)+'</span></div>';
  let chart="";
  if(a.kind==="forecast"&&b.kind==="forecast"){
   const points=x=>(x.future||x.chart?.future||[]).map((v,i)=>({x:i+1,y:v.value}));
   const horizon=Math.max(a.future.length,b.future.length);
-  chart='<p class="se-chart-reading">'+E(L("Compara la previsión por periodo y su incertidumbre con la capacidad disponible.","Compara la previsió per període i la seva incertesa amb la capacitat disponible.","Compare the forecast by period and its uncertainty against available capacity."))+'</p>'+lineChart([{label:baseline,points:points(a)},{label:proposed,points:points(b)},{label:L("Capacidad propuesta","Capacitat proposada","Proposed capacity"),points:Number.isFinite(+b.params?.capacity)?Array.from({length:horizon},(_,i)=>({x:i+1,y:+b.params.capacity})):[]}]);
+  chart='<div id="cv-forecast-explorer"></div>'; 
   const bands=[a,b].map(x=>({label:x===a?baseline:proposed,low:x.future.reduce((n,v)=>n+v.low,0),high:x.future.reduce((n,v)=>n+v.high,0),center:x.future.reduce((n,v)=>n+v.value,0),months:x.future.length}));
   chart+='<div class="se-band-list">'+bands.map(x=>'<div><strong>'+E(x.label)+'</strong><span>'+E(L("Promedio mensual orientativo","Mitjana mensual orientativa","Indicative monthly average"))+'</span><b>'+E(fmt(x.center/x.months))+'</b><small>'+E(fmt(x.low/x.months)+" – "+fmt(x.high/x.months)+" "+(b.case?.unit||""))+'</small></div>').join("")+'</div>';
  }else if(a.kind==="regression"&&b.kind==="regression"){
@@ -319,7 +321,7 @@ function serviceComparison(r){
   const aa=convert(a),bb=convert(b);
   if(aa.length&&aa.map(x=>x.label).join("|")===bb.map(x=>x.label).join("|")){
    if(a.chart.kind==="line"&&b.chart.kind==="line")chart=lineChart([{label:baseline,points:aa.map((v,i)=>({x:i+1,y:v.a}))},{label:proposed,points:bb.map((v,i)=>({x:i+1,y:v.a}))}]);
-   else if(selected.calculate&&["automation-ai","custom-apps"].includes(service.id)&&aa.length===3&&aa.concat(bb).every(x=>x.a>=0))chart=servicePairedDonuts(aa,bb,baseline,proposed);
+   else if(selected.calculate&&["automation-ai","custom-apps"].includes(service.id)&&aa.length===3&&aa.concat(bb).every(x=>x.a>=0))chart='<div id="cv-flow-board"></div>'+servicePairedBars(aa,bb);
    else chart=servicePairedBars(aa,bb);
   }
  }
@@ -329,10 +331,10 @@ function serviceComparison(r){
 
 function servicePairedBars(a,b,suffix=""){
  const vals=a.concat(b).map(x=>x.a),lo=Math.min(0,...vals),hi=Math.max(0,...vals),scale=hi-lo||1,z=100*(-lo)/scale;
- return '<div class="se-paired-bars">'+a.map((x,i)=>'<div class="se-paired-row"><strong>'+E(x.label)+'</strong>'+[x,b[i]].map((v,j)=>'<div class="se-paired"><span>'+E(j?L("Propuesto","Proposat","Proposed"):L("Actual","Actual","Baseline"))+'</span><div class="se-bar-track" style="position:relative"><i style="position:absolute;left:'+Math.min(z,100*(v.a-lo)/scale)+'%;width:'+100*Math.abs(v.a)/scale+'%;background:'+(j?"#83a971":"#205655")+'"></i></div><b>'+E(fmt(v.a)+suffix)+'</b></div>').join("")+'</div>').join("")+'</div>';
+ return '<div class="se-paired-bars">'+a.map((x,i)=>'<div class="se-paired-row"><strong>'+E(x.label)+'</strong>'+[x,b[i]].map((v,j)=>'<div class="se-paired"><span>'+E(j?L("Propuesto","Proposat","Proposed"):L("Actual","Actual","Baseline"))+'</span><div class="se-bar-track" style="position:relative"><i style="position:absolute;left:'+Math.min(z,100*(v.a-lo)/scale)+'%;width:'+100*Math.abs(v.a)/scale+'%;background:'+(j?visualProposed:visualBase)+'"></i></div><b>'+E(fmt(v.a)+suffix)+'</b></div>').join("")+'</div>').join("")+'</div>';
 }
 function servicePairedDonuts(a,b,baseline,proposed){
- const colors=["#205655","#a3bf8e","#c98473"],render=(data,name)=>{const total=data.reduce((n,x)=>n+x.a,0);let angle=-Math.PI/2,p="";
+ const colors=[visualBase,"#a3b6b5",visualProposed],render=(data,name)=>{const total=data.reduce((n,x)=>n+x.a,0);let angle=-Math.PI/2,p="";
  data.forEach((v,i)=>{const fraction=total?v.a/total:0,span=fraction*2*Math.PI,end=angle+span;if(fraction>.999999)p+='<circle cx="120" cy="85" r="57" stroke="'+colors[i]+'" stroke-width="25" fill="none"><title>'+E(v.label+": "+fmt(v.a))+'</title></circle>';else if(fraction>0)p+='<path d="M'+(120+57*Math.cos(angle))+' '+(85+57*Math.sin(angle))+' A57 57 0 '+(span>Math.PI?1:0)+' 1 '+(120+57*Math.cos(end))+' '+(85+57*Math.sin(end))+'" stroke="'+colors[i]+'" stroke-width="25" fill="none"><title>'+E(v.label+": "+fmt(v.a))+'</title></path>';angle=end;});
  if(!total)p+='<circle cx="120" cy="85" r="57" stroke="#e4e9e3" stroke-width="25" fill="none"/>';
  return '<section><h4>'+E(name)+'</h4><svg viewBox="0 0 240 170" role="img" aria-label="'+E(name)+'">'+p+'<text x="120" y="85" text-anchor="middle" font-size="21" font-weight="700" fill="#205655">'+E(fmt(total))+'</text><text x="120" y="102" text-anchor="middle" font-size="12" fill="#52665f">Total</text></svg><ul style="padding:0;list-style:none">'+data.map((v,i)=>'<li style="display:flex;align-items:center;gap:7px;justify-content:space-between;margin:8px 0;font-size:13px"><span><i style="display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:2px;background:'+colors[i]+'"></i>'+E(v.label)+'</span><b>'+E(fmt(v.a))+'</b></li>').join("")+'</ul></section>';};
@@ -368,7 +370,7 @@ function serviceActions(r){
 
 function renderOutput(){
  $('output').innerHTML='<p class="kicker">'+E(L('MÉTRICAS DE DECISIÓN','MÈTRIQUES DE DECISIÓ','DECISION METRICS'))+'</p><h2>'+E(txt.results)+'</h2><div class="metric-grid">'+result.metrics.map(m=>metricHtml(m,!publicView&&!deep?baseResult.metrics.find(x=>x.label===m.label):null)).join('')+'</div>'+((publicView||deep)?chartHtml(result)+imageHtml(result)+decisionReading(result):serviceComparison(result)+imageHtml(result));
- if(!publicView&&!deep){document.querySelector(".se-decisions")?.remove();document.querySelector(".sj-sim")?.insertAdjacentHTML("afterend",serviceActions(result));}
+ if(!publicView&&!deep){const host=$('cv-forecast-explorer');if(host)forecastExplorer(host,baseResult,result,L,fmt);const flow=$('cv-flow-board');if(flow){const convert=x=>x.chart.series.map(z=>({label:commercialOption(SERVICE_METRIC_COPY[String(z.label??z.name??'')]?.[lang]||String(z.label??z.name??'')),a:Number(z.a??z.value)}));const a=convert(baseResult),b=convert(result);flow.append(segmentedComparison({a:a.map(x=>x.a),b:b.map(x=>x.a),labels:a.map(x=>x.label),baseline:L('Situación inicial','Situació inicial','Starting position'),proposed:L('Escenario propuesto','Escenari proposat','Proposed scenario'),fmt,L,profile:commercialProfile,mode:'flow'}));}document.querySelector(".se-decisions")?.remove();document.querySelector(".sj-sim")?.insertAdjacentHTML("afterend",serviceActions(result));}
  $('choices').innerHTML=plans.map(optionHtml).join('');
  $('reference').innerHTML='<h2>'+E(txt.base)+'</h2><div class="metric-grid">'+baseResult.metrics.map(m=>metricHtml(m)).join('')+'</div>';
  $('choices').querySelectorAll('[data-option]').forEach(button=>button.onclick=()=>{

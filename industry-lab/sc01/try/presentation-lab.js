@@ -405,7 +405,7 @@ function editorialTower(spec){
  const v=E("span","et-icon");v.setAttribute("aria-hidden","true");
  const paths={
  warning:'<path d="M10.3 4.9 2.4 18.5A1.7 1.7 0 0 0 3.9 21h16.2a1.7 1.7 0 0 0 1.5-2.5L13.7 4.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4.5"/><circle cx="12" cy="17" r=".65" fill="currentColor"/>',
- bars:'<path d="M3 3v18h18"/><rect x="6" y="13" width="3" height="5" rx=".5"/><rect x="11" y="9" width="3" height="9" rx=".5"/><rect x="16" y="5" width="3" height="13" rx=".5"/><path d="m6 9 5-4 3 1 5-4m-4 0h4v4"/>',
+ bars:'<path d="M3 4v17h18"/><rect x="6" y="13" width="3" height="5" rx=".5"/><rect x="11" y="10" width="3" height="8" rx=".5"/><rect x="16" y="7" width="3" height="11" rx=".5"/>',
  gear:'<path d="M10 2h4l.6 3.1 1.8.8 2.7-1.8 2.8 2.8-1.8 2.7.8 1.8 3.1.6v4l-3.1.6-.8 1.8 1.8 2.7-2.8 2.8-2.7-1.8-1.8.8L14 26h-4l-.6-3.1-1.8-.8-2.7 1.8-2.8-2.8 1.8-2.7-.8-1.8L0 16v-4l3.1-.6.8-1.8-1.8-2.7 2.8-2.8 2.7 1.8 1.8-.8Z" transform="translate(2.4 .8) scale(.8)"/><circle cx="12" cy="12" r="3.5"/>',
  target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="2"/><path d="m12 12 9-9m-4 0h4v4"/>',
  document:'<path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/>',
@@ -556,7 +556,10 @@ function editorialTower(spec){
  .et-root .et-insight-metric small{font-size:12px;color:#50635e;margin-top:5px}
  @media(max-width:850px){.et-root .et-insight{grid-template-columns:repeat(2,minmax(0,1fr))}.et-root .et-insight-heading{grid-column:1/-1}.et-root .et-insight-metric{border-top:1px solid #d7e1d8;padding:18px}.et-root .et-insight-metric:nth-child(2){border-left:0}}
  @media(max-width:480px){.et-root .et-insight{grid-template-columns:1fr}.et-root .et-insight-metric{border-left:0}.et-root .et-card .et-icon svg{width:34px;height:34px}}
- `;document.head.append(style);
+ 
+ body[data-editorial-tower] .et-root .et-delta-value,body[data-editorial-tower] .et-root .et-insight-metric .et-delta-value{font-family:var(--font-body,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif);font-weight:650;font-variant-numeric:tabular-nums;letter-spacing:-.025em}
+ body[data-editorial-tower] .et-root .et-icon svg{display:block;overflow:hidden;flex-shrink:0}
+`;document.head.append(style);
  const root=E("div","et-root"),hero=E("section","et-hero");hero.append(E("h1","",title));root.append(hero);
  const context=section("et-context");context.append(heading(l("Contexto","Context","Context")),list([l("Cada día llegan incidencias de transporte que requieren revisión.","Cada dia arriben incidències de transport que requereixen revisió.","Transport exceptions arrive every day and require review."),l("El equipo dispone de una capacidad de revisión limitada.","L’equip disposa d’una capacitat de revisió limitada.","The team has limited review capacity."),l("Las incidencias no revisadas pueden generar costes, retrasos y trabajo pendiente.","Les incidències no revisades poden generar costos, retards i feina pendent.","Unreviewed exceptions can lead to costs, delays and outstanding work.")]));root.append(context);
  const prob=section("et-problem"),pair=E("div","et-pair");prob.append(heading(l("¿Qué cambiaría si ajustásemos la capacidad de revisión?","Què canviaria si ajustéssim la capacitat de revisió?","What would change if we adjusted review capacity?")),pair);

@@ -76,7 +76,7 @@ function industryNarrative(lang,d){
 function finishJourney(lang,engine,context){
  const main=document.querySelector("main");if(!main)return;
  document.querySelectorAll(".dc-subnav").forEach(n=>n.remove());
- document.querySelectorAll(".hero-note,.intro-disclaimer,#sx-service,#sx-solution-jump").forEach(n=>n.classList.add("dc-legacy-hidden"));
+ document.querySelectorAll(".hero-note,.intro-disclaimer,#sx-service,#sx-solution-jump,.case-head .solution-jump").forEach(n=>n.classList.add("dc-legacy-hidden"));
  document.querySelectorAll("#case>details").forEach(n=>{if(/sobre esta soluci|sobre aquesta soluci|about this solution/i.test(n.querySelector("summary")?.textContent||""))n.classList.add("dc-legacy-hidden");});
  document.querySelectorAll("#hero-jump,.intro .cta,#copy-link,#sx-preset,#sx-preset-alt,#sx-custom,#try-preset,#try-manual,#run-model,#custom-test,.conversation-actions a,.action-buttons button,.dc-nav a,.dc-nav button").forEach(cleanText);
  const copy=document.querySelector("#copy-link");if(copy)copy.classList.add("dc-legacy-hidden");
@@ -88,7 +88,7 @@ function finishJourney(lang,engine,context){
  footer.replaceChildren();
  const h=el("h2","",L(lang,"Construyamos esta solución con tus datos","Construïm aquesta solució amb les teves dades","Build this solution around your data"));iconHeading(h,"flow");
  const text=el("p","",L(lang,"Adaptamos los modelos, las reglas y las integraciones a tu operación. Cuéntanos qué decisión necesitas mejorar.","Adaptem els models, les regles i les integracions a la teva operació. Explica’ns quina decisió necessites millorar.","We tailor models, rules and integrations to your operations. Tell us which decision you need to improve."));
- const contact=anchor(L(lang,"Contactar con SC-Analytics","Contactar amb SC-Analytics","Contact SC-Analytics"),document.querySelector("#contact-link")?.href||"https://www.sc-analytics.io/contact","dc-final-button");
+ const contact=anchor(L(lang,"Contactar con SC-Analytics","Contactar amb SC-Analytics","Contact SC-Analytics"),document.querySelector("#contact-link")?.href||oldEnd?.querySelector("a[href*=contact]")?.href||"https://www.sc-analytics.io/contact","dc-final-button");
  const back=anchor(L(lang,"Volver al inicio","Tornar a l’inici","Back to top"),"#","dc-final-secondary");back.onclick=e=>{e.preventDefault();window.scrollTo({top:0,behavior:"smooth"});};
  const actions=el("div","dc-final-actions");actions.append(contact,back);footer.append(h,text,actions);
  if(oldEnd&&oldEnd!==footer)oldEnd.classList.add("dc-legacy-hidden");
@@ -101,4 +101,13 @@ function finishJourney(lang,engine,context){
  const assistant=document.querySelector(".guide-pane");
  if(launch||assistant){const b=el("button","dc-secondary-action",L(lang,"Consultar al asistente","Consultar l’assistent","Ask the assistant"));b.type="button";b.onclick=()=>{if(launch&&!launch.hidden)launch.click();else{const pane=document.querySelector("#sx-agent,.agent-dock,.sc-guide,.guide-pane");pane?.scrollIntoView({block:"nearest",behavior:"smooth"});pane?.querySelector("input,textarea")?.focus({preventScroll:true});}};links.append(b);}
  links.append(anchor(L(lang,"Contactar","Contactar","Contact"),"#dc-contact-end","dc-secondary-action"));}
+ installAssistantSize(lang);
+}
+
+function installAssistantSize(lang){
+ const pane=document.querySelector("#sx-agent,#agent-dock,.sc-guide,.guide-pane");if(!pane)return;
+ const head=pane.querySelector("header,.sc-guide-head");if(!head||head.querySelector(".dc-assistant-size"))return;
+ const b=el("button","dc-assistant-size",L(lang,"Ampliar","Ampliar","Expand"));b.type="button";b.setAttribute("aria-expanded","false");
+ b.onclick=()=>{const on=pane.classList.toggle("dc-assistant-expanded");b.textContent=on?L(lang,"Reducir","Reduir","Reduce"):L(lang,"Ampliar","Ampliar","Expand");b.setAttribute("aria-expanded",String(on));pane.querySelector("input,textarea")?.focus({preventScroll:true});};
+ const close=head.querySelector("#sx-close,#agent-close,.sc-guide-close");if(close){close.before(b);close.addEventListener("click",()=>{pane.classList.remove("dc-assistant-expanded");b.textContent=L(lang,"Ampliar","Ampliar","Expand");b.setAttribute("aria-expanded","false");});}else head.append(b);
 }

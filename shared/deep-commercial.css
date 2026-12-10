@@ -103,3 +103,20 @@ body[data-deep-commercial] .deep-case-context h3 .dc-section-icon{margin:0}
 body[data-deep-commercial] .dc-subnav+.steps{margin-top:0}
 body[data-deep-commercial] .dc-subnav a svg{color:#286b68}
 body[data-deep-commercial] .panel .metric-grid{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
+
+/* Final commercial consistency and resilient assets. */
+body[data-deep-commercial] .dc-brand img[hidden],body[data-deep-commercial] .dc-brand-fallback[hidden]{display:none!important}
+body[data-deep-commercial] .dc-brand-fallback{display:grid;place-items:center;flex:none;width:53px;height:53px;border:1px solid #9db8b9;border-radius:9px;background:#1f494d;color:#fff;font:700 23px/1 Inter,Arial,sans-serif;letter-spacing:-.06em}
+body[data-deep-commercial] .dc-brand .brand-logo:has(img[hidden]){display:flex;align-items:center;justify-content:center}
+body[data-deep-commercial] .dc-brand .brand-logo .dc-brand-fallback{width:48px;height:48px}
+body[data-deep-commercial] .dc-nav .dc-generated-lang a{min-width:33px}
+body[data-deep-commercial] .dc-header .dc-nav a:focus-visible,body[data-deep-commercial] .dc-subnav a:focus-visible{outline:2px solid #81b9d1;outline-offset:3px}
+body[data-deep-commercial] .dc-nav a[aria-current=page]{font-weight:750!important}
+body[data-deep-commercial] .dc-subnav a{min-height:44px}
+body[data-deep-commercial] #results{min-width:0;scroll-margin-top:125px}
+body[data-deep-commercial] .execute-btn{min-height:44px;border-radius:7px;font:650 14px/1.4 var(--dc-font);padding:11px 16px}
+body[data-deep-commercial] .metric h3,body[data-deep-commercial] .kpi .label{font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+body[data-deep-commercial] .metric-grid,body[data-deep-commercial] .kpi-grid{align-items:stretch}
+body[data-deep-commercial] .sc-toolbar-actions button{white-space:normal}
+@media(max-width:600px){body[data-deep-commercial] .dc-brand-fallback{width:42px;height:42px;font-size:19px}body[data-deep-commercial] .dc-nav{gap:6px}body[data-deep-commercial] .dc-subnav{gap:6px}}
+@media(prefers-reduced-motion:reduce){html:has(body[data-deep-commercial]){scroll-behavior:auto}body[data-deep-commercial] :is(.dc-nav a,.dc-subnav a,.dc-context-pair article){transition:none!important}}

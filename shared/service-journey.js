@@ -140,14 +140,17 @@ function calculate(index=null){
  alternativeResult=plans[1].result;alternativeBResult=plans[2].result;
  paintControls();renderOutput();
 }
+const serviceOptionCopy={"Low":{"es":"Bajo","ca":"Baix","en":"Low"},"Moderate":{"es":"Moderado","ca":"Moderat","en":"Moderate"},"Standard":{"es":"Estándar","ca":"Estàndard","en":"Standard"},"High":{"es":"Alto","ca":"Alt","en":"High"},"Very high":{"es":"Muy alto","ca":"Molt alt","en":"Very high"},"Priority":{"es":"Prioritario","ca":"Prioritari","en":"Priority"},"3 months":{"es":"3 meses","ca":"3 mesos","en":"3 months"},"6 months":{"es":"6 meses","ca":"6 mesos","en":"6 months"},"12 months":{"es":"12 meses","ca":"12 mesos","en":"12 months"},"Higher":{"es":"Mayor","ca":"Més alt","en":"Higher"},"Balanced":{"es":"Equilibrado","ca":"Equilibrat","en":"Balanced"},"Lower":{"es":"Menor","ca":"Més baix","en":"Lower"},"Baseline":{"es":"Situación inicial","ca":"Situació inicial","en":"Baseline"},"Demand spike":{"es":"Pico de demanda","ca":"Pic de demanda","en":"Demand spike"},"Demand slowdown":{"es":"Caída de demanda","ca":"Caiguda de demanda","en":"Demand slowdown"},"4 weeks":{"es":"4 semanas","ca":"4 setmanes","en":"4 weeks"},"8 weeks":{"es":"8 semanas","ca":"8 setmanes","en":"8 weeks"},"12 weeks":{"es":"12 semanas","ca":"12 setmanes","en":"12 weeks"},"All regions":{"es":"Todas las regiones","ca":"Totes les regions","en":"All regions"},"North":{"es":"Norte","ca":"Nord","en":"North"},"East":{"es":"Este","ca":"Est","en":"East"},"South":{"es":"Sur","ca":"Sud","en":"South"},"West":{"es":"Oeste","ca":"Oest","en":"West"},"All carriers":{"es":"Todos los transportistas","ca":"Tots els transportistes","en":"All carriers"},"All channels":{"es":"Todos los canales","ca":"Tots els canals","en":"All channels"},"Direct":{"es":"Directo","ca":"Directe","en":"Direct"},"Partner":{"es":"Colaborador","ca":"Col·laborador","en":"Partner"},"Digital":{"es":"Digital","ca":"Digital","en":"Digital"},"All business areas":{"es":"Todas las áreas de negocio","ca":"Totes les àrees de negoci","en":"All business areas"},"All sectors":{"es":"Todos los sectores","ca":"Tots els sectors","en":"All sectors"},"Industry":{"es":"Industria","ca":"Indústria","en":"Industry"},"Logistics":{"es":"Logística","ca":"Logística","en":"Logistics"},"Services":{"es":"Servicios","ca":"Serveis","en":"Services"}};
+const serviceUnitCopy={"units":["unidades","unitats","units"],"uds.":["unidades","unitats","units"],"camiones":["camiones","camions","trucks"],"pedidos":["pedidos","comandes","orders"],"visitas":["visitas","visites","visits"],"días":["días","dies","days"],"days":["días","dies","days"],"meses":["meses","mesos","months"],"months":["meses","mesos","months"],"semanas":["semanas","setmanes","weeks"],"weeks":["semanas","setmanes","weeks"],"years":["años","anys","years"],"personas":["personas","persones","people"],"plazas":["plazas","places","places"],"hours":["horas","hores","hours"]};
+function commercialOption(n){return !publicView&&!deep?(serviceOptionCopy[n]?.[lang]||n):n;}
 function display(v,c){
- if(typeof v!=='number')return (c.values||c.choices||[]).find(x=>x[0]===v)?.[1]||String(v);
- const unit=(lang==='es'?({units:'unidades',hours:'horas',days:'días',months:'meses'})[String(c.unit||'').trim()]:null)||c.unit||'';
+ if(typeof v!=='number')return commercialOption((c.values||c.choices||[]).find(x=>x[0]===v)?.[1]||String(v));
+ const unit=(!publicView&&!deep?serviceUnitCopy[String(c.unit||'').trim()]?.[['es','ca','en'].indexOf(lang)]:null)||(lang==='es'?({units:'unidades',hours:'horas',days:'días',months:'meses'})[String(c.unit||'').trim()]:null)||c.unit||'';
  return fmt(v)+(unit?' '+unit.trim():'');
 }
 function controlHtml(c){
  const v=draft[c.key],label=ctlLabel(c),hint=c.hint||L('Modifica este valor y aplica la hipótesis para ver su efecto en las métricas.','Modifica aquest valor i aplica la hipòtesi per veure l’efecte.','Change this value and apply the hypothesis to see its effect.');
- return '<div class="control"><label for="ctrl-'+E(c.key)+'">'+E(label)+'</label><output id="out-'+E(c.key)+'">'+E(display(v,c))+'</output>'+(c.kind==='range'?'<input id="ctrl-'+E(c.key)+'" data-control="'+E(c.key)+'" type="range" min="'+E(c.min)+'" max="'+E(c.max)+'" step="'+E(c.step||1)+'" value="'+E(v)+'">':'<select id="ctrl-'+E(c.key)+'" data-control="'+E(c.key)+'">'+(c.values||c.choices||[]).map(([k,n],i)=>'<option value="'+i+'" '+(v===k?'selected':'')+'>'+E(n)+'</option>').join('')+'</select>')+(!publicView&&!deep?(serviceControlExample(c)?'<p class="se-control-example">'+E(serviceControlExample(c))+'</p>':''):(c.hint?'<details class="sj-input-help"><summary><i aria-hidden="true">i</i>'+E(L('Qué significa','Què significa','What it means'))+'</summary><p>'+E(hint)+'</p></details>':''))+'</div>';
+ return '<div class="control"><label for="ctrl-'+E(c.key)+'">'+E(label)+'</label><output id="out-'+E(c.key)+'">'+E(display(v,c))+'</output>'+(c.kind==='range'?'<input id="ctrl-'+E(c.key)+'" data-control="'+E(c.key)+'" type="range" min="'+E(c.min)+'" max="'+E(c.max)+'" step="'+E(c.step||1)+'" value="'+E(v)+'">':'<select id="ctrl-'+E(c.key)+'" data-control="'+E(c.key)+'">'+(c.values||c.choices||[]).map(([k,n],i)=>'<option value="'+i+'" '+(v===k?'selected':'')+'>'+E(commercialOption(n))+'</option>').join('')+'</select>')+(!publicView&&!deep?(serviceControlExample(c)?'<p class="se-control-example">'+E(serviceControlExample(c))+'</p>':''):(c.hint?'<details class="sj-input-help"><summary><i aria-hidden="true">i</i>'+E(L('Qué significa','Què significa','What it means'))+'</summary><p>'+E(hint)+'</p></details>':''))+'</div>';
 }
 function paintControls(){
  $('controls').innerHTML=visible.map(controlHtml).join('');
@@ -289,7 +292,7 @@ function serviceEditorial(){
 }
 function serviceComparison(r){
  if(publicView||deep)return chartHtml(r);
- const a=baseResult,b=r,baseline=L("Baseline actual","Escenari actual","Current baseline"),proposed=L("Escenario propuesto","Escenari proposat","Proposed scenario");
+ const a=baseResult,b=r,baseline=L("Situación inicial","Situació inicial","Starting position"),proposed=L("Escenario propuesto","Escenari proposat","Proposed scenario");
  const legend='<div class="se-legend"><span><i></i>'+E(baseline)+'</span><span><i></i>'+E(proposed)+'</span></div>';
  let chart="";
  if(a.kind==="forecast"&&b.kind==="forecast"){
@@ -312,7 +315,7 @@ function serviceComparison(r){
  }else if(a.chart?.kind==="scatter"&&b.chart?.kind==="scatter"){
   chart=lineChart([{label:baseline,points:a.chart.points||[]},{label:proposed,points:b.chart.points||[]}],true);
  }else if(Array.isArray(a.chart?.series)&&Array.isArray(b.chart?.series)){
-  const convert=x=>x.chart.series.map(z=>({label:String(z.label??z.name??""),a:Number(z.a??z.value)})).filter(z=>Number.isFinite(z.a));
+  const convert=x=>x.chart.series.map(z=>({label:commercialOption(SERVICE_METRIC_COPY[String(z.label??z.name??"")]?.[lang]||String(z.label??z.name??"")),a:Number(z.a??z.value)})).filter(z=>Number.isFinite(z.a));
   const aa=convert(a),bb=convert(b);
   if(aa.length&&aa.map(x=>x.label).join("|")===bb.map(x=>x.label).join("|")){
    if(a.chart.kind==="line"&&b.chart.kind==="line")chart=lineChart([{label:baseline,points:aa.map((v,i)=>({x:i+1,y:v.a}))},{label:proposed,points:bb.map((v,i)=>({x:i+1,y:v.a}))}]);

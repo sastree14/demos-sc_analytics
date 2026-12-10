@@ -1,3 +1,4 @@
+import {installStudioPresentation} from "../shared/deep-commercial.js";
 import {cases,byId,initial,controlSpecs,runCase,formatNum,formatCompact,currency} from "./studio-engine.js";
 import {installDecisionExperience} from "../shared/experience.js";
 
@@ -6,6 +7,7 @@ const fmt=n=>formatNum(n);
 const pct=n=>(n*100).toFixed(1)+"%";
 const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 const ns="http://www.w3.org/2000/svg";
+let refreshPresentation=()=>{};
 let active="demand",inputs={...initial.demand},result=null,running=false;
 let lastExecutedInputs={...inputs};
 const experience=installDecisionExperience({
@@ -242,7 +244,7 @@ function renderCase(r){
  const actions=$("decision-actions");actions.replaceChildren();
  r.decision.actions.forEach((a,i)=>{const row=dom("div","action-item");row.append(dom("span","action-icon",i+1),dom("span","",a));actions.append(row)});
  renderReport(r);
- experience.refresh();
+ experience.refresh();refreshPresentation();
 }
 function renderReport(r){
  const idx=String(cases.findIndex(x=>x.id===r.case.id)+1).padStart(2,"0");
@@ -373,4 +375,4 @@ $("download-report").addEventListener("click",experience.downloadFullReport);
 const deepQuery=new URLSearchParams(location.search);const deepCase=deepQuery.get("case");
 renderCards();selectCase(cases.some(c=>c.id===deepCase)?deepCase:"demand");
 if(deepQuery.get("from")==="service-journey"&&deepQuery.get("params")){try{const p=JSON.parse(deepQuery.get("params"));for(const s of controlDescriptor(byId(active).kind)){if(s.kind==="slider"&&Number.isFinite(p[s.key]))inputs[s.key]=Math.max(s.min,Math.min(s.max,p[s.key]));else if((s.choices||[]).some(v=>v[0]===p[s.key]))inputs[s.key]=p[s.key];}controlsForCase();renderCase(runCase(active,inputs));}catch{}}
-if(deepQuery.get("from")==="service-journey"){const link=dom("a","action-text","← Volver a la experiencia");link.href="../shared/service-experience.html?service=predictive-models&case="+encodeURIComponent(active)+"&lang="+encodeURIComponent(deepQuery.get("lang")||"es");link.style.cssText="display:inline-block;margin:12px 0;font-weight:700";document.querySelector(".hero-copy")?.prepend(link);}
+refreshPresentation=installStudioPresentation("predictive-models",()=>active);

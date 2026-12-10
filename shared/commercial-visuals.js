@@ -86,3 +86,69 @@ export function localAxisLabel(value,lang){
  const units=lang==="ca"?[["uds./lote","u./lot"],["uds./caja","u./caixa"],["uds.","u."],["rápido","ràpid"],["muelles","molls"],["días","dies"],["meses","mesos"],["semanas","setmanes"],["hires","contractacions"]]:[["uds./lote","units/batch"],["uds./caja","units/box"],["uds.","units"],["rápido","fast"],["muelles","bays"],["días","days"],["meses","months"],["semanas","weeks"],["personas","people"],["plazas","places"],["zonas","zones"],["h extra","overtime h"]];
  return units.reduce((a,[x,y])=>a.replace(x,y),v);
 }
+
+export const finalPresentationCSS = `
+/* Consistent commercial context and baseline layout, including the dedicated logistics pilot. */
+.et-root .et-context{padding-top:clamp(48px,5vw,76px);padding-bottom:clamp(44px,5vw,70px)}
+.et-root .et-context>.et-heading{margin:0 auto 32px}
+.et-root .et-context>ul{margin:0 auto 30px;max-width:1120px;padding-inline-start:28px;line-height:1.65}
+.et-root .et-problem{padding-top:44px;padding-bottom:48px}
+.et-root .et-pair,.se-context .se-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:24px}
+.et-root .et-pair>.et-card,.se-context .se-pair>article{display:flex;align-items:flex-start;align-self:stretch;gap:20px;padding:28px;min-width:0;margin:0;height:100%;box-sizing:border-box}
+.et-root .et-pair>.et-card>div,.se-context .se-pair>article>div:last-child{flex:1;min-width:0}
+.et-root .et-pair>.et-card h3,.se-context .se-pair>article h3{margin:0 0 12px;line-height:1.16;padding:0}
+.et-root .et-pair>.et-card p,.se-context .se-pair>article p{margin:0;line-height:1.6}
+.et-root .et-pair>.et-card>.et-icon,.se-context .se-pair>article>.se-icon{flex:0 0 auto;align-self:flex-start;margin:0}
+.se-context{padding:42px 0 50px!important}.se-context>h2{margin:0 auto 32px!important}.se-context>ul{margin:0 auto 30px!important;line-height:1.65}
+.se-context>.cv-start+h2{margin:48px auto 28px!important}.se-context>.se-model{margin-top:42px}
+.cv-start.cv-start-final{box-sizing:border-box;margin:36px auto 0;max-width:1120px;width:100%;padding:clamp(18px,3vw,34px);background:#fff;border:1px solid #c9dce2;border-radius:17px;box-shadow:0 7px 24px #153c4910}
+.cv-start-final .cv-start-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 22px}
+.cv-start-final .cv-start-head>h3{font:650 clamp(25px,2.6vw,34px)/1.2 "Playfair Display",Georgia,serif;color:#102b3b;margin:0}
+.cv-start-final .cv-start-head>p{font:400 15px/1.5 system-ui,sans-serif;color:#50666e;border-left:1px solid #ccdce1;padding-left:16px;margin:0}
+.cv-start-final .cv-start-grid{grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:16px}
+.cv-start-final .cv-start-grid>div{display:flex;align-items:center;gap:15px;position:relative;overflow:hidden;padding:22px;border-radius:12px;border:1px solid #c4dfe5;background:linear-gradient(125deg,#f3fafb,#e5f2f5);min-height:108px;box-sizing:border-box}
+.cv-start-final .cv-start-grid>div::after{content:"";position:absolute;inset:auto -35px -64px auto;width:210px;height:118px;transform:rotate(-26deg);border-radius:50%;background:#c9e6ea45;pointer-events:none}
+.cv-start-final .cv-kpi-icon{width:48px;height:48px;display:grid;place-items:center;flex:0 0 auto;background:#d9eef0;border-radius:11px;color:#205963;position:relative;z-index:1}
+.cv-start-final .cv-kpi-icon svg{width:26px;height:26px;display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.cv-start-final .cv-start-head .cv-kpi-icon{width:42px;height:42px}
+.cv-start-final .cv-kpi-copy{min-width:0;position:relative;z-index:1}
+.cv-start-final .cv-kpi-copy>span{display:block;color:#2f4c58;font:500 15px/1.4 system-ui,sans-serif}
+.cv-start-final .cv-kpi-copy>strong{display:block;font:700 clamp(25px,3vw,38px)/1.25 system-ui,sans-serif;color:#133e4d;margin-top:8px;letter-spacing:-.03em;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.cv-route-board.cv-board{padding:0;background:transparent;border:0;gap:16px;margin:8px 0 12px}
+.cv-route-board.cv-board>section{padding:0;border:1px solid #c9dce2;border-radius:13px;overflow:hidden;box-shadow:0 4px 12px #163c4910;display:flex;flex-direction:column;min-width:0}
+.cv-route-board.cv-board h4{padding:14px 16px;margin:0;color:white;background:var(--route-color);font:650 clamp(15px,1.8vw,20px)/1.25 system-ui,sans-serif}
+.cv-route-map{margin:10px 10px 0;border-radius:9px;overflow:hidden;background:#e9eeeb}
+.et-root .et-chart .cv-route-map svg{display:block;width:100%;height:auto;max-height:none;overflow:hidden}
+.et-root .et-chart .cv-route-map svg text.cv-stop-label{font-family:system-ui,sans-serif;font-size:19px!important;font-weight:700;dominant-baseline:central;stroke:none!important}
+.cv-route-text.cv-route-summary{padding:14px;gap:12px;flex:1}
+.cv-route-coverage{padding:9px 10px;background:#eef5f5;border-radius:7px;color:#244e58;font:650 15px/1.4 system-ui,sans-serif}
+.cv-route-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:8px}
+.cv-route-kpis>div{padding:8px 0;min-width:0;border-bottom:1px solid #e3e9e9}
+.cv-route-kpis span,.cv-route-seq span{display:block;color:#50666e;font:500 12px/1.4 system-ui,sans-serif;margin-bottom:4px}
+.cv-route-kpis b,.cv-route-seq b{font:650 14px/1.4 system-ui,sans-serif;color:#183d49;overflow-wrap:anywhere}
+.cv-route-seq{padding:9px 10px;background:#f0f3f4;border-radius:7px}
+@media(max-width:850px){.et-root .et-pair,.se-context .se-pair{grid-template-columns:1fr}.et-root .et-context{padding-top:40px;padding-bottom:40px}.et-root .et-pair>.et-card,.se-context .se-pair>article{padding:22px}.cv-start-final .cv-start-head>p{border-left:0;padding:0;flex-basis:100%}}
+@media(max-width:620px){.cv-start.cv-start-final{margin-top:28px;padding:16px}.cv-start-final .cv-start-grid{grid-template-columns:1fr;gap:12px}.cv-start-final .cv-start-grid>div{padding:15px;min-height:90px}.cv-start-final .cv-kpi-icon{width:40px;height:40px}.cv-start-final .cv-start-head{gap:10px;margin-bottom:16px}.cv-route-board.cv-board{grid-template-columns:1fr}.et-root .et-context>.et-heading,.se-context>h2{margin-bottom:24px!important}.et-root .et-problem{padding-top:28px;padding-bottom:32px}}
+`;
+const kpiIcons={layers:'<path d="m12 3 10 5-10 5L2 8l10-5Zm-10 9 10 5 10-5M2 16l10 5 10-5"/>',money:'<ellipse cx="9" cy="6" rx="6" ry="3"/><path d="M3 6v8c0 1.7 2.7 3 6 3m6-11v8M3 10c0 1.7 2.7 3 6 3"/><ellipse cx="17" cy="13" rx="4" ry="2.5"/><path d="M13 13v5c0 1.4 1.8 2.5 4 2.5s4-1.1 4-2.5v-5m-8 2.5c0 1.4 1.8 2.5 4 2.5s4-1.1 4-2.5"/>',time:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',truck:'<rect x="2" y="5" width="13" height="12" rx="2"/><path d="M15 9h4l3 4v4h-7"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>',percent:'<path d="m5 19 14-14"/><circle cx="7" cy="7" r="3"/><circle cx="17" cy="17" r="3"/>',count:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8m-8 6h8m-5-8-2 10m6-10-2 10"/>'};
+export function startingPanel(items,L,profile="margin"){
+ const e=(tag,cls,t)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(t!==undefined)n.textContent=t;return n};
+ const ico=key=>{const el=e("span","cv-kpi-icon");el.setAttribute("aria-hidden","true");el.innerHTML='<svg viewBox="0 0 24 24">'+(kpiIcons[key]||visualIcon[key]||kpiIcons.count)+'</svg>';return el};
+ const root=e("div","cv-start cv-start-final"),head=e("div","cv-start-head"),grid=e("div","cv-start-grid");
+ head.append(ico("layers"),e("h3","",L("Situación inicial","Situació inicial","Starting position")),e("p","",L("Principales métricas de la operación actual","Principals mètriques de l’operació actual","Key metrics for the current operation")));
+ for(const item of items){const card=e("div"),copy=e("div","cv-kpi-copy"),label=String(item.label),value=String(item.value);const kind=/€|EUR|cost|coste|costos|ingres|revenue|margen|margin|benefit|benefici|profit|contribu|cash|caja|tresorer/i.test(label+" "+value)?"money":/%/.test(value)?"percent":/hora|hour|minut|tiempo|temps|time|espera|wait|días|dies|days/i.test(label)?"time":/entrega|delivery|lliurament|vehicle|vehículo|camión|camió|truck/i.test(label)?"truck":profile;copy.append(e("span","",label),e("strong","",value));card.append(ico(kind),copy);grid.append(card);}
+ root.append(head,grid);return root;
+}
+// A locally rendered, fictional cartographic backdrop. No geographic coordinates or road-network distances are implied.
+export function routeMapMarkup(coords,path,color,label){
+ const esc=t=>String(t).replace(/[&<>"']/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[x]));
+ const W=640,H=380,xy=i=>[40+coords[i][0]*5.6,22+coords[i][1]*4.35],roads=[
+ "M-40 92 C130 15 240 80 345 45 S560 5 680 60","M-30 260 C135 170 190 265 300 202 S490 110 675 138","M-30 360 C120 305 230 360 340 295 S555 233 680 246","M84 -20 C110 100 48 200 95 400","M225 -20 C202 104 280 230 244 400","M388 -20 C360 120 400 240 366 400","M526 -20 C500 88 557 234 523 400",
+ "M-30 166 680 25","M-20 312 655 188","M-10 44 635 337","M120 -10 505 390","M302 -10 610 320","M-20 220 650 345","M55 -20 425 400","M-15 115 645 270","M165 -10 100 390","M450 -15 455 400","M-20 55 320 400"];
+ let p='<rect width="640" height="380" fill="#e7ebe8"/><path d="M0 0H142L174 43 112 77 35 60 0 83Z M445 0H554L568 55 505 82 436 44Z M0 282 89 260 155 319 119 380H0Z M360 308 420 268 493 310 482 380H384Z" fill="#d0e4cd"/><path d="M630 -15 C570 70 645 110 601 173 S650 286 567 400" stroke="#bfdce6" stroke-width="42" fill="none"/>';
+ for(const d of roads)p+='<path d="'+d+'" stroke="#cfd8d4" stroke-width="10" stroke-linecap="round" fill="none"/><path d="'+d+'" stroke="#fff" stroke-width="6.5" stroke-linecap="round" fill="none"/>';
+ p+='<circle cx="315" cy="252" r="24" fill="#e4e9e5" stroke="#fff" stroke-width="8"/><circle cx="315" cy="252" r="9" fill="#cfe0cc"/>';
+ const sequence=[...path,0].map(i=>xy(i).join(",")).join(" ");p+='<polyline points="'+sequence+'" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><polyline points="'+sequence+'" fill="none" stroke="'+color+'" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>';
+ coords.forEach((_,i)=>{const [x,y]=xy(i),active=path.includes(i),fill=active?color:"#c8d1d1";p+='<g><circle cx="'+x+'" cy="'+(y+2)+'" r="16" fill="#152f36" opacity=".14"/><circle cx="'+x+'" cy="'+y+'" r="15" fill="'+fill+'" stroke="#fff" stroke-width="2.8"/><text class="cv-stop-label" x="'+x+'" y="'+y+'" text-anchor="middle" dominant-baseline="central" fill="'+(active?"#fff":"#2c4951")+'">'+(i||"D")+'</text></g>';});
+ return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(label)+'">'+p+'</svg>';
+}

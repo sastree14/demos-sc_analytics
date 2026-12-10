@@ -1,4 +1,4 @@
-import {serviceProfile,paletteFor,visualStyle,commercialVisualCSS,visualIcon,attachPresets,forecastExplorer,segmentedComparison} from "./commercial-visuals.js";
+import {serviceProfile,paletteFor,visualStyle,commercialVisualCSS,visualIcon,attachPresets,forecastExplorer,segmentedComparison,localAxisLabel} from "./commercial-visuals.js";
 import {SERVICE_MODEL_PLAIN_COPY} from "./service-model-plain-copy.js";
 import {SERVICE_METRIC_COPY} from "./service-commercial-metrics.js";
 import {SERVICE_NARRATIVE} from "./service-commercial-narrative.js";
@@ -317,7 +317,7 @@ function serviceComparison(r){
  }else if(a.chart?.kind==="scatter"&&b.chart?.kind==="scatter"){
   chart=lineChart([{label:baseline,points:a.chart.points||[]},{label:proposed,points:b.chart.points||[]}],true);
  }else if(Array.isArray(a.chart?.series)&&Array.isArray(b.chart?.series)){
-  const convert=x=>x.chart.series.map(z=>({label:commercialOption(SERVICE_METRIC_COPY[String(z.label??z.name??"")]?.[lang]||String(z.label??z.name??"")),a:Number(z.a??z.value)})).filter(z=>Number.isFinite(z.a));
+  const convert=x=>x.chart.series.map(z=>({label:localAxisLabel(commercialOption(SERVICE_METRIC_COPY[String(z.label??z.name??"")]?.[lang]||String(z.label??z.name??"")),lang),a:Number(z.a??z.value)})).filter(z=>Number.isFinite(z.a));
   const aa=convert(a),bb=convert(b);
   if(a.chart.kind==="distribution"&&b.chart.kind==="distribution"&&aa.length&&bb.length)chart=serviceDistributions(aa,bb,baseline,proposed);
   else if(aa.length&&aa.map(x=>x.label).join("|")===bb.map(x=>x.label).join("|")){
@@ -388,7 +388,7 @@ function serviceActions(r){
 
 function renderOutput(){
  $('output').innerHTML='<p class="kicker">'+E(L('MÉTRICAS DE DECISIÓN','MÈTRIQUES DE DECISIÓ','DECISION METRICS'))+'</p><h2>'+E(txt.results)+'</h2><div class="metric-grid">'+result.metrics.map(m=>metricHtml(m,!publicView&&!deep?baseResult.metrics.find(x=>x.label===m.label):null)).join('')+'</div>'+((publicView||deep)?chartHtml(result)+imageHtml(result)+decisionReading(result):serviceComparison(result)+imageHtml(result));
- if(!publicView&&!deep){const host=$('cv-forecast-explorer');if(host)forecastExplorer(host,baseResult,result,L,fmt);const flow=$('cv-flow-board');if(flow){const convert=x=>x.chart.series.map(z=>({label:commercialOption(SERVICE_METRIC_COPY[String(z.label??z.name??'')]?.[lang]||String(z.label??z.name??'')),a:Number(z.a??z.value)}));const a=convert(baseResult),b=convert(result);flow.append(segmentedComparison({a:a.map(x=>x.a),b:b.map(x=>x.a),labels:a.map(x=>x.label),baseline:L('Situación inicial','Situació inicial','Starting position'),proposed:L('Escenario propuesto','Escenari proposat','Proposed scenario'),fmt,L,profile:commercialProfile,mode:'flow'}));}document.querySelector(".se-decisions")?.remove();document.querySelector(".sj-sim")?.insertAdjacentHTML("afterend",serviceActions(result));}
+ if(!publicView&&!deep){const host=$('cv-forecast-explorer');if(host)forecastExplorer(host,baseResult,result,L,fmt,lang);const flow=$('cv-flow-board');if(flow){const convert=x=>x.chart.series.map(z=>({label:localAxisLabel(commercialOption(SERVICE_METRIC_COPY[String(z.label??z.name??'')]?.[lang]||String(z.label??z.name??'')),lang),a:Number(z.a??z.value)}));const a=convert(baseResult),b=convert(result);flow.append(segmentedComparison({a:a.map(x=>x.a),b:b.map(x=>x.a),labels:a.map(x=>x.label),baseline:L('Situación inicial','Situació inicial','Starting position'),proposed:L('Escenario propuesto','Escenari proposat','Proposed scenario'),fmt,L,profile:commercialProfile,mode:'flow'}));}document.querySelector(".se-decisions")?.remove();document.querySelector(".sj-sim")?.insertAdjacentHTML("afterend",serviceActions(result));}
  $('choices').innerHTML=plans.map(optionHtml).join('');
  $('reference').innerHTML='<h2>'+E(txt.base)+'</h2><div class="metric-grid">'+baseResult.metrics.map(m=>metricHtml(m)).join('')+'</div>';
  $('choices').querySelectorAll('[data-option]').forEach(button=>button.onclick=()=>{

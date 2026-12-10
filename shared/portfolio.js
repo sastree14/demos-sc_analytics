@@ -1,3 +1,4 @@
+import {installStudioPresentation} from "./deep-commercial.js";
 import {modules,moduleById,caseById,initial,run,presentation} from "./portfolio-engine.js";
 import {installDecisionExperience} from "./experience.js";
 import {optimizationModule,optimizationCase,initialOptimization,runOptimizationCase} from "./optimization-engine.js";
@@ -10,6 +11,7 @@ const module=isOptimization?optimizationModule:moduleById(document.body.dataset.
 const getCase=id=>isOptimization?optimizationCase(id):caseById(module.id,id);
 const getInitial=id=>isOptimization?initialOptimization(id):initial(module.id,id);
 const runModule=(id,p)=>isOptimization?runOptimizationCase(id,p):run(module.id,id,p);
+let refreshPresentation=()=>{};
 let active=module.cases[0].id,inputs=getInitial(active),snapshot=null,busy=false,reviewed=new Set();
 const experience=installDecisionExperience({
  family:module.id,
@@ -167,7 +169,7 @@ function reportView(out){
 function paint(out){
  snapshot=out;metricCards(out.metrics,"metrics");graphChart(out.chart);chartBars(out.comparison);tableView(out.table);decisionView(out);reportView(out);
  set("active-scenario-label","SYNTHETIC DATA / "+out.case.categoryShort);set("example-method",out.methodology);
- experience.refresh();
+ experience.refresh();refreshPresentation();
 }
 function resetSteps(){
  document.querySelectorAll(".workflow-step").forEach((element,i)=>{element.classList.remove("done","running","warning");element.querySelector("i").textContent=String(i+1).padStart(2,"0")});
@@ -207,4 +209,4 @@ $("download-report").addEventListener("click",experience.downloadFullReport);
 const deepQuery=new URLSearchParams(location.search);const deepCase=deepQuery.get("case");
 paintCases();choose(module.cases.some(c=>c.id===deepCase)?deepCase:active,false);
 if(deepQuery.get("from")==="service-journey"&&deepQuery.get("params")){try{const p=JSON.parse(deepQuery.get("params"));for(const s of getCase(active).inputs){if(s.kind==="range"&&Number.isFinite(p[s.key]))inputs[s.key]=Math.max(s.min,Math.min(s.max,p[s.key]));else if((s.values||[]).some(v=>v[0]===p[s.key]))inputs[s.key]=p[s.key];}paintControls();paint(runModule(active,inputs));}catch{}}
-if(deepQuery.get("from")==="service-journey"){const link=create("a","light-link","← Volver a la experiencia");link.href="../shared/service-experience.html?service="+encodeURIComponent(module.id)+"&case="+encodeURIComponent(active)+"&lang="+encodeURIComponent(deepQuery.get("lang")||"es");link.style.cssText="display:inline-block;margin:12px 0;font-weight:700";document.querySelector(".hero-copy")?.prepend(link);}
+refreshPresentation=installStudioPresentation(module.id,()=>active);

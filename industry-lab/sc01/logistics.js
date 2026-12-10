@@ -341,7 +341,7 @@ mantenimiento:[["delegacion","zona"],["umbral","revision"]],
 simulacion:[["demanda media","demanda"],["variabilidad","volatilidad"],["capacidad nominal","capacidad"],["perdida","ausencias"]],
 anomalias:[["delegacion","zona"],["tolerancia","desviacion"]],
 documentos:[["excepcion","tipo"],["tolerancia","tarifa"]]};
-const viewPrefs={},chatLog=[],snapshots={};let agentOpen=matchMedia("(min-width:1250px)").matches,viewExpanded=false,agentBusy=false,agentApplied=null;
+const viewPrefs={},chatLog=[],snapshots={};let agentOpen=matchMedia("(min-width:1250px)").matches&&new URLSearchParams(location.search).get("view")!=="single",viewExpanded=false,agentBusy=false,agentApplied=null;
 function currentMetrics(){return [...$("results").querySelectorAll(".metric")].map(el=>({name:el.querySelector("small").textContent,value:el.querySelector("strong").textContent}));}
 function setAgentOpen(open){agentOpen=open;document.body.classList.toggle("agent-open",open);$("agent-dock").hidden=!open;$("agent-launch").hidden=open;$("agent-launch").setAttribute("aria-expanded",String(open));if(open)$("assistant-input").focus({preventScroll:true});else $("agent-launch").focus({preventScroll:true});scheduleAgentLayout();}
 function archiveChat(){if(!$("assistant-answer")||!$("assistant-answer").textContent.trim())return;const old=$("assistant-answer").querySelector(".assistant-reply");if(old){chatLog.push({tool:cases.find(c=>c[0]===active)?.[2]||"Logística",text:($("assistant-answer").querySelector(".agent-user")?.textContent||"")+"\n"+old.innerText.slice(0,1800)});if(chatLog.length>20)chatLog.shift();}updateHistory();}

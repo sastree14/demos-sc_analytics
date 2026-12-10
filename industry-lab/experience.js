@@ -1,3 +1,4 @@
+import {polishIndustry} from "../shared/deep-commercial.js";
 import {installIndustryPicker} from "./commercial-navigation.js";
 import {installCaseContext} from "./deep-case-context.js";
 import {modelMechanism,modelLimits} from "./journey-assumptions.js";
@@ -115,6 +116,7 @@ function renderCase(rebuildControls=true){
  const ix=language==="es"?0:language==="ca"?1:2,copy=EXTRA_COPY[problem.model],formula=modelMechanism(problem.model,language,language==="es"?result.formula:"",copy?.method?.[ix]||EXPLANATIONS[problem.model]?.[ix]),limits=modelLimits(problem.model,language,result.limitations,copy?.limits?.[ix]||CONSTRAINTS[problem.model]?.[ix]);installCaseContext($("input-grid"),{title:word("Entiende el escenario","Entén l’escenari","Understand the scenario"),story:caseEconomics(problem.model,language)||description,formula,limits,inputs:MODELS[problem.model].inputs.map(d=>({label:tr(d.label),value:format(lastValues[d.key],d.unit)})),lang:language});
  $("unsaved").hidden=true;
  if(executive)executive.update();
+ polishIndustry(language,sectorName());
  const contact=new URL("https://www.sc-analytics.io/contact");
  contact.searchParams.set("intent","problem");
  contact.searchParams.set("sector",sector.code);

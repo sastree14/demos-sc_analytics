@@ -107,7 +107,7 @@ export const finalPresentationCSS = `
 .cv-start-final .cv-start-head>p{font:400 15px/1.5 system-ui,sans-serif;color:#50666e;border-left:1px solid #ccdce1;padding-left:16px;margin:0}
 .cv-start-final .cv-start-grid{grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:16px}
 .cv-start-final .cv-start-grid>div{display:flex;align-items:center;gap:15px;position:relative;overflow:hidden;padding:22px;border-radius:12px;border:1px solid #c4dfe5;background:linear-gradient(125deg,#f3fafb,#e5f2f5);min-height:108px;box-sizing:border-box}
-.cv-start-final .cv-start-grid>div::after{content:"";position:absolute;inset:auto -35px -64px auto;width:210px;height:118px;transform:rotate(-26deg);border-radius:50%;background:#c9e6ea45;pointer-events:none}
+.cv-start-final .cv-start-grid>div{background:radial-gradient(ellipse at 115% 150%,#c9e6ea80 0 42%,transparent 43%),linear-gradient(125deg,#f3fafb,#e5f2f5)}
 .cv-start-final .cv-kpi-icon{width:48px;height:48px;display:grid;place-items:center;flex:0 0 auto;background:#d9eef0;border-radius:11px;color:#205963;position:relative;z-index:1}
 .cv-start-final .cv-kpi-icon svg{width:26px;height:26px;display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .cv-start-final .cv-start-head .cv-kpi-icon{width:42px;height:42px}

@@ -204,3 +204,14 @@ body[data-deep-commercial] .dc-final-button{background:#e4f1eb;color:#174451;bor
 body[data-deep-commercial] .dc-final-secondary{color:white;border:1px solid #a9bdc8;background:transparent}
 body[data-deep-commercial] :is(#sx-launch,.sc-guide-trigger,.agent-launch,#agent-launch){border-radius:10px!important;box-shadow:0 5px 20px #17344225;min-height:46px}
 @media(max-width:650px){body[data-deep-commercial] .dc-journey-actions{gap:8px}body[data-deep-commercial] :is(.dc-primary-action,.dc-secondary-action){flex:1 1 135px}body[data-deep-commercial] .metric:has(.dc-metric-icon){grid-template-columns:36px minmax(0,1fr);padding:12px!important;gap:5px 9px}.dc-metric-icon{width:36px;height:36px}.dc-metric-icon svg{width:22px;height:22px}body[data-deep-commercial] .dc-contact-end{margin-top:26px}}
+
+body[data-deep-commercial] .dc-assistant-size{background:#ffffff16!important;border:1px solid #b5cdd1!important;color:#fff!important;padding:7px 10px!important;border-radius:6px;min-height:32px;font:600 12px/1.3 var(--dc-font);cursor:pointer;flex:none}
+body[data-deep-commercial] :is(#sx-agent,#agent-dock,.sc-guide).dc-assistant-expanded{position:fixed!important;z-index:70!important;top:clamp(12px,8vh,80px)!important;bottom:18px!important;right:clamp(12px,3vw,40px)!important;left:auto!important;width:min(650px,calc(100vw - 24px))!important;height:auto!important;max-height:85dvh!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;box-shadow:0 12px 50px #17344240}
+body[data-deep-commercial] .dc-assistant-expanded[hidden]{display:none!important}
+body[data-deep-commercial] :is(.sx-agent-body,.agent-body,.sc-guide-log){min-height:0;overflow:auto}
+body[data-deep-commercial] .dc-assistant-expanded :is(.sx-agent-body,.agent-body,.sc-guide-log){display:block!important;flex:1;overflow:auto}
+body[data-deep-commercial] .dc-assistant-expanded form{flex:none}
+body[data-deep-commercial] .guide-pane.dc-assistant-expanded{grid-column:1/-1;width:100%;max-width:none;min-height:420px}
+body[data-deep-commercial] .guide-pane .dc-assistant-size{background:white!important;color:#205655!important;border-color:#bdd2d2!important}
+body[data-deep-commercial] .action-icon{display:none!important}
+@media(max-width:600px){body[data-deep-commercial] :is(#sx-agent,#agent-dock,.sc-guide).dc-assistant-expanded{top:12px!important;right:12px!important;bottom:12px!important;max-height:none!important}}

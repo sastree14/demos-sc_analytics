@@ -40,7 +40,8 @@ body[data-deep-commercial] :is(.button-primary,.button-outline,.btn,.dark-button
 body[data-deep-commercial] :is(.figure,.chart-panel,.forecast-scroll,.series-scroll,.mapframe,.route-studio svg){border-radius:10px;overflow:auto;background:white}
 body[data-deep-commercial] :is(.figure,.chart-panel,.forecast-scroll,.series-scroll){border:1px solid #dbe5e5;padding:12px;min-width:0}
 body[data-deep-commercial] :is(.figure,.chart-panel,.forecast-scroll,.series-scroll,.route-studio) svg{max-width:100%;font-family:var(--dc-font)}
-body[data-deep-commercial] :is(.figure,.chart-panel,.forecast-scroll,.series-scroll) svg text{font-family:var(--dc-font);fill:#405b62}
+body[data-deep-commercial] :is(.figure,.chart-panel,.forecast-scroll,.series-scroll) svg text{font-family:var(--dc-font)}
+body[data-deep-commercial] :is(.figure,.chart-panel,.forecast-scroll,.series-scroll) svg text:not([fill]):not([style]){fill:#405b62}
 body[data-deep-commercial] :is(.legend,#legend,.forecast-legend,.chart-legend){display:flex;flex-wrap:wrap;gap:10px 16px;font-size:13px;line-height:1.5;color:#425d68;margin-block:12px}
 body[data-deep-commercial] :is(.deep-case-context,.sc-toolbar){background:#f0f5f4!important;border:1px solid #cbdcda!important;border-radius:14px!important;padding:clamp(18px,2.5vw,30px)!important;margin:24px 0!important}
 body[data-deep-commercial] .deep-context-facts{gap:12px;margin:18px 0}.deep-context-facts>div{padding:14px!important;border:1px solid #c7dce0!important;border-radius:8px!important;background:white}
@@ -70,3 +71,22 @@ body[data-deep-commercial] [data-dc-anchor]{scroll-margin-top:125px}
 @media(max-width:850px){body[data-deep-commercial] .dc-header{position:relative;gap:12px}.dc-brand img{width:68px;height:42px}.dc-brand strong{font-size:19px}body[data-deep-commercial] .dc-nav{justify-content:flex-start;width:100%}body[data-deep-commercial] .dc-nav a,body[data-deep-commercial] .dc-nav button{padding:8px 11px!important;font-size:12px!important}.dc-subnav{gap:6px;margin-block:12px 20px}body[data-deep-commercial][data-deep-engine=studio] .hero{grid-template-columns:1fr}body[data-deep-commercial][data-deep-engine=studio] .workbench{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){body[data-deep-commercial] :is(.controls-panel,.output-panel,.comparison,.plan-board,.route-studio,.work,.try-guide,.panel,.sc-toolbar,.sc-decision){padding:15px;margin-bottom:18px}.dc-section-icon{width:34px;height:34px;margin-right:8px}.dc-brand small{max-width:230px}.dc-subnav a{padding:9px 10px;font-size:12px}.deep-context-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media print{body[data-deep-commercial] .dc-header,body[data-deep-commercial] .dc-subnav{display:none!important}}
+
+.dc-studio-context{margin:28px 0 36px;padding:clamp(18px,3vw,30px);border:1px solid #d5e0df;background:#faf9f7;border-radius:14px;min-width:0}
+.dc-studio-context>h2{display:flex;align-items:center;margin:0 0 24px;font:600 clamp(25px,3vw,34px)/1.25 var(--dc-display)}
+.dc-context-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:18px}
+.dc-context-pair>article{background:#fcf1ef;border:1px solid #e6c6bf;border-radius:12px;padding:22px;min-width:0;color:#7e3e39}
+.dc-context-pair>article.solution{background:#edf5eb;border-color:#c8dfc7;color:#337147}
+.dc-context-pair h3{display:flex;align-items:center;font:600 24px/1.2 var(--dc-display);margin:0 0 13px}.dc-context-pair p{font-size:15px;line-height:1.6;color:#304c56;margin:0}
+.dc-context-pair .problem .dc-section-icon{background:#f6ddd7;color:#a44940}.dc-context-pair .solution .dc-section-icon{background:#dcebd8;color:#337147}
+.dc-model-explanation{border-left:3px solid #83a79e;padding:12px 16px;margin:22px 0;background:#f0f5f4;color:#405b62;font-size:15px;line-height:1.6}
+.dc-studio-context .cv-start-final{max-width:none;margin-top:24px}
+body[data-deep-commercial] .kpi-grid{grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr))}
+body[data-deep-commercial] .mini-fill:not(.negative){background:var(--dc-chart0,#286b68)}
+body[data-deep-commercial] .cv-time{margin-top:16px}
+body[data-deep-commercial] .dc-subnav+.steps{margin-top:12px}
+body[data-deep-commercial] .chart{border:1px solid #dbe5e5;border-radius:10px;padding:16px}
+body[data-deep-commercial] .sc-toolbar-actions{gap:9px}
+body[data-deep-commercial] .dc-route-map text.cv-stop-label{font:700 19px/1 system-ui,sans-serif}
+body[data-deep-commercial] .route-studio svg.dc-route-map text.cv-stop-label{font-size:19px!important;stroke:none!important}
+@media(max-width:750px){.dc-context-pair{grid-template-columns:1fr}.dc-studio-context{margin:20px 0;padding:16px}.dc-context-pair>article{padding:17px}}

@@ -1,3 +1,4 @@
+import {COMMERCIAL_CASE_ACTIONS} from "./commercial-case-actions.js";
 import {INDUSTRY_ACTION_COPY,LOGISTICS_ACTION_COPY} from "./editorial-actions-i18n.js";
 import {mountEditorial} from "./editorial-journey.js";
 import {preferredLanguage,choosePageLanguage,rememberLanguage} from "./language.js";
@@ -188,6 +189,7 @@ if(level==="2"&&p.model!=="journeyLog0"&&/\/industry-lab\/sc\d{2}\/try\/?(?:inde
  const inputAction=(d,i)=>L("Evalúa cómo ajustar ","Avalua com ajustar ","Evaluate how to adjust ")+fieldNames[i]+L(" sin comprometer el objetivo de "," sense comprometre l’objectiu de "," without compromising the objective of ")+subject.toLowerCase()+".";
  const advice=rows=>{
   let candidates=logActions|| (tailored?tailored.slice(2):coreActions.length?coreActions:inputs.slice(0,2).map(inputAction));
+  const specific=COMMERCIAL_CASE_ACTIONS[p.id]?.[lang];if(specific)candidates=[specific,...candidates.slice(1)];
   if(!candidates.length)candidates=[genericAdvice[strategy]||L("Evalúa las restricciones antes de aplicar la alternativa.","Avalua les restriccions abans d’aplicar l’alternativa.","Assess constraints before applying the alternative.")];
   // The catalogue actions are candidates, not an automatic instruction to change a setting.
   if(!tailored&&!logActions&&coreActions.length&&rows.some(x=>x.tone==="bad")){

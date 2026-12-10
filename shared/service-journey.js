@@ -1,3 +1,4 @@
+import {SERVICE_NARRATIVE} from "./service-commercial-narrative.js";
 import {SERVICE_ACTION_COPY,SERVICE_CONTROL_COPY} from "./service-editorial-copy.js";
 import {preferredLanguage,choosePageLanguage,rememberLanguage} from "../industry-lab/language.js";
 import {installCommercialNav,installChallengeFinder,openContact,installIndustryPicker,publishedIndustries} from "../industry-lab/commercial-navigation.js";
@@ -235,10 +236,12 @@ function serviceEditorial(){
  const head=document.querySelector(".case-head"),sim=document.querySelector(".sj-sim");if(!head||!sim)return;
  document.body.dataset.serviceEditorial="true";
  const area=document.createElement("section");area.className="se-context";
- const context=selected.why===selected.hook?L("El reto consiste en "+title(selected).toLowerCase()+". El ejemplo permite valorar una decisión antes de aplicarla.","El repte consisteix en "+title(selected).toLowerCase()+".","The challenge is to "+title(selected).toLowerCase()+"."):localizedCase(selected);
- const problem=lang==="es"?selected.hook:title(selected);
- const solution=serviceEditorialAction();
- area.innerHTML='<h2>'+E(L("Contexto","Context","Context"))+'</h2><ul><li>'+E(context)+'</li><li>'+E(L("Compara la situación de partida con una hipótesis antes de comprometer recursos.","Compara la situació de partida amb una hipòtesi abans de comprometre recursos.","Compare the starting situation against a hypothesis before committing resources."))+'</li></ul><h2>'+E(L("¿Qué decisión puedes mejorar?","Quina decisió pots millorar?","Which decision can you improve?"))+'</h2><div class="se-pair"><article><div class="se-icon"><svg viewBox="0 0 24 24"><path d="M12 3 2 21h20Z"/><path d="M12 9v5m0 3v.5"/></svg></div><div><h3>'+E(L("Problema","Problema","Problem"))+'</h3><p>'+E(problem)+'</p></div></article><article><div class="se-icon"><svg viewBox="0 0 24 24"><path d="M3 3v18h18M7 17v-5h3v5m3 0V8h3v9m3 0V5h2v12"/></svg></div><div><h3>'+E(L("Solución","Solució","Solution"))+'</h3><p>'+E(solution)+'</p></div></article></div><div class="se-model"><h2>'+E(L("Modelización de escenarios","Modelització d’escenaris","Scenario modelling"))+'</h2><ul>'+visible.map(c=>'<li>'+E(ctlLabel(c))+'</li>').join("")+'</ul></div>';
+ const narrative=SERVICE_NARRATIVE[selected.id]?.[lang];
+ const context=narrative?.[0]||localizedCase(selected);
+ const problem=lang==="es"?selected.hook:title(selected)+" — "+L("decisión a resolver","decisió a resoldre","decision to resolve");
+ const solution=narrative?.[1]||serviceEditorialAction();
+ const headCopy=head.querySelector("p:not(.kicker)");if(headCopy)headCopy.textContent=L("Explora el impacto de una decisión con datos simulados y supuestos modificables.","Explora l’impacte d’una decisió amb dades simulades i supòsits modificables.","Explore decision impact with simulated data and adjustable assumptions.");
+ area.innerHTML='<h2>'+E(L("Contexto","Context","Context"))+'</h2><ul><li>'+E(context)+'</li><li>'+E(serviceEditorialAction())+'</li></ul><h2>'+E(L("¿Qué decisión puedes mejorar?","Quina decisió pots millorar?","Which decision can you improve?"))+'</h2><div class="se-pair"><article><div class="se-icon"><svg viewBox="0 0 24 24"><path d="M12 3 2 21h20Z"/><path d="M12 9v5m0 3v.5"/></svg></div><div><h3>'+E(L("Problema","Problema","Problem"))+'</h3><p>'+E(problem)+'</p></div></article><article><div class="se-icon"><svg viewBox="0 0 24 24"><path d="M3 3v18h18M7 17v-5h3v5m3 0V8h3v9m3 0V5h2v12"/></svg></div><div><h3>'+E(L("Solución","Solució","Solution"))+'</h3><p>'+E(solution)+'</p></div></article></div><div class="se-model"><h2>'+E(L("Modelización de escenarios","Modelització d’escenaris","Scenario modelling"))+'</h2><ul>'+visible.map(c=>'<li>'+E(ctlLabel(c))+'</li>').join("")+'</ul></div>';
  head.after(area);
  const st=document.createElement("style");st.textContent=SERVICE_EDITORIAL_CSS+SERVICE_COMMERCIAL_CSS;document.head.append(st);
 }

@@ -703,6 +703,7 @@ function configure(){
  dialog.addEventListener("close",()=>{try{sessionStorage.setItem("scIndustryTourSeen","yes");}catch(_){}});
  if(enhanced)executive=installExecutive({get:()=>({sector,problem,values,lastValues,result,language,snapshots}),MODELS,calculate,defaultInputs,metricLabel,format,tr,word,caseName,sectorName,labelFor,seriesName,chooseProblem,buildNav,renderInputs,execute,renderChart,apply:(next)=>{values={...next};renderInputs();execute();},palette});
  language=preferredLanguage(language);
+ if(query.get('view')==='single'&&['es','ca','en'].includes(query.get('lang')))rememberLanguage(language);
  applyLanguage(language);
  chooseLanguage(language,applyLanguage);
 }

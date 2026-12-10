@@ -1,3 +1,4 @@
+import {industryProfile,paletteFor,localAxisLabel} from "../shared/commercial-visuals.js";
 import {polishIndustry} from "../shared/deep-commercial.js";
 import {installIndustryPicker} from "./commercial-navigation.js";
 import {installCaseContext} from "./deep-case-context.js";
@@ -557,6 +558,7 @@ function renderForecastFan(v){
 }
 
 function renderChart(visual){
+ const [a,b]=paletteFor(industryProfile(problem.model,problem.id));palette.splice(0,4,a,b,"#819aa7","#8d83ae");
  if(visual.fan){renderForecastFan(visual);return;}
  if(visual.plan){allocationPlot($("chart"),$("legend"),visual.plan,language);return;}
  if(renderSpecialChart(visual))return;

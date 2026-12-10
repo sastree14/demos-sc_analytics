@@ -187,7 +187,7 @@ function chartHtml(r){
 }
 function imageHtml(r){if(!Array.isArray(r.imageSamples))return '';return '<div class="vision-samples"><h3>'+E(L('Imágenes analizadas','Imatges analitzades','Analysed images'))+'</h3><div class="vision-grid">'+r.imageSamples.map(s=>'<figure><svg viewBox="0 0 8 8" role="img" aria-label="'+E(s.actual)+'" shape-rendering="crispEdges">'+s.pixels.map((v,i)=>'<rect x="'+(i%8)+'" y="'+Math.floor(i/8)+'" width="1" height="1" fill="'+(v?'#20354c':'#f1f5f8')+'"/>').join('')+'</svg><figcaption>'+E(L('Predicción: ','Predicció: ','Prediction: ')+s.prediction)+'<small>'+E(L('Real: ','Real: ','Actual: ')+s.actual)+' · '+E(s.review?L('Revisar','Revisar','Review'):s.correct?L('Correcta','Correcta','Correct'):L('Error','Error','Error'))+'</small></figcaption></figure>').join('')+'</div></div>';}
 function modelSummary(r){if(lang!=='es'||extraIds.has(selected.id))return r.decision?.summary||'';if(r.kind==='classification')return 'Riesgo estimado: '+fmt(r.probability*100)+' %. Umbral: '+fmt(r.threshold*100)+' %. '+(r.probability>=r.threshold?'El caso supera el umbral y conviene priorizar su revisión.':'El caso no supera el umbral: mantener controles habituales.')+' La predicción no garantiza el resultado.';if(r.kind==='forecast'){const avg=r.future.reduce((s,v)=>s+v.value,0)/r.future.length;return 'Previsión mensual media: '+fmt(avg)+' '+r.case.unit+'. Capacidad declarada: '+fmt(r.params.capacity)+'. '+(avg>r.params.capacity?'La previsión supera la capacidad: compara refuerzo, reposición o cambios de plazo.':'La previsión está dentro de la capacidad; prepara una respuesta para el rango superior.');}if(r.kind==='regression')return 'Coste estimado: '+r.metrics[0].value+'. Rango orientativo: '+r.metrics[1].value+'. Utiliza el intervalo para valorar presupuesto, margen y riesgos antes de comprometer un precio.';if(r.kind==='anomaly')return 'El modelo ha identificado '+r.metrics[0].value+' señales. Revisa las alertas con el equipo y ajusta la sensibilidad según la tasa de eventos omitidos y falsas alarmas.';return selected.act+' Resultado calculado: '+r.metrics.slice(0,2).map(m=>metricName(m)+': '+m.value).join(' · ')+'. Compara las alternativas antes de actuar.';}
-function metricHtml(m){return '<article class="metric"><h3>'+E(metricName(m))+'</h3><strong>'+E(m.value)+'</strong><small>'+E(metricMeaning(m))+'</small></article>';}
+function metricHtml(m,reference=null){return '<article class="metric"><h3>'+E(metricName(m))+'</h3><strong>'+E(m.value)+'</strong>'+(reference?'<span class="se-reference">'+E(L('Situación inicial','Situació inicial','Starting position')+': '+reference.value)+'</span>':'')+'<small>'+E(metricMeaning(m))+'</small></article>';}
 function optionHtml(plan,i){
  const c=visible.find(x=>x.kind==='range')||visible[0],active=i===activePlan;
  const [first,second]=plan.result.metrics,letter='ABC'[i];
@@ -248,16 +248,21 @@ function serviceComparison(r){
  let chart="";
  if(a.kind==="forecast"&&b.kind==="forecast"){
   const points=x=>(x.future||x.chart?.future||[]).map((v,i)=>({x:i+1,y:v.value}));
-  chart=lineChart([{label:baseline,points:points(a)},{label:proposed,points:points(b)}]);
- }else if(a.kind==="regression"&&b.kind==="regression"&&Array.isArray(a.chart?.points)&&Array.isArray(b.chart?.points)){
-  const points=x=>x.chart.points.map(v=>({x:v.x,y:v.predicted}));
-  chart=lineChart([{label:baseline,points:points(a)},{label:proposed,points:points(b)}],true);
-  chart+='<p class="muted">'+E(L("Cada punto compara costes estimados según el volumen. Las observaciones originales se conservan en el modelo; estas series muestran las predicciones de cada escenario.","Cada punt mostra costos estimats segons el volum.","Each point shows estimated costs by volume; these series represent each scenario's predictions."))+'</p>';
- }else if(a.kind==="classification"&&b.kind==="classification"&&Array.isArray(a.rows)&&Array.isArray(b.rows)){
-  const counts=x=>Array.from({length:5},(_,i)=>({label:i*20+"–"+(i+1)*20+" %",a:x.rows.filter(v=>Math.min(4,Math.floor(v.prob*5))===i).length}));
-  chart=servicePairedBars(counts(a),counts(b));
+  const horizon=Math.max(a.future.length,b.future.length);
+  chart='<p class="se-chart-reading">'+E(L("Compara la previsión por periodo y su incertidumbre con la capacidad disponible.","Compara la previsió per període i la seva incertesa amb la capacitat disponible.","Compare the forecast by period and its uncertainty against available capacity."))+'</p>'+lineChart([{label:baseline,points:points(a)},{label:proposed,points:points(b)},{label:L("Capacidad propuesta","Capacitat proposada","Proposed capacity"),points:Number.isFinite(+b.params?.capacity)?Array.from({length:horizon},(_,i)=>({x:i+1,y:+b.params.capacity})):[]}]);
+  const bands=[a,b].map(x=>({label:x===a?baseline:proposed,low:x.future.reduce((n,v)=>n+v.low,0),high:x.future.reduce((n,v)=>n+v.high,0),center:x.future.reduce((n,v)=>n+v.value,0),months:x.future.length}));
+  chart+='<div class="se-band-list">'+bands.map(x=>'<div><strong>'+E(x.label)+'</strong><span>'+E(L("Promedio mensual orientativo","Mitjana mensual orientativa","Indicative monthly average"))+'</span><b>'+E(fmt(x.center/x.months))+'</b><small>'+E(fmt(x.low/x.months)+" – "+fmt(x.high/x.months)+" "+(b.case?.unit||""))+'</small></div>').join("")+'</div>';
+ }else if(a.kind==="regression"&&b.kind==="regression"){
+  const values=x=>[{label:L("Estimación central","Estimació central","Central estimate"),a:x.estimate},{label:L("Límite inferior","Límit inferior","Lower estimate"),a:x.low},{label:L("Límite superior","Límit superior","Upper estimate"),a:x.high},{label:L("Referencia de precio","Referència de preu","Quoting reference"),a:x.quote}].filter(v=>Number.isFinite(v.a));
+  chart='<p class="se-chart-reading">'+E(L("Compara el coste y el intervalo estimado del pedido seleccionado. La referencia de precio depende del margen supuesto.","Compara el cost i l’interval estimat de la comanda seleccionada. La referència de preu depèn del marge suposat.","Compare the cost and estimated interval for the selected job. The quoting reference depends on the assumed margin."))+'</p>'+servicePairedBars(values(a),values(b)," €");
+  if(b.chart?.points?.length)chart+='<details class="se-validation"><summary>'+E(L("Ver validación con pedidos de prueba","Veure validació amb comandes de prova","See validation on held-out jobs"))+'</summary>'+chartHtml(b)+'</details>';
+ }else if(a.kind==="classification"&&b.kind==="classification"&&a.cm&&b.cm){
+  const values=x=>[{label:L("Alertas correctas","Alertes correctes","Correct alerts"),a:x.cm.tp},{label:L("Falsas alarmas","Falses alarmes","False alarms"),a:x.cm.fp},{label:L("Eventos omitidos","Esdeveniments omesos","Missed events"),a:x.cm.fn},{label:L("Casos descartados correctamente","Casos descartats correctament","Correctly cleared cases"),a:x.cm.tn}];
+  chart='<p class="se-chart-reading">'+E(L("Ajustar el umbral cambia los casos enviados a revisión, no las probabilidades del modelo. Compara los aciertos y errores.","Ajustar el llindar canvia els casos enviats a revisió, no les probabilitats del model. Compara encerts i errors.","Changing the threshold changes review decisions, not model probabilities. Compare hits and errors."))+'</p>'+servicePairedBars(values(a),values(b));
+  chart+='<div class="se-band-list">'+[a,b].map(x=>'<div><strong>'+E(x===a?baseline:proposed)+'</strong><span>'+E(L("Riesgo del caso / umbral","Risc del cas / llindar","Case risk / threshold"))+'</span><b>'+E(fmt(x.probability*100)+" % / "+fmt(x.threshold*100)+" %")+'</b><small>'+E(x.probability>=x.threshold?L("Priorizar revisión humana","Prioritzar revisió humana","Prioritise human review"):L("Seguimiento habitual","Seguiment habitual","Routine monitoring"))+'</small></div>').join("")+'</div>';
  }else if(a.kind==="anomaly"&&b.kind==="anomaly"&&Array.isArray(a.series)&&Array.isArray(b.series)){
-  chart=lineChart([{label:baseline,points:a.series.map((v,i)=>({x:i+1,y:v.flagged?1:0}))},{label:proposed,points:b.series.map((v,i)=>({x:i+1,y:v.flagged?1:0}))}]);
+  const counts=x=>[{label:L("Alertas correctas","Alertes correctes","Correct alerts"),a:x.series.filter(v=>v.flagged&&v.realAnomaly).length},{label:L("Falsas alarmas","Falses alarmes","False alarms"),a:x.series.filter(v=>v.flagged&&!v.realAnomaly).length},{label:L("Eventos omitidos","Esdeveniments omesos","Missed events"),a:x.series.filter(v=>!v.flagged&&v.realAnomaly).length}];
+  chart='<p class="se-chart-reading">'+E(L("Compara los errores de detección y la evolución de la señal. Más alertas no implican necesariamente mejor control.","Compara els errors de detecció i l’evolució del senyal. Més alertes no impliquen necessàriament millor control.","Compare detection errors and the signal over time. More alerts do not necessarily mean better control."))+'</p>'+servicePairedBars(counts(a),counts(b))+lineChart([{label:baseline,points:a.series.map((v,i)=>({x:i+1,y:v.value}))},{label:proposed,points:b.series.map((v,i)=>({x:i+1,y:v.value}))}]);
  }else if(a.chart?.kind==="scatter"&&b.chart?.kind==="scatter"){
   chart=lineChart([{label:baseline,points:a.chart.points||[]},{label:proposed,points:b.chart.points||[]}],true);
  }else if(Array.isArray(a.chart?.series)&&Array.isArray(b.chart?.series)){
@@ -273,9 +278,9 @@ function serviceComparison(r){
  return '<section class="se-compare"><h3>'+E(L("Comparación de escenarios","Comparació d’escenaris","Scenario comparison"))+'</h3>'+legend+chart+'</section>';
 }
 
-function servicePairedBars(a,b){
+function servicePairedBars(a,b,suffix=""){
  const vals=a.concat(b).map(x=>x.a),lo=Math.min(0,...vals),hi=Math.max(0,...vals),scale=hi-lo||1,z=100*(-lo)/scale;
- return '<div class="se-paired-bars">'+a.map((x,i)=>'<div class="se-paired-row"><strong>'+E(x.label)+'</strong>'+[x,b[i]].map((v,j)=>'<div class="se-paired"><span>'+E(j?L("Propuesto","Proposat","Proposed"):L("Actual","Actual","Baseline"))+'</span><div class="se-bar-track" style="position:relative"><i style="position:absolute;left:'+Math.min(z,100*(v.a-lo)/scale)+'%;width:'+100*Math.abs(v.a)/scale+'%;background:'+(j?"#83a971":"#205655")+'"></i></div><b>'+E(fmt(v.a))+'</b></div>').join("")+'</div>').join("")+'</div>';
+ return '<div class="se-paired-bars">'+a.map((x,i)=>'<div class="se-paired-row"><strong>'+E(x.label)+'</strong>'+[x,b[i]].map((v,j)=>'<div class="se-paired"><span>'+E(j?L("Propuesto","Proposat","Proposed"):L("Actual","Actual","Baseline"))+'</span><div class="se-bar-track" style="position:relative"><i style="position:absolute;left:'+Math.min(z,100*(v.a-lo)/scale)+'%;width:'+100*Math.abs(v.a)/scale+'%;background:'+(j?"#83a971":"#205655")+'"></i></div><b>'+E(fmt(v.a)+suffix)+'</b></div>').join("")+'</div>').join("")+'</div>';
 }
 function servicePairedDonuts(a,b,baseline,proposed){
  const colors=["#205655","#a3bf8e","#c98473"],render=(data,name)=>{const total=data.reduce((n,x)=>n+x.a,0);let angle=-Math.PI/2,p="";
@@ -298,10 +303,10 @@ function serviceActions(r){
 }
 
 function renderOutput(){
- $('output').innerHTML='<p class="kicker">'+E(L('MÉTRICAS DE DECISIÓN','MÈTRIQUES DE DECISIÓ','DECISION METRICS'))+'</p><h2>'+E(txt.results)+'</h2><div class="metric-grid">'+result.metrics.map(metricHtml).join('')+'</div>'+((publicView||deep)?chartHtml(result)+imageHtml(result)+decisionReading(result):serviceComparison(result)+imageHtml(result));
+ $('output').innerHTML='<p class="kicker">'+E(L('MÉTRICAS DE DECISIÓN','MÈTRIQUES DE DECISIÓ','DECISION METRICS'))+'</p><h2>'+E(txt.results)+'</h2><div class="metric-grid">'+result.metrics.map(m=>metricHtml(m,!publicView&&!deep?baseResult.metrics.find(x=>x.label===m.label):null)).join('')+'</div>'+((publicView||deep)?chartHtml(result)+imageHtml(result)+decisionReading(result):serviceComparison(result)+imageHtml(result));
  if(!publicView&&!deep){document.querySelector(".se-decisions")?.remove();document.querySelector(".sj-sim")?.insertAdjacentHTML("afterend",serviceActions(result));}
  $('choices').innerHTML=plans.map(optionHtml).join('');
- $('reference').innerHTML='<h2>'+E(txt.base)+'</h2><div class="metric-grid">'+baseResult.metrics.map(metricHtml).join('')+'</div>';
+ $('reference').innerHTML='<h2>'+E(txt.base)+'</h2><div class="metric-grid">'+baseResult.metrics.map(m=>metricHtml(m)).join('')+'</div>';
  $('choices').querySelectorAll('[data-option]').forEach(button=>button.onclick=()=>{
    calculate(Number(button.dataset.option));
    $('status').textContent=L('Opción aplicada','Opció aplicada','Option applied')+' '+['A','B','C'][activePlan];

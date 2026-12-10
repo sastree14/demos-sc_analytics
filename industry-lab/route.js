@@ -1,3 +1,4 @@
+import {routeMapMarkup} from "../shared/commercial-visuals.js";
 // Exhaustive search over six stops. The objective is maximum stops, then minimum km.
 const stops=[[12,49],[23,19],[40,12],[55,34],[70,14],[82,42],[53,62]];
 const boxes=[0,3,2,4,2,3,2];
@@ -25,8 +26,7 @@ export function routeStudio(host,lang){
  });
  const paint=(r,base,index,cap)=>{
   const svg=host.querySelector('svg'),line=[...r.path,0].map(i=>stops[i].join(',')).join(' ');
-  svg.innerHTML='<defs><pattern id="street-grid" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M 8 0 L 0 0 0 8" fill="none" stroke="#dbe9ed" stroke-width=".45"/></pattern></defs><rect width="100" height="76" fill="url(#street-grid)"/><polyline points="'+line+'" fill="none" stroke="'+['#157595','#7956ab','#b25d26'][index]+'" stroke-width="1.25"/>';
-  stops.forEach(([x,y],i)=>{svg.innerHTML+='<circle cx="'+x+'" cy="'+y+'" r="3.4" fill="'+(r.path.includes(i)?'#145870':'#829397')+'"/><text x="'+x+'" y="'+(y+1.2)+'" text-anchor="middle" font-size="3.7" fill="white">'+(i||'D')+'</text>';});
+  const map=routeMapMarkup(stops,r.path,['#176978','#7956ab','#b86424'][index],t('Mapa esquemático','Mapa esquemàtic','Schematic map'));svg.setAttribute('viewBox','0 0 640 380');svg.innerHTML=map.slice(map.indexOf('>')+1,map.lastIndexOf('</svg>'));svg.classList.add('dc-route-map');
   const sequence=[...r.path,0].map(i=>i||'D').join(' → ');
   host.querySelector('.route-result').textContent=sequence+' · '+(r.path.length-1)+'/6 '+t('paradas','parades','stops')+' · '+r.km.toFixed(1)+' km · '+Math.ceil(r.minutes)+' min · '+r.load+' '+t('cajas','caixes','boxes');
   const unserved=stops.map((_,i)=>i).filter(i=>i&&!r.path.includes(i));

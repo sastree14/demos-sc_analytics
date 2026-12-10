@@ -139,3 +139,18 @@ body[data-deep-commercial] .dc-subnav a{min-height:44px;background:white}
 body[data-deep-commercial] .dc-subnav a:hover{border-color:#8bb4ac;background:#edf5f2}
 @media(max-width:600px){body[data-deep-commercial] .deep-context-facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}body[data-deep-commercial] .deep-context-facts>div{padding:10px!important}body[data-deep-commercial] .controls-grid{grid-template-columns:minmax(0,1fr)}body[data-deep-commercial] .dc-context-pair>article{height:auto}body[data-deep-commercial] .dc-subnav{padding:9px}}
 @media(max-width:360px){body[data-deep-commercial] .deep-context-facts{grid-template-columns:minmax(0,1fr)}}
+
+/* Legacy logistics styles assigned dark text to the first nav action.
+   Keep the same contrast and appearance on every advanced header. */
+body[data-deep-commercial] header.dc-header nav.dc-nav>a.demo-nav-button,
+body[data-deep-commercial] header.dc-header nav.dc-nav>button{
+ color:#fff!important;background:transparent!important;border:1px solid #a9bdc8!important;min-height:44px!important;box-shadow:none!important;
+}
+body[data-deep-commercial] header.dc-header nav.dc-nav>a.demo-nav-button:hover,
+body[data-deep-commercial] header.dc-header nav.dc-nav>button:hover{
+ color:#fff!important;background:#ffffff18!important;border-color:#a9bdc8!important;
+}
+body[data-deep-commercial] header.dc-header nav.dc-nav .dc-lang a[aria-current],
+body[data-deep-commercial] header.dc-header nav.dc-nav .demo-lang-group a[aria-current]{
+ color:#173b49!important;background:#e4f1eb!important;
+}

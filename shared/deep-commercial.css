@@ -120,3 +120,22 @@ body[data-deep-commercial] .metric-grid,body[data-deep-commercial] .kpi-grid{ali
 body[data-deep-commercial] .sc-toolbar-actions button{white-space:normal}
 @media(max-width:600px){body[data-deep-commercial] .dc-brand-fallback{width:42px;height:42px;font-size:19px}body[data-deep-commercial] .dc-nav{gap:6px}body[data-deep-commercial] .dc-subnav{gap:6px}}
 @media(prefers-reduced-motion:reduce){html:has(body[data-deep-commercial]){scroll-behavior:auto}body[data-deep-commercial] :is(.dc-nav a,.dc-subnav a,.dc-context-pair article){transition:none!important}}
+
+/* Prevent clipping of long localized assumptions and keep dense workbenches readable. */
+body[data-deep-commercial] .deep-context-facts{grid-template-columns:repeat(auto-fit,minmax(min(158px,100%),1fr));align-items:stretch}
+body[data-deep-commercial] .deep-context-facts>div{min-width:0;white-space:normal;overflow-wrap:anywhere;box-sizing:border-box}
+body[data-deep-commercial] .deep-context-facts>div :is(span,strong){display:block;min-width:0;max-width:100%;white-space:normal!important;overflow-wrap:anywhere;word-break:normal;line-height:1.45}
+body[data-deep-commercial] .deep-context-facts>div strong{font:650 16px/1.45 var(--dc-font);margin-top:7px}
+body[data-deep-commercial] .controls-grid{grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr))}
+body[data-deep-commercial] .control-top{flex-wrap:wrap;gap:6px 12px}
+body[data-deep-commercial] .control-top>label{flex:1 1 130px;min-width:0;overflow-wrap:anywhere}
+body[data-deep-commercial] .value-box{max-width:100%;min-width:0;flex-wrap:wrap;white-space:normal;overflow-wrap:anywhere}
+body[data-deep-commercial] .control :is(input,select),body[data-deep-commercial] .input-wrap :is(input,select){max-width:100%;min-width:0;box-sizing:border-box}
+body[data-deep-commercial] .dc-context-pair>article{align-self:stretch;box-sizing:border-box;height:100%;margin:0}
+body[data-deep-commercial] .dc-context-pair h3{min-height:39px;align-items:center}
+body[data-deep-commercial] .dc-context-pair>article p{overflow-wrap:break-word}
+body[data-deep-commercial] .dc-subnav{border:1px solid #d6e0df;background:#f2f6f5;padding:12px;border-radius:10px}
+body[data-deep-commercial] .dc-subnav a{min-height:44px;background:white}
+body[data-deep-commercial] .dc-subnav a:hover{border-color:#8bb4ac;background:#edf5f2}
+@media(max-width:600px){body[data-deep-commercial] .deep-context-facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}body[data-deep-commercial] .deep-context-facts>div{padding:10px!important}body[data-deep-commercial] .controls-grid{grid-template-columns:minmax(0,1fr)}body[data-deep-commercial] .dc-context-pair>article{height:auto}body[data-deep-commercial] .dc-subnav{padding:9px}}
+@media(max-width:360px){body[data-deep-commercial] .deep-context-facts{grid-template-columns:minmax(0,1fr)}}

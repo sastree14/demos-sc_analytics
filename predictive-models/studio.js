@@ -1,3 +1,5 @@
+import {bindTimeline,localAxisLabel,commercialVisualCSS} from "../shared/commercial-visuals.js";
+import {preferredLanguage} from "../industry-lab/language.js";
 import {installStudioPresentation} from "../shared/deep-commercial.js";
 import {cases,byId,initial,controlSpecs,runCase,formatNum,formatCompact,currency} from "./studio-engine.js";
 import {installDecisionExperience} from "../shared/experience.js";
@@ -77,6 +79,7 @@ function forecastMain(r){
  const boundary=(x(observed.length-1)+x(observed.length))/2;
  root.append(svg("rect",{x:boundary,y:top,width:W-right-boundary,height:H-top-bottom,fill:"#f4faf5"}));
  root.append(svg("line",{x1:boundary,y1:top,x2:boundary,y2:H-bottom,stroke:"#a6c9b4","stroke-dasharray":"5 6"}));
+ const startTrace=root.childNodes.length;
  const highs=projection.map((p,i)=>[x(observed.length+i),yy(p.high)]);
  const lows=projection.map((p,i)=>[x(observed.length+i),yy(p.low)]).reverse();
  root.append(svg("polygon",{points:[...highs,...lows].map(p=>p.join(",")).join(" "),fill:"#d5e9db",opacity:.8}));
@@ -84,11 +87,12 @@ function forecastMain(r){
  line(root,[[x(observed.length-1),yy(observed.at(-1).value)],...projection.map((d,i)=>[x(observed.length+i),yy(d.reference)])],"#a2b5aa",1.9,"5 6");
  line(root,[[x(observed.length-1),yy(observed.at(-1).value)],...projection.map((d,i)=>[x(observed.length+i),yy(d.value)])],"#387f5c",3.5);
  projection.forEach((p,i)=>addDot(root,x(observed.length+i),yy(p.value),"#39875e",4.2,`${p.label}: ${fmt(p.value)} ${r.case.unit} (${fmt(p.low)}–${fmt(p.high)})`));
+ const traces=[...root.childNodes].slice(startTrace),defs=svg("defs"),clip=svg("clipPath",{id:"studio-progress-clip"}),rect=svg("rect",{x:0,y:0,width:W,height:H}),group=svg("g",{"clip-path":"url(#studio-progress-clip)"});clip.append(rect);defs.append(clip);root.append(defs);group.append(...traces);root.append(group);
  const allLabels=[...observed,...projection];
  [...new Set([0,3,6,9,12,15,observed.length-1,allLabels.length-1])].forEach(i=>{
   const p=allLabels[i];if(p)root.append(svg("text",{x:x(i),y:H-12,"font-size":11,"text-anchor":"middle",fill:"#92a39a"},p.label));
  });
- root.append(svg("text",{x:boundary+10,y:top+11,"font-size":10,fill:"#4e9670","font-weight":"700"},"PROJECTED"));
+ const lang=preferredLanguage("es"),L=(es,ca,en)=>({es,ca,en})[lang];root.append(svg("text",{x:boundary+10,y:top+11,"font-size":10,fill:"#4e9670","font-weight":"700"},L("PREVISIÓN","PREVISIÓ","PROJECTED")));allLabels.forEach((v,i)=>root.append(svg("line",{"data-period":i,x1:x(i),x2:x(i),y1:top,y2:H-bottom,stroke:"#82929e","stroke-width":1.5,opacity:0})));bindTimeline($("main-chart"),allLabels.map(v=>localAxisLabel(v.label,lang)),i=>i<observed.length?L("Observado: ","Observat: ","Observed: ")+fmt(allLabels[i].value):L("Previsión: ","Previsió: ","Forecast: ")+fmt(allLabels[i].value)+" · "+L("Rango: ","Rang: ","Range: ")+fmt(allLabels[i].low)+" – "+fmt(allLabels[i].high),L,{reveal:i=>rect.setAttribute("width",Math.min(W,x(i)+5))});
 }
 function forecastValidation(r){
  put("second-chart-title","Actual vs predicted: unseen months");
@@ -375,4 +379,4 @@ $("download-report").addEventListener("click",experience.downloadFullReport);
 const deepQuery=new URLSearchParams(location.search);const deepCase=deepQuery.get("case");
 renderCards();selectCase(cases.some(c=>c.id===deepCase)?deepCase:"demand");
 if(deepQuery.get("from")==="service-journey"&&deepQuery.get("params")){try{const p=JSON.parse(deepQuery.get("params"));for(const s of controlDescriptor(byId(active).kind)){if(s.kind==="slider"&&Number.isFinite(p[s.key]))inputs[s.key]=Math.max(s.min,Math.min(s.max,p[s.key]));else if((s.choices||[]).some(v=>v[0]===p[s.key]))inputs[s.key]=p[s.key];}controlsForCase();renderCase(runCase(active,inputs));}catch{}}
-refreshPresentation=installStudioPresentation("predictive-models",()=>active);
+refreshPresentation=installStudioPresentation("predictive-models",()=>active,id=>runCase(id,initial[id]));

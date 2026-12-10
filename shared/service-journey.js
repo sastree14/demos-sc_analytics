@@ -1,3 +1,4 @@
+import {polishServiceDeep} from "./deep-commercial.js";
 import {serviceProfile,paletteFor,visualStyle,commercialVisualCSS,visualIcon,attachPresets,forecastExplorer,segmentedComparison,localAxisLabel,finalPresentationCSS,startingPanel} from "./commercial-visuals.js";
 import {SERVICE_MODEL_PLAIN_COPY} from "./service-model-plain-copy.js";
 import {SERVICE_METRIC_COPY} from "./service-commercial-metrics.js";
@@ -457,7 +458,7 @@ $('lang').addEventListener('change',ev=>{const u=new URL(location.href);u.search
 if(selected){
  
  full=controlsFor(selected);const keys=important[selected.id]||full.map(c=>c.key);visible=deep?full:keys.map(k=>full.find(c=>c.key===k)).filter(Boolean);if(!visible.length)visible=full.slice(0,3);
- base=defaultsFor(selected);draft={...base};if(deep&&q.get('params')){try{const p=JSON.parse(q.get('params'));for(const c of full){if(c.kind==='range'&&Number.isFinite(p[c.key]))draft[c.key]=Math.max(c.min,Math.min(c.max,p[c.key]));else if((c.values||[]).some(v=>v[0]===p[c.key]))draft[c.key]=p[c.key];}}catch{}}baseResult=compute(selected,base);if(!publicView&&!deep){serviceEditorial();draft=alternativeFor(base,1);}paintControls();calculate();
+ base=defaultsFor(selected);draft={...base};if(deep&&q.get('params')){try{const p=JSON.parse(q.get('params'));for(const c of full){if(c.kind==='range'&&Number.isFinite(p[c.key]))draft[c.key]=Math.max(c.min,Math.min(c.max,p[c.key]));else if((c.values||[]).some(v=>v[0]===p[c.key]))draft[c.key]=p[c.key];}}catch{}}baseResult=compute(selected,base);if(deep)polishServiceDeep(lang,service,baseResult.metrics.map(m=>({label:metricName(m),value:m.value})));if(!publicView&&!deep){serviceEditorial();draft=alternativeFor(base,1);}paintControls();calculate();
  $('guide-form').onsubmit=event=>{
    event.preventDefault();
    const normalize=x=>String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');

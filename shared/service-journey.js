@@ -1,3 +1,4 @@
+import {SERVICE_MODEL_PLAIN_COPY} from "./service-model-plain-copy.js";
 import {SERVICE_METRIC_COPY} from "./service-commercial-metrics.js";
 import {SERVICE_NARRATIVE} from "./service-commercial-narrative.js";
 import {SERVICE_ACTION_COPY,SERVICE_CONTROL_COPY} from "./service-editorial-copy.js";
@@ -258,14 +259,14 @@ function serviceControlExample(c){
  if(c.kind==="range"){const step=Number(c.step)||1,span=Math.max(step,Math.round((c.max-c.min)*.18/step)*step);
  candidates=[Math.min(c.max,Number(v)+span),Math.max(c.min,Number(v)-span),c.max,c.min].map(x=>Number(x.toFixed(8)));}
  else candidates=(c.values||c.choices||[]).map(x=>x[0]);
- let result="";
+ let result="",validTrials=0;
  for(const x of [...new Set(candidates)].filter(x=>x!==v)){
   try{const r=compute(selected,{...base,[c.key]:x}),pair=baseResult.metrics.map(m=>[m,r.metrics.find(n=>n.label===m.label)]).find(([a,b])=>b&&String(a.value)!==String(b.value));
-  if(!pair)continue;
+  validTrials++;if(!pair)continue;
   result=L("Ejemplo, con el resto fijo: ","Exemple, amb la resta fixa: ","Example, other inputs fixed: ")+display(v,c)+" → "+display(x,c)+". "+metricName(pair[0])+": "+pair[0].value+" → "+pair[1].value+".";
   break;}catch{}
  }
- if(!result)result=L("Al variar solo este parámetro en los valores probados, los indicadores mostrados permanecen iguales. Prueba combinándolo con otros cambios.","En variar només aquest paràmetre en els valors provats, els indicadors mostrats es mantenen iguals. Prova de combinar-lo amb altres canvis.","Changing only this input at the tested values leaves the displayed metrics unchanged. Try combining it with other changes.");serviceExamples.set(c.key,result);return result;
+ if(!result&&validTrials)result=L("Al variar solo este parámetro en los valores probados, los indicadores mostrados permanecen iguales. Prueba combinándolo con otros cambios.","En variar només aquest paràmetre en els valors provats, els indicadors mostrats es mantenen iguals. Prova de combinar-lo amb altres canvis.","Changing only this input at the tested values leaves the displayed metrics unchanged. Try combining it with other changes.");if(!result)result=L("Aplica una combinación de valores para comprobar este parámetro.","Aplica una combinació de valors per comprovar aquest paràmetre.","Apply a combination of values to test this input.");serviceExamples.set(c.key,result);return result;
 }
 function serviceEditorial(){
  if(publicView||deep||!selected)return;
@@ -275,15 +276,16 @@ function serviceEditorial(){
  const narrative=SERVICE_NARRATIVE[selected.id]?.[lang];
  const context=L("En este caso puedes ajustar: ","En aquest cas pots ajustar: ","In this case you can adjust: ")+visible.map(c=>ctlLabel(c).toLowerCase()).join(", ")+".";
  const outcome=L("Observa especialmente: ","Observa especialment: ","Focus on: ")+baseResult.metrics.slice(0,2).map(m=>metricName(m).toLowerCase()).join(L(" y "," i "," and "))+".";
- const modelFacts=visible.map(c=>ctlLabel(c)+": "+display(base[c.key],c));
+ const plainModel=(SERVICE_MODEL_PLAIN_COPY[service.id+"/"+selected.id]||SERVICE_MODEL_PLAIN_COPY[selected.id])?.[lang]||SERVICE_NARRATIVE[selected.id]?.[lang]?.[1]||title(selected);
+ const modelFacts=[plainModel,...visible.map(c=>ctlLabel(c)+": "+display(base[c.key],c))];
 
 
  const problem=narrative?.[0]||(lang==="es"?selected.hook:title(selected));
  const solution=narrative?.[1]||serviceEditorialAction();
  const headCopy=head.querySelector("p:not(.kicker)");if(headCopy)headCopy.remove();
- area.innerHTML='<h2>'+E(L("Contexto","Context","Context"))+'</h2><ul><li>'+E(context)+'</li><li>'+E(outcome)+'</li></ul><h2>'+E(L("¿Qué decisión puedes mejorar?","Quina decisió pots millorar?","Which decision can you improve?"))+'</h2><div class="se-pair"><article><div class="se-icon"><svg viewBox="0 0 24 24"><path d="M12 3 2 21h20Z"/><path d="M12 9v5m0 3v.5"/></svg></div><div><h3>'+E(L("Problema","Problema","Problem"))+'</h3><p>'+E(problem)+'</p></div></article><article><div class="se-icon"><svg viewBox="0 0 24 24"><path d="M3 4v17h18"/><rect x="6" y="13" width="3" height="5" rx=".5"/><rect x="11" y="10" width="3" height="8" rx=".5"/><rect x="16" y="7" width="3" height="11" rx=".5"/></svg></div><div><h3>'+E(L("Solución","Solució","Solution"))+'</h3><p>'+E(solution)+'</p></div></article></div><div class="se-model"><h2>'+E(L("Qué considera el modelo","Què considera el model","What the model considers"))+'</h2><p class="se-model-intro">'+E(L("Estos son los valores iniciales de las variables que puedes modificar. Cada control incluye un ejemplo calculado con el resto de parámetros fijos.","Aquests són els valors inicials de les variables que pots modificar. Cada control inclou un exemple calculat amb la resta de paràmetres fixos.","These are the initial values of the editable variables. Each control includes a calculated example with the other inputs held fixed."))+'</p><ul>'+modelFacts.map(t=>'<li>'+E(t)+'</li>').join("")+'</ul></div>';
+ area.innerHTML='<h2>'+E(L("Contexto","Context","Context"))+'</h2><ul><li>'+E(context)+'</li><li>'+E(outcome)+'</li></ul><h2>'+E(L("¿Qué decisión puedes mejorar?","Quina decisió pots millorar?","Which decision can you improve?"))+'</h2><div class="se-pair"><article><div class="se-icon"><svg viewBox="0 0 24 24"><path d="M12 3 2 21h20Z"/><path d="M12 9v5m0 3v.5"/></svg></div><div><h3>'+E(L("Problema","Problema","Problem"))+'</h3><p>'+E(problem)+'</p></div></article><article><div class="se-icon"><svg viewBox="0 0 24 24"><path d="M3 4v17h18"/><rect x="6" y="13" width="3" height="5" rx=".5"/><rect x="11" y="10" width="3" height="8" rx=".5"/><rect x="16" y="7" width="3" height="11" rx=".5"/></svg></div><div><h3>'+E(L("Solución","Solució","Solution"))+'</h3><p>'+E(solution)+'</p></div></article></div><div class="se-model"><h2>'+E(L("Qué considera el modelo","Què considera el model","What the model considers"))+'</h2><p class="se-model-intro">'+E(L("Las variables muestran sus valores iniciales. Debajo de cada control encontrarás un ejemplo de su efecto.","Les variables mostren els valors inicials. Sota cada control trobaràs un exemple del seu efecte.","Inputs show their starting values. Below each control is a calculated example of its effect."))+'</p><ul>'+modelFacts.map((t,i)=>'<li'+(i===0?' class="se-model-explanation"':'')+'>'+E(t)+'</li>').join("")+'</ul></div>';
  head.after(area);
- const st=document.createElement("style");st.textContent=SERVICE_EDITORIAL_CSS+SERVICE_COMMERCIAL_CSS+"\n.se-control-example{grid-column:1/-1;color:#49635d;font-size:13px;line-height:1.45;margin:3px 0 8px}.se-icon svg{display:block;overflow:hidden}.se-model li{line-height:1.55}.metric strong,.se-band-list b{font-family:var(--font-body,system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif);font-variant-numeric:tabular-nums;letter-spacing:-.02em}\n";document.head.append(st);
+ const st=document.createElement("style");st.textContent=SERVICE_EDITORIAL_CSS+SERVICE_COMMERCIAL_CSS+"\n.se-control-example{grid-column:1/-1;color:#49635d;font-size:13px;line-height:1.45;margin:3px 0 8px}.se-icon svg{display:block;overflow:hidden}.se-model li{line-height:1.55}.se-model-explanation{grid-column:1/-1}.se-model-intro{text-align:center;color:#49635d;font-size:14px;line-height:1.45;margin:0 0 15px}.metric strong,.se-band-list b{font-family:var(--font-body,system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif);font-variant-numeric:tabular-nums;letter-spacing:-.02em}\n";document.head.append(st);
 }
 function serviceComparison(r){
  if(publicView||deep)return chartHtml(r);

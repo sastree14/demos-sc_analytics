@@ -1,3 +1,6 @@
+import {scenarioStory} from "./journey-story.js";
+import {COMMERCIAL_MODEL_COPY} from "./commercial-model-copy.js";
+import {visualIcon} from "../shared/commercial-visuals.js";
 import {industryProfile,paletteFor,localAxisLabel} from "../shared/commercial-visuals.js";
 import {polishIndustry} from "../shared/deep-commercial.js";
 import {installIndustryPicker} from "./commercial-navigation.js";
@@ -117,7 +120,7 @@ function renderCase(rebuildControls=true){
  const ix=language==="es"?0:language==="ca"?1:2,copy=EXTRA_COPY[problem.model],formula=modelMechanism(problem.model,language,language==="es"?result.formula:"",copy?.method?.[ix]||EXPLANATIONS[problem.model]?.[ix]),limits=modelLimits(problem.model,language,result.limitations,copy?.limits?.[ix]||CONSTRAINTS[problem.model]?.[ix]);installCaseContext($("input-grid"),{title:word("Entiende el escenario","Entén l’escenari","Understand the scenario"),story:caseEconomics(problem.model,language)||description,formula,limits,inputs:MODELS[problem.model].inputs.map(d=>({label:tr(d.label),value:format(lastValues[d.key],d.unit)})),lang:language});
  $("unsaved").hidden=true;
  if(executive)executive.update();
- polishIndustry(language,sectorName());
+ polishIndustry(language,sectorName(),{id:problem.id,title:caseName(problem),story:scenarioStory(problem.model,language,caseName(problem)),question:description,solution:COMMERCIAL_MODEL_COPY[problem.model]?.[language]||formula,profile:industryProfile(problem.model,problem.id),items:calculate(problem.model,defaultInputs(problem.model,problem.scenario_seed)).metrics.map(m=>({label:metricLabel(m.key,language),value:format(m.value,m.unit)}))});
  const contact=new URL("https://www.sc-analytics.io/contact");
  contact.searchParams.set("intent","problem");
  contact.searchParams.set("sector",sector.code);
@@ -152,7 +155,7 @@ function metricCard(m){
  const card=document.createElement("article");card.className="metric";
  const label=document.createElement("div");label.className="metric-label";label.textContent=metricLabel(m.key,language);
  const val=document.createElement("div");val.className="metric-value";val.textContent=format(m.value,m.unit);
- card.append(label,val);return card;
+ const icon=document.createElement("span");icon.className="dc-metric-icon";icon.setAttribute("aria-hidden","true");const kind=m.unit==="eur"?"margin":/risk|loss|delay|shortage|pending/i.test(m.key)?"risk":/capacity|coverage|service/i.test(m.key)?"capacity":industryProfile(problem.model,problem.id);icon.innerHTML='<svg viewBox="0 0 24 24">'+(visualIcon[kind]||visualIcon.timeline)+'</svg>';card.append(icon,label,val);return card;
 }
 function renderResults(){
  const container=$("metrics");container.replaceChildren();
@@ -580,14 +583,15 @@ function renderChart(visual){
  }
  svg.append(svgEl("line",{x1:left,x2:width-right,y1:y(0),y2:y(0),stroke:"#a4b9af","stroke-width":"1.2"}));
  if(visual.type==="line"){
+  const first=visual.series[0]?.values;if(first?.length&&first.every(Number.isFinite)){const pts=first.map((v,i)=>x(i)+","+y(v));svg.append(svgEl("polygon",{points:[x(0)+","+y(0),...pts,x(first.length-1)+","+y(0)].join(" "),fill:palette[0],opacity:.075}));}
   visual.series.forEach((s,j)=>{
    const pts=s.values.map((value,i)=>({value,i})).filter(p=>p.value!==null&&Number.isFinite(p.value));
    for(let k=0;k<pts.length-1;k++){
     if(pts[k+1].i!==pts[k].i+1)continue;
-    svg.append(svgEl("line",{x1:x(pts[k].i),y1:y(pts[k].value),x2:x(pts[k+1].i),y2:y(pts[k+1].value),stroke:palette[j%palette.length],"stroke-width":2.7,"stroke-linecap":"round"}));
+    svg.append(svgEl("line",{x1:x(pts[k].i),y1:y(pts[k].value),x2:x(pts[k+1].i),y2:y(pts[k+1].value),stroke:palette[j%palette.length],"stroke-width":3,"stroke-linecap":"round",...(j>0?{"stroke-dasharray":"7 4"}:{})}));
    }
    for(const pt of pts){
-    const circle=svgEl("circle",{cx:x(pt.i),cy:y(pt.value),r:4,fill:palette[j%palette.length],stroke:"#fff","stroke-width":1.6});
+    const circle=svgEl("circle",{cx:x(pt.i),cy:y(pt.value),r:4.5,fill:palette[j%palette.length],stroke:"#fff","stroke-width":1.6});
     circle.append(svgEl("title",{},labelFor(visual.labels[pt.i])+": "+seriesName(s.key)+" "+format(pt.value,visual.unit)));
     svg.append(circle);
    }

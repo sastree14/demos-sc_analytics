@@ -453,7 +453,7 @@ $('service-root').innerHTML=selected?tryPage():overview();
 installCommercialNav({lang,nav:document.querySelector('.sj-header nav'),back:selected?(deep?href(selected):href()):hub,context:title(service)});
 installIndustryPicker(document.querySelector('[data-industry-picker]'),{allowed:()=>publicView?publishedIndustries():null});
 if(!selected){const makeGroups=expert=>[...new Set(service.paths.map(c=>c.group))].map(g=>({label:familyName(g),cases:service.paths.filter(c=>c.group===g).map(c=>({label:lang==='es'?c.hook:title(c),href:expert?advancedHref(c):href(c)}))}));installChallengeFinder($('find-service-challenge'),lang,makeGroups(false));if(publicView)$('service-expert').onclick=()=>openContact(lang,title(service));else installChallengeFinder($('service-expert'),lang,makeGroups(true),{expert:true,fullHref:advancedHref(service.paths[0])});}
-if(selected&&!publicView&&!deep&&["es","ca","en"].includes(q.get("lang")))rememberLanguage(lang);else choosePageLanguage(lang);
+if(selected&&!publicView&&["es","ca","en"].includes(q.get("lang")))rememberLanguage(lang);else choosePageLanguage(lang);
 $('lang').addEventListener('change',ev=>{const u=new URL(location.href);u.searchParams.set('lang',ev.target.value);rememberLanguage(ev.target.value);location.href=u.href;});
 if(selected){
  

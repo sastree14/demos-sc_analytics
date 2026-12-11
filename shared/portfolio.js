@@ -173,7 +173,7 @@ function reportView(out){
 function paint(out){
  snapshot=out;metricCards(out.metrics,"metrics");graphChart(out.chart);chartBars(out.comparison);tableView(out.table);decisionView(out);reportView(out);
  set("active-scenario-label","SYNTHETIC DATA / "+out.case.categoryShort);set("example-method",out.methodology);
- experience.refresh();refreshPresentation();const explorerHost=document.querySelector(".analysis")||$("main-chart")?.parentElement;if(explorerHost)installMetricExplorer(explorerHost,{lang:preferredLanguage("es"),baseline:runModule(active,getInitial(active)).metrics,current:out.metrics,id:"studio-scenario"});
+ experience.refresh();refreshPresentation();const explorerHost=document.querySelector(".analysis")||$("main-chart")?.parentElement;if(explorerHost)installMetricExplorer(explorerHost,{lang:preferredLanguage("es"),baseline:runModule(active,getInitial(active)).metrics,current:out.metrics,label:m=>m.label,id:"studio-scenario"});
 }
 function resetSteps(){
  document.querySelectorAll(".workflow-step").forEach((element,i)=>{element.classList.remove("done","running","warning");element.querySelector("i").textContent=String(i+1).padStart(2,"0")});

@@ -249,7 +249,7 @@ function renderCase(r){
  const actions=$("decision-actions");actions.replaceChildren();
  r.decision.actions.forEach((a,i)=>{const row=dom("div","action-item");row.append(dom("span","action-icon",i+1),dom("span","",a));actions.append(row)});
  renderReport(r);
- experience.refresh();refreshPresentation();const explorerHost=document.querySelector(".main-chart-panel");if(explorerHost)installMetricExplorer(explorerHost,{lang:preferredLanguage("es"),baseline:runCase(active,initial[active]).metrics,current:r.metrics,id:"predictive-scenario"});
+ experience.refresh();refreshPresentation();const explorerHost=document.querySelector(".main-chart-panel");if(explorerHost)installMetricExplorer(explorerHost,{lang:preferredLanguage("es"),baseline:runCase(active,initial[active]).metrics,current:r.metrics,label:m=>m.label,id:"predictive-scenario"});
 }
 function renderReport(r){
  const idx=String(cases.findIndex(x=>x.id===r.case.id)+1).padStart(2,"0");

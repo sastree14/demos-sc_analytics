@@ -351,3 +351,18 @@ body[data-deep-commercial] .sv-table :is(th,td){padding:12px;border-bottom:1px s
 body[data-deep-commercial] .sv-table td{text-align:right;font-weight:650}
 body[data-deep-commercial] .sv-line svg{width:100%;height:auto;max-height:430px;color:#294a57}
 @media(max-width:700px){body[data-deep-commercial] .sv-row{grid-template-columns:minmax(75px,1fr) minmax(45px,1.5fr) minmax(40px,auto);gap:7px;font-size:12px}}
+
+/* Put the actual decision at the top, rather than a technical case name. */
+body[data-deep-commercial] .problem-heading.dc-editorial-hero #case-title,body[data-deep-commercial] #case>.case-head.dc-editorial-hero h2,body[data-deep-commercial] .dc-studio-hero :is(#current-title,#current-case){font:650 clamp(14px,1.3vw,19px)/1.4 var(--dc-font)!important;color:#d9ece9!important;letter-spacing:.025em;margin:0 auto 15px!important}
+body[data-deep-commercial] .problem-heading.dc-editorial-hero #case-description,body[data-deep-commercial] #case>.case-head.dc-editorial-hero .business-question,body[data-deep-commercial] .dc-studio-hero .dc-service-question{font:600 clamp(31px,4vw,55px)/1.15 var(--dc-display)!important;color:#fff!important;max-width:1250px;margin:0 auto!important;text-wrap:balance}
+body[data-deep-commercial] #case>.case-head.dc-editorial-hero{display:flex!important;flex-direction:column;align-items:center!important;gap:12px}
+body[data-deep-commercial] #case>.case-head.dc-editorial-hero .business-question{order:2}
+body[data-deep-commercial] #case>.case-head.dc-editorial-hero .lead{order:3;max-width:1000px}
+body[data-deep-commercial] .dc-studio-hero .case-context-left{display:block;width:100%;text-align:center}
+body[data-deep-commercial] .dc-studio-hero :is(.case-context-number,.context-subtitle,.scenario-label,.small,.case-context-actions){display:none!important}
+body[data-deep-commercial] .dc-studio-hero :is(#current-copy,#current-description){display:none!important}
+body[data-deep-commercial] .dc-editorial-context .dc-context-pair h3{font-size:clamp(23px,2.4vw,30px)!important}
+body[data-deep-commercial] .deep-case-context .dc-section-icon svg{width:24px;height:24px}
+body[data-deep-commercial] .dc-regulatory-note{margin-top:0}
+body[data-deep-commercial] .dc-detail-table+.dc-regulatory-note{font-size:12px}
+body[data-deep-commercial] .sv-bar{transition:width .18s ease,left .18s ease}

@@ -392,3 +392,17 @@ body[data-deep-commercial] .dc-prominent-assistant:focus-visible,.dc-solution-na
 body[data-deep-commercial] [id],body[data-deep-commercial] .dc-editorial-context{scroll-margin-top:25px}
 @media(max-width:600px){.dc-solution-nav .dc-nav-assistant{margin-left:0}.dc-section-links{flex-wrap:nowrap;overflow-x:auto;padding-bottom:5px}.dc-section-links button{white-space:nowrap}.dc-case-dialog{padding:16px}}
 @media print{.dc-solution-nav,.dc-prominent-assistant{display:none!important}}
+
+/* Studio model content follows the same decision-first order as the industry renderer. */
+body[data-deep-engine="studio"] #workbench{scroll-margin-top:12px;max-width:none!important}
+body[data-deep-engine="studio"] .dc-studio-hero{margin-top:0!important}
+body[data-deep-engine="studio"] .sc-toolbar{margin:28px 0!important}
+body[data-deep-engine="studio"] .sc-toolbar .sc-toolbar-actions{flex-wrap:wrap}
+body[data-deep-engine="studio"] .sc-impact-board{margin:24px 0!important}
+body[data-deep-engine="studio"] .sc-toolbar small{font-size:14px!important}
+body[data-deep-engine="studio"] .sc-guide-trigger[aria-expanded=true]{display:none!important}
+body[data-deep-engine="service"] .guide-pane[hidden]{display:none!important}
+body[data-deep-engine="service"] .sj-width{max-width:1400px!important}
+body[data-deep-engine="service"] .case-head.dc-editorial-hero h1{font-family:var(--dc-display)!important}
+body[data-deep-commercial] .cv-start-final .cv-kpi-copy>strong.cv-kpi-value{display:flex!important;flex-wrap:wrap;align-items:baseline;gap:0 .25em;white-space:normal!important;line-height:1.28}
+body[data-deep-commercial] .cv-start-final .cv-kpi-value>span{display:inline-block;font:inherit;color:inherit;white-space:nowrap;max-width:100%}

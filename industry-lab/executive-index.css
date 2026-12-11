@@ -112,7 +112,7 @@ body{font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:16px;color:#172c3b;
 /* Each visual, heading, description and link shares its row with adjacent cards. */
 @supports (grid-template-rows:subgrid) {
  .industry-grid>.industry-card {display:grid;grid-row:span 5;grid-template-rows:subgrid}
- #capability-grid>.industry-card {grid-row:span 4}
+ #capability-grid>.industry-card {grid-row:span 5}
  .industry-grid .industry-card .industry-entry {display:grid;grid-row:1/-1;grid-template-rows:subgrid;justify-items:center;align-items:start;height:auto}
  .industry-entry .release-action {align-self:end}
 }
@@ -122,3 +122,11 @@ body{font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:16px;color:#172c3b;
 
 /* Shared catalogue geometry: only availability differs. */
 .industry-card .industry-entry{min-height:280px}.industry-card .release-status{margin-top:auto}.industry-card .release-action{align-self:center;min-height:22px}.industry-card.industry-locked .release-icon{filter:none!important;opacity:.8!important}.industry-card.industry-locked .release-lock{background:#183c49;color:#fff;box-shadow:0 2px 9px #163c4960}.industry-card.industry-locked .industry-entry::after{content:"";min-height:22px}.industry-card.industry-locked .industry-entry{cursor:default}
+
+/* Same five-row card grid for both catalogues; prevent badge/action collisions. */
+.industry-grid .industry-card .industry-entry{display:grid!important;grid-template-rows:auto auto 1fr auto auto;align-content:stretch;align-items:center;justify-items:center;gap:12px!important;height:100%!important}
+.industry-grid .industry-card .industry-entry> :is(.release-status,.release-action){position:static!important;inset:auto!important;transform:none!important;margin:0!important;align-self:center;line-height:1.35}
+.industry-grid .industry-card .industry-entry>.release-status{grid-row:4}
+.industry-grid .industry-card .industry-entry>.release-action{grid-row:5}
+.industry-grid .industry-card.industry-locked .industry-entry:after{grid-row:5;min-height:22px}
+@supports(grid-template-rows:subgrid){.industry-grid>.industry-card{grid-row:span 5!important}.industry-grid .industry-card .industry-entry{grid-template-rows:subgrid!important;grid-row:1/-1!important;height:auto!important}}

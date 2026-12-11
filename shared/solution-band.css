@@ -1,0 +1,7 @@
+/* Single-colour action band, shared between industries and services. */
+.dc-solution-nav,.sj-case-band,.j-breadcrumb{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;background:#edf3f2;color:#173f4d;border-bottom:1px solid #cbdcde;padding:12px clamp(16px,3vw,44px)}
+.dc-solution-nav button,.sj-case-band a,.sj-case-band button,.j-breadcrumb a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border:1px solid #205655;border-radius:7px;background:#205655;color:white;font:650 15px/1.35 Inter,Arial,sans-serif;text-decoration:none;cursor:pointer}
+.dc-solution-nav .dc-nav-assistant,.sj-case-band .sj-assistant-open{margin-left:auto;background:#fff;color:#205655;border-color:#acc9c7}
+.dc-solution-nav .dc-section-links,.dc-solution-nav .dc-case-count,.dc-solution-nav>.dc-nav-catalog{display:none!important}
+.dc-solution-nav button:focus-visible,.sj-case-band a:focus-visible,.sj-case-band button:focus-visible{outline:2px solid #79a7b3;outline-offset:3px}
+@media(max-width:600px){.dc-solution-nav,.sj-case-band,.j-breadcrumb{gap:8px;padding:10px 16px}.dc-solution-nav button,.sj-case-band a,.sj-case-band button,.j-breadcrumb a{flex:1 1 140px;padding:10px 12px;font-size:14px}.dc-solution-nav .dc-nav-assistant,.sj-case-band .sj-assistant-open{margin-left:0}}

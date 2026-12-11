@@ -94,7 +94,7 @@ function makeCard(item,i,isService){
  const h=document.createElement("h3");h.textContent=isService?prompt[column]:cardTitle(item);
  const p=document.createElement("p");p.textContent=isService?cardDesc(item):cardDesc(item);
  const status=document.createElement("span");status.className="release-status";status.textContent=available?({es:"Disponible",ca:"Disponible",en:"Available"})[lang]:upcoming[lang];
- entry.append(visual,h,p);entry.append(status);if(available){const action=document.createElement("span");action.className="release-action";action.textContent=(isService?({es:"Explorar aplicaciones",ca:"Explorar aplicacions",en:"Explore applications"})[lang]:tr("open"));entry.append(action);}
+ entry.append(visual,h,p,status);if(available){const action=document.createElement("span");action.className="release-action";action.textContent=(isService?({es:"Explorar aplicaciones",ca:"Explorar aplicacions",en:"Explore applications"})[lang]:tr("open"));entry.append(action);}
  card.append(entry);return card;
 }
 function releaseSummary(id){

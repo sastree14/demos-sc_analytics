@@ -420,3 +420,7 @@ body[data-deep-commercial] .dc-service-tail{min-width:0}
 body[data-deep-commercial] :is(.sc-impact-board,.sc-decision,.sc-scenarios){margin:24px 0!important;max-width:none!important;border:1px solid #cbdcde;border-radius:12px;background:white;padding:clamp(16px,2.5vw,28px)}
 body[data-deep-commercial] :is(.sc-impact-board h3,.sc-decision h3,.sc-scenarios h3){font:600 clamp(24px,2.5vw,32px)/1.3 var(--dc-display)!important;color:#173f4d}
 @media(max-width:800px){body[data-deep-commercial] :is(.sc-decision,.sc-scenario-slots){grid-template-columns:minmax(0,1fr)!important}}
+
+body[data-deep-engine="studio"] .dc-report-tools:not([open]) :is(.sc-impact-board,.sc-decision,.sc-scenarios){display:none!important}
+body[data-deep-commercial] .guide-pane header .dc-assistant-size{background:white!important;color:#205655!important}
+body[data-deep-commercial] .dc-service-decisions{margin:26px 0}

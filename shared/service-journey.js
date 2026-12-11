@@ -223,7 +223,7 @@ function optionHtml(plan,i){
    changed<0?L('Mismo resultado que A con estos valores.','Mateix resultat que A amb aquests valors.','Same outcome as A for these inputs.'):
    metricName(reference[changed])+' · '+L('En A','En A','In A')+' '+reference[changed].value+' → '+plan.result.metrics[changed].value;
  return `<article class="choice scheme-${letter} ${active?'current':''}"><small>${E(L('Opción','Opció','Option'))} ${letter}</small>
- <h3>${E(ctlLabel(c))} · ${E(display(plan.params[c.key],c))}</h3>
+ ${deep?"<h4>":"<h3>"}${E(ctlLabel(c))} · ${E(display(plan.params[c.key],c))}${deep?"</h4>":"</h3>"}
  <dl>${[first,second].map(m=>`<div><dt>${E(metricName(m))}</dt><dd>${E(m.value)}</dd></div>`).join('')}</dl>
  <p>${E(comparison)}</p><button class="btn secondary" data-option="${i}" aria-pressed="${active}" ${active?'disabled':''}>${E(active?L('Opción activa','Opció activa','Active option'):L('Ver opción','Veure opció','View option')+' '+letter)}</button></article>`;
 }

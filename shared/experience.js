@@ -1,3 +1,5 @@
+import {SERVICE_CONTROL_COPY} from "./service-editorial-copy.js";
+import {SERVICE_METRIC_COPY} from "./service-commercial-metrics.js";
 import {evaluateDecision,answerGuide,explainSensitivity,number,links,familyColors} from "./decision-engine.js";
 
 /**
@@ -13,7 +15,7 @@ const PAGE_NAMES=["Decision brief","Business analysis","Compare scenarios","Acti
 export function installDecisionExperience({family,read,apply,run,simulate}){
  const canonical=familyColors[family]?family:"predictive-models";
  document.body.dataset.family=canonical;
- const state={saved:new Map(),context:null,decision:null,reportPage:0,clientLabel:""};
+ const state={saved:new Map(),context:null,decision:null,reportPage:0,clientLabel:""};const lang=()=>document.documentElement.lang?.split("-")[0]||"es",L=(es,ca,en)=>({es,ca,en})[lang()]||es;const labelOf=m=>SERVICE_METRIC_COPY[m]?.[lang()]||SERVICE_CONTROL_COPY[m]?.[lang()]||m;
  const stylesheet=document.createElement("link");
  stylesheet.rel="stylesheet";stylesheet.href=new URL("./experience.css",import.meta.url).href;
  document.head.append(stylesheet);
@@ -57,7 +59,7 @@ export function installDecisionExperience({family,read,apply,run,simulate}){
  for(const [slot,title] of [[lineWhy,"WHY"],[lineTrigger,"ILLUSTRATIVE DECISION THRESHOLD"],[lineAction,"POSSIBLE NEXT ACTION"],[lineReview,"WHEN TO REASSESS"]])slot.append(el("strong","",title),el("div","","—"));
  cRight.append(lineWhy,lineTrigger,lineAction,lineReview);callout.append(cLeft,cRight);
 
- const scenarios=el("section","sc-scenarios");
+ const sharedDecisions=el("section","sx-decisions dc-service-decisions");const scenarios=el("section","sc-scenarios");
  scenarios.setAttribute("aria-label","Scenario comparison");
  const scTop=el("div","sc-scenarios-header");
  const scIntro=el("div");
@@ -65,8 +67,8 @@ export function installDecisionExperience({family,read,apply,run,simulate}){
  scTop.append(scIntro,makeButton("Compare 3 plans ↗",()=>openReport(2)));
  const slotBox=el("div","sc-scenario-slots");scenarios.append(scTop,slotBox);
  const anchor=document.querySelector("#report,.report-section,#executive-report,.executive-brief");
- if(anchor){anchor.before(callout);anchor.before(scenarios);}
- else root.append(callout,scenarios);
+ if(anchor){anchor.before(sharedDecisions);anchor.before(callout);anchor.before(scenarios);}
+ else root.append(sharedDecisions,callout,scenarios);
 
  const stageDetails=[
  "Define the business question and gather the example input records.",
@@ -119,7 +121,7 @@ export function installDecisionExperience({family,read,apply,run,simulate}){
  }
  function toggleGuide(force){
   const open=force===undefined?guide.hidden:Boolean(force);
-  guide.hidden=!open;floating.setAttribute("aria-expanded",String(open));
+  guide.hidden=!open;floating.setAttribute("aria-expanded",String(open));document.body.classList.toggle("dc-studio-assistant-open",open);
   if(open&&!log.childNodes.length)addChat("assistant","Hi. I can explain the current analysis, the threshold that changes the recommendation, or what an alternative scenario would do. I use transparent decision rules, not a remote AI model.");
   if(open)input.focus();
  }
@@ -315,6 +317,28 @@ export function installDecisionExperience({family,read,apply,run,simulate}){
    slotBox.append(item);
   }
  }
+ function renderIndustryDecisions(ctx){
+  sharedDecisions.replaceChildren();
+  const header=el("header"),k=el("p","sx-kicker",L("INTELIGENCIA DE DECISIÓN","INTEL·LIGÈNCIA DE DECISIÓ","DECISION INTELLIGENCE"));header.append(k,el("h3","",L("Conclusiones y decisiones a tomar","Conclusions i decisions a prendre","Conclusions and decisions")));sharedDecisions.append(header);
+  const rec=el("div","sx-recommend"),level=state.decision?.level,headline=level==="wait"?L("Mantener y monitorizar","Mantenir i monitorar","Maintain and monitor"):level==="review"?L("Revisar antes de actuar","Revisar abans d’actuar","Review before acting"):level==="prepare"?L("Preparar una alternativa","Preparar una alternativa","Prepare an alternative"):L("Evaluar la decisión propuesta","Avaluar la decisió proposada","Evaluate the proposed decision");
+  rec.append(el("small","",L("DECISIÓN SUGERIDA","DECISIÓ SUGGERIDA","SUGGESTED DECISION")),el("h4","",headline));
+  const bullets=el("ul","exec-bullets"),impact=ctx.result.impact;
+  if(impact?.label&&impact?.value!==undefined)bullets.append(el("li","",labelOf(impact.label)+": "+impact.value));
+  bullets.append(el("li","",L("Compara los resultados de las hipótesis antes de cambiar el plan.","Compara els resultats de les hipòtesis abans de canviar el pla.","Compare hypothesis results before changing the plan.")),el("li","",L("Valida las restricciones y los costes con los datos reales de tu empresa.","Valida les restriccions i els costos amb les dades reals de la teva empresa.","Validate constraints and costs with your company's actual data.")));rec.append(bullets);sharedDecisions.append(rec);
+  const controls=ctx.controls||[],options=[],numeric=controls.filter(c=>c.kind!=="choice"&&Number.isFinite(c.max)&&Number.isFinite(c.min)&&Number.isFinite(Number(ctx.params[c.key]))&&c.max>c.min);
+  function add(c,v){if(v===ctx.params[c.key]||options.length>=2)return;const params={...ctx.params,[c.key]:v};try{const r=simulate?.(ctx.id,params);if(r?.metrics?.length)options.push({c,v,params,result:r});}catch{}}
+  const c=numeric[0];if(c){const base=Number(ctx.params[c.key]),step=Number(c.step)||1,shift=step*Math.max(1,Math.round((c.max-c.min)*.12/step));add(c,Math.max(c.min,base-shift));add(c,Math.min(c.max,base+shift));}
+  for(const other of numeric.slice(1)){if(options.length>=2)break;const base=Number(ctx.params[other.key]);add(other,base<other.max?Math.min(other.max,base+(Number(other.step)||1)):Math.max(other.min,base-(Number(other.step)||1)));}
+  if(options.length<2)for(const other of controls.filter(x=>x.kind==="choice"))for(const item of other.choices||other.values||[]){const value=Array.isArray(item)?item[0]:item?.value??item;if(value!==undefined)add(other,value);}
+  const metrics=(ctx.result.metrics||[]).slice(0,2).map(m=>m.label);
+  const display=(c,v)=>{const entry=(c.choices||c.values||[]).find(x=>(Array.isArray(x)?x[0]:x?.value??x)===v);return entry?(Array.isArray(entry)?entry[1]:entry.label??entry):String(v)+(c.unit?" "+c.unit:"");};
+  const row=el("div","sx-options");const variants=[{result:ctx.result},...options];
+  for(const [i,o] of variants.entries()){const card=el("article");card.append(el("p","sx-kicker",String(i+1).padStart(2,"0")+" · "+(i?L("HIPÓTESIS","HIPÒTESI","HYPOTHESIS"):L("REFERENCIA","REFERÈNCIA","BASELINE"))),el("h4","",i?labelOf(o.c.label):L("Mantener la situación actual","Mantenir la situació actual","Keep current assumptions")));const ul=el("ul","exec-bullets");if(i)ul.append(el("li","",display(o.c,ctx.params[o.c.key])+" → "+display(o.c,o.v)));else ul.append(el("li","",L("Resultados del escenario ejecutado.","Resultats de l’escenari executat.","Results of the executed scenario.")));card.append(ul);
+   const values=el("div","sx-deltas");for(const label of metrics){const m=o.result.metrics.find(x=>x.label===label);if(!m)continue;const d=el("div");d.append(el("small","",labelOf(label)),el("strong","",m.value));values.append(d);}card.append(values);
+   if(i){const btn=makeButton(L("Probar esta decisión","Provar aquesta decisió","Try this decision"),async()=>{if(document.querySelector("#calculate:disabled,#run-analysis:disabled,#run-optimisation:disabled"))return;btn.disabled=true;btn.textContent=L("Probando hipótesis…","Provant hipòtesi…","Testing hypothesis…");try{await apply(cloneData(o.params));await run();}finally{if(btn.isConnected){btn.disabled=false;btn.textContent=L("Probar esta decisión","Provar aquesta decisió","Try this decision");}}},"sx-action");card.append(btn);}
+   row.append(card);}
+  sharedDecisions.append(row);const custom=el("div","custom-hypothesis");custom.append(makeButton(L("Plantear mi propia hipótesis","Plantejar la meva hipòtesi","Create my own hypothesis"),()=>{document.querySelector("#workbench .controls,#workbench .control-panel,#workbench")?.scrollIntoView({block:"start",behavior:"smooth"});},"sx-secondary"));sharedDecisions.append(custom);
+ }
  function refresh(){
   const ctx=read();if(!ctx?.result)return;
   if(state.context?.id!==ctx.id)log.replaceChildren();
@@ -344,6 +368,7 @@ export function installDecisionExperience({family,read,apply,run,simulate}){
   }
   impactBoard.hidden=!impactBoard.childElementCount;
   state.decision=evaluateDecision(ctx);
+  renderIndustryDecisions(ctx);
   badge.textContent=state.decision.status;badge.dataset.level=state.decision.level;
   headline.textContent=state.decision.level==="wait"?"Monitor before changing the plan":
    state.decision.level==="review"?"An exception needs human judgment":

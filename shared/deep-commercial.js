@@ -115,7 +115,7 @@ function installAssistantSize(lang){
  const head=pane.querySelector("header,.sc-guide-head");if(!head||head.querySelector(".dc-assistant-size"))return;
  const b=el("button","dc-assistant-size",L(lang,"Ampliar","Ampliar","Expand"));b.type="button";b.setAttribute("aria-expanded","false");
  b.onclick=()=>{const on=pane.classList.toggle("dc-assistant-expanded");b.textContent=on?L(lang,"Reducir","Reduir","Reduce"):L(lang,"Ampliar","Ampliar","Expand");b.setAttribute("aria-expanded",String(on));pane.querySelector("input,textarea")?.focus({preventScroll:true});};
- const close=head.querySelector("#sx-close,#agent-close,.sc-guide-close");if(close){close.textContent="−";close.before(b);close.addEventListener("click",()=>{pane.classList.remove("dc-assistant-expanded");b.textContent=L(lang,"Ampliar","Ampliar","Expand");b.setAttribute("aria-expanded","false");});}else head.append(b);
+ const close=head.querySelector("#sx-close,#agent-close,.sc-guide-close,.sj-guide-close");if(close){close.textContent="−";close.before(b);close.addEventListener("click",()=>{pane.classList.remove("dc-assistant-expanded");b.textContent=L(lang,"Ampliar","Ampliar","Expand");b.setAttribute("aria-expanded","false");});}else head.append(b);
 }
 
 function serviceNavigation(lang,f,id){const catalog=pathUrl("../industry-lab/services/",lang,{service:f.id});solutionNavigation({lang,context:f.title[lang],current:id,catalog,cases:f.paths.map(c=>({id:c.id,label:c.title[lang]||c.title.es,href:extraIds.has(c.id)?pathUrl("../industry-lab/services/",lang,{service:f.id,case:c.id,layer:"deep"}):pathUrl("../"+f.id+"/",lang,{case:c.id,from:"service-journey"})}))});}
@@ -129,10 +129,13 @@ export function mountServiceTail({lang,service,id,title,variables=[],method,solu
  // The older studio-specific delivery presentation is replaced by the same industry component.
  if(document.body.dataset.deepEngine==="studio"){
   for(const node of main.querySelectorAll("#workflow,#delivery,#limitations,section[aria-label='Bespoke consulting and engineering']"))node.classList.add("dc-replaced-delivery");
-  const impact=main.querySelector(".sc-impact-board"),decision=main.querySelector(".sc-decision"),scenarios=main.querySelector(".sc-scenarios"),toolbar=main.querySelector(".sc-toolbar");
-  for(const node of [impact,decision,scenarios])if(node)tail.before(node);
+  const impact=main.querySelector(".sc-impact-board"),decision=main.querySelector(".sc-decision"),scenarios=main.querySelector(".sc-scenarios"),toolbar=main.querySelector(".sc-toolbar"),newDecision=main.querySelector(".dc-service-decisions");const fast=document.getElementById("sc-fast-mode");if(fast)fast.checked=true;
+  if(newDecision)tail.before(newDecision);for(const node of [impact,decision,scenarios])if(node)node.classList.add("dc-replaced-delivery");
   let reportTools=main.querySelector(".dc-report-tools");const report=main.querySelector("#report,#executive-report");
-  if(!reportTools&&(toolbar||report)){reportTools=el("details","dc-report-tools");const summary=el("summary","",L(lang,"Informe y herramientas avanzadas","Informe i eines avançades","Report and advanced tools"));reportTools.append(summary);tail.after(reportTools);if(toolbar)reportTools.append(toolbar);if(report)reportTools.append(report);}
+  if(!reportTools&&(toolbar||report)){reportTools=el("details","dc-report-tools");const summary=el("summary","",L(lang,"Informe y herramientas avanzadas","Informe i eines avançades","Report and advanced tools"));reportTools.append(summary);tail.after(reportTools);if(toolbar)reportTools.append(toolbar);if(impact)reportTools.append(impact);if(decision)reportTools.append(decision);if(scenarios)reportTools.append(scenarios);if(report)reportTools.append(report);for(const node of [impact,decision,scenarios])node?.classList.remove("dc-replaced-delivery");}
   if(footer)main.append(footer);
+ }else if(document.body.dataset.deepEngine==="service"){
+ const decisions=main.querySelector("#compare-plans");if(decisions){decisions.classList.add("sx-decisions","dc-service-decisions");const h=decisions.querySelector(":scope>h2"),k=decisions.querySelector(":scope>.kicker");if(h){let head=decisions.querySelector(":scope>header");if(!head){head=el("header");decisions.prepend(head);}h.textContent=L(lang,"Conclusiones y decisiones a tomar","Conclusions i decisions a prendre","Conclusions and decisions");h.classList.add("dc-decision-heading");if(k)head.append(k);head.append(h);}const choices=decisions.querySelector("#choices");choices?.classList.add("sx-options");tail.before(decisions);}
+ let reportTools=main.querySelector(".dc-report-tools");const source=main.querySelector("#source-panel"),records=main.querySelector("#records")?.closest("section"),reference=main.querySelector("#reference");if(!reportTools&&(source||records)){reportTools=el("details","dc-report-tools");reportTools.append(el("summary","",L(lang,"Datos, informe y herramientas avanzadas","Dades, informe i eines avançades","Data, report and advanced tools")));tail.after(reportTools);for(const n of [reference,source,records])if(n)reportTools.append(n);}if(footer)main.append(footer);
  }
 }

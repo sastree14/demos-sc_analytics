@@ -1,0 +1,20 @@
+name: Specialized editorial QA
+on:
+  push:
+    branches: [qa/editorial-specialized-20261211]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm test
+      - run: |
+          python -m pip install playwright==1.56.0
+          python -m playwright install chromium --with-deps
+          python tests/editorial-specialized-qa.py

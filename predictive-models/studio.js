@@ -1,3 +1,4 @@
+import {installMetricExplorer} from "../shared/scenario-view.js";
 import {bindTimeline,localAxisLabel,commercialVisualCSS} from "../shared/commercial-visuals.js";
 import {preferredLanguage} from "../industry-lab/language.js";
 import {installStudioPresentation} from "../shared/deep-commercial.js";
@@ -248,7 +249,7 @@ function renderCase(r){
  const actions=$("decision-actions");actions.replaceChildren();
  r.decision.actions.forEach((a,i)=>{const row=dom("div","action-item");row.append(dom("span","action-icon",i+1),dom("span","",a));actions.append(row)});
  renderReport(r);
- experience.refresh();refreshPresentation();
+ experience.refresh();refreshPresentation();const explorerHost=document.querySelector(".main-chart-panel");if(explorerHost)installMetricExplorer(explorerHost,{lang:preferredLanguage("es"),baseline:runCase(active,initial[active]).metrics,current:r.metrics,id:"predictive-scenario"});
 }
 function renderReport(r){
  const idx=String(cases.findIndex(x=>x.id===r.case.id)+1).padStart(2,"0");

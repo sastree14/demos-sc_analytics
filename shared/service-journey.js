@@ -1,3 +1,4 @@
+import {installMetricExplorer} from "./scenario-view.js";
 import {polishServiceDeep} from "./deep-commercial.js";
 import {serviceProfile,paletteFor,visualStyle,commercialVisualCSS,visualIcon,attachPresets,forecastExplorer,segmentedComparison,localAxisLabel,finalPresentationCSS,startingPanel} from "./commercial-visuals.js";
 import {SERVICE_MODEL_PLAIN_COPY} from "./service-model-plain-copy.js";
@@ -153,7 +154,7 @@ function display(v,c){
 }
 function controlHtml(c){
  const v=draft[c.key],label=ctlLabel(c),hint=c.hint||L('Modifica este valor y aplica la hipótesis para ver su efecto en las métricas.','Modifica aquest valor i aplica la hipòtesi per veure l’efecte.','Change this value and apply the hypothesis to see its effect.');
- return '<div class="control"><label for="ctrl-'+E(c.key)+'">'+E(label)+'</label><output id="out-'+E(c.key)+'">'+E(display(v,c))+'</output>'+(c.kind==='range'?'<input id="ctrl-'+E(c.key)+'" data-control="'+E(c.key)+'" type="range" min="'+E(c.min)+'" max="'+E(c.max)+'" step="'+E(c.step||1)+'" value="'+E(v)+'">':'<select id="ctrl-'+E(c.key)+'" data-control="'+E(c.key)+'">'+(c.values||c.choices||[]).map(([k,n],i)=>'<option value="'+i+'" '+(v===k?'selected':'')+'>'+E(commercialOption(n))+'</option>').join('')+'</select>')+(!publicView&&!deep?(serviceControlExample(c)?'<p class="se-control-example">'+E(serviceControlExample(c))+'</p>':''):(c.hint?'<details class="sj-input-help"><summary><i aria-hidden="true">i</i>'+E(L('Qué significa','Què significa','What it means'))+'</summary><p>'+E(hint)+'</p></details>':''))+'</div>';
+ return '<div class="control"><label for="ctrl-'+E(c.key)+'">'+E(label)+'</label><output id="out-'+E(c.key)+'">'+E(display(v,c))+'</output>'+(c.kind==='range'?'<input id="ctrl-'+E(c.key)+'" data-control="'+E(c.key)+'" type="range" min="'+E(c.min)+'" max="'+E(c.max)+'" step="'+E(c.step||1)+'" value="'+E(v)+'">':'<select id="ctrl-'+E(c.key)+'" data-control="'+E(c.key)+'">'+(c.values||c.choices||[]).map(([k,n],i)=>'<option value="'+i+'" '+(v===k?'selected':'')+'>'+E(commercialOption(n))+'</option>').join('')+'</select>')+(!publicView&&!deep?(serviceControlExample(c)?'<p class="se-control-example">'+E(serviceControlExample(c))+'</p>':''):(deep&&c.hint?'<p class="sv-help">'+E(hint)+'</p>':c.hint?'<details class="sj-input-help"><summary><i aria-hidden="true">i</i>'+E(L('Qué significa','Què significa','What it means'))+'</summary><p>'+E(hint)+'</p></details>':''))+'</div>';
 }
 function paintControls(){
  $('controls').innerHTML=visible.map(controlHtml).join('');
@@ -399,7 +400,7 @@ function renderOutput(){
    $('choices').querySelector('[data-option="'+activePlan+'"]')?.closest('article')?.setAttribute('tabindex','-1');
    $('choices').querySelector('[tabindex="-1"]')?.focus({preventScroll:true});
  });
- if(deep){$('method').textContent=(result.methodology||'').replace(/\b(synthetic|sintétic[oa]s?|simulated)\s*/gi,'');$('records').innerHTML=renderTable(result);}else{const next=document.querySelector('.sj-next .btn');if(next){const u=new URL(advancedHref(selected),location.href);if(!publicView)u.searchParams.set('params',JSON.stringify(executed));next.href=u.href;}}
+ if(deep){installMetricExplorer($('output'),{lang,baseline:baseResult.metrics,current:result.metrics,label:metricName,sourceLang:"en",id:"service-scenario"});$('method').textContent=(result.methodology||'').replace(/\b(synthetic|sintétic[oa]s?|simulated)\s*/gi,'');$('records').innerHTML=renderTable(result);}else{const next=document.querySelector('.sj-next .btn');if(next){const u=new URL(advancedHref(selected),location.href);if(!publicView)u.searchParams.set('params',JSON.stringify(executed));next.href=u.href;}}
  const prompts=[['decision',L('¿Qué decisión puedo tomar?','Quina decisió puc prendre?','What can I decide?')],['compare',L('¿Qué cambia entre A, B y C?','Què canvia entre A, B i C?','What changes between A, B and C?')],['chart',L('¿Cómo leo el gráfico?','Com llegeixo el gràfic?','How do I read the chart?')],...result.metrics.map((m,i)=>[String(i),metricName(m)])];
  $('guide-prompts').innerHTML=prompts.map(([key,label])=>`<button type="button" data-topic="${key}">${E(label)}</button>`).join('');
  $('guide-prompts').querySelectorAll('button').forEach(button=>button.onclick=()=>answerGuide(button.dataset.topic,button.textContent));

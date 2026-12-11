@@ -130,7 +130,7 @@ export function mountServiceTail({lang,service,id,title,variables=[],method,solu
  if(document.body.dataset.deepEngine==="studio"){
   for(const node of main.querySelectorAll("#workflow,#delivery,#limitations,section[aria-label='Bespoke consulting and engineering']"))node.classList.add("dc-replaced-delivery");
   const impact=main.querySelector(".sc-impact-board"),decision=main.querySelector(".sc-decision"),scenarios=main.querySelector(".sc-scenarios"),toolbar=main.querySelector(".sc-toolbar"),newDecision=main.querySelector(".dc-service-decisions");const fast=document.getElementById("sc-fast-mode");if(fast)fast.checked=true;
-  if(newDecision)tail.before(newDecision);for(const node of [impact,decision,scenarios])if(node)node.classList.add("dc-replaced-delivery");
+  if(newDecision)tail.before(newDecision);
   let reportTools=main.querySelector(".dc-report-tools");const report=main.querySelector("#report,#executive-report");
   if(!reportTools&&(toolbar||report)){reportTools=el("details","dc-report-tools");const summary=el("summary","",L(lang,"Informe y herramientas avanzadas","Informe i eines avançades","Report and advanced tools"));reportTools.append(summary);tail.after(reportTools);if(toolbar)reportTools.append(toolbar);if(impact)reportTools.append(impact);if(decision)reportTools.append(decision);if(scenarios)reportTools.append(scenarios);if(report)reportTools.append(report);for(const node of [impact,decision,scenarios])node?.classList.remove("dc-replaced-delivery");}
   if(footer)main.append(footer);

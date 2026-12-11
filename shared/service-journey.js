@@ -73,7 +73,7 @@ const serviceCopy={
 };
 const altCopy=serviceCopy[service.id],hook=lang==='es'?service.hook:altCopy[lang==='ca'?0:1],lead=lang==='es'?service.lead:altCopy[lang==='ca'?2:3];
 const localizedCase=c=>lang==='es'?(c.calculate?c.act:c.why):c.calculate?title(c):extraCopy[c.id]?.[lang==='ca'?0:1]||(lang==='en'?originalCase(c).short:L(c.why,'Explora com aquesta capacitat ajuda a prendre decisions a partir de dades i restriccions.',c.why));
-const header=()=>'<header class="sj-header"><a class="sj-brand" href="'+E(hub)+'"><img src="https://www.sc-analytics.io/brand/logo-white.png" alt="" width="88" height="53"><span><b>SC-Analytics</b><small>'+E(title(service))+'</small></span></a><nav aria-label="'+E(L('Navegación principal','Navegació principal','Main navigation'))+'"><a href="'+E(hub)+'">'+E(txt.all)+'</a><a data-industry-picker href="'+E(industries)+'">'+E(txt.industries)+'</a><a class="contact" href="'+E(contact)+'">'+E(txt.contact)+'</a><select id="lang" aria-label="Idioma / Language">'+[['es','ES'],['ca','CAT'],['en','EN']].map(([k,v])=>'<option value="'+k+'" '+(k===lang?'selected':'')+'>'+v+'</option>').join('')+'</select></nav></header>';
+const header=()=>'<header class="sj-header j-header"><a class="sj-brand j-brand" href="'+E(hub)+'"><img src="https://www.sc-analytics.io/brand/logo-white.png" alt="" width="88" height="53"><span><b>SC-Analytics</b><small>'+E(title(service))+'</small></span></a><nav aria-label="'+E(L('Navegación principal','Navegació principal','Main navigation'))+'"><a href="'+E(hub)+'">'+E(txt.all)+'</a><a data-industry-picker href="'+E(industries)+'">'+E(txt.industries)+'</a><a class="contact" href="'+E(contact)+'">'+E(txt.contact)+'</a><select id="lang" aria-label="Idioma / Language">'+[['es','ES'],['ca','CAT'],['en','EN']].map(([k,v])=>'<option value="'+k+'" '+(k===lang?'selected':'')+'>'+v+'</option>').join('')+'</select></nav></header>';
 const steps=n=>'<nav class="steps" aria-label="'+E(L('Camino de exploración','Camí d’exploració','Exploration path'))+'"><a class="'+(n===1?'active':'')+'" href="'+E(href())+'">1 · '+E(txt.understand)+'</a>'+(selected?'<a class="'+(n===2?'active':'')+'" href="'+E(href(selected))+'">2 · '+E(txt.try)+'</a>':'<span>2 · '+E(txt.try)+'</span>')+'<span class="'+(n===3?'active':'')+'">3 · '+E(txt.deep)+'</span></nav>';
 const end=()=>'<section class="sj-end"><p class="kicker">SC-ANALYTICS</p><h2>'+E(L('Tu problema. Tu contexto. Tu solución.','El teu problema. El teu context. La teva solució.','Your problem. Your context. Your solution.'))+'</h2><p>'+E(L('No vendemos un producto cerrado. Diseñamos, desarrollamos e integramos la solución contigo, adaptada a tus datos, procesos y tecnología, con acompañamiento y soporte.','No venem un producte tancat. Dissenyem, desenvolupem i integrem la solució amb tu, adaptada a les teves dades, processos i tecnologia.','We do not sell a packaged product. We design, build and integrate a solution with your team, tailored to your data, workflows and technology, with ongoing support.'))+'</p>'+btn(contact,L('Hablemos de tu caso, sin compromiso','Parlem del teu cas, sense compromís','Discuss your challenge, no obligation'))+'</section><footer class="sj-footer">SC-Analytics · '+E(txt.honest)+' · <a href="'+E(hub)+'">'+E(txt.all)+'</a></footer>';
 const newGroupNames={
@@ -279,7 +279,7 @@ function serviceEditorial(){
  document.body.dataset.serviceEditorial="true";visualStyle(document.body,commercialProfile);
  const area=document.createElement("section");area.className="se-context";
  const narrative=SERVICE_NARRATIVE[selected.id]?.[lang];
- const context=L("En este caso puedes ajustar: ","En aquest cas pots ajustar: ","In this case you can adjust: ")+visible.map(c=>ctlLabel(c).toLowerCase()).join(", ")+".";
+ const context=(lang==="es"?selected.why:narrative?.[0])||L("En este caso puedes ajustar: ","En aquest cas pots ajustar: ","In this case you can adjust: ")+visible.map(c=>ctlLabel(c).toLowerCase()).join(", ")+".";
  const outcome=L("Observa especialmente: ","Observa especialment: ","Focus on: ")+baseResult.metrics.slice(0,2).map(m=>metricName(m).toLowerCase()).join(L(" y "," i "," and "))+".";
  const plainModel=(SERVICE_MODEL_PLAIN_COPY[service.id+"/"+selected.id]||SERVICE_MODEL_PLAIN_COPY[selected.id])?.[lang]||SERVICE_NARRATIVE[selected.id]?.[lang]?.[1]||title(selected);
  const modelFacts=[plainModel,...visible.map(c=>ctlLabel(c)+": "+display(base[c.key],c))];
@@ -429,7 +429,7 @@ function answerGuide(topic,question){
 function runHypothesis(){
  calculate();$('status').textContent=txt.done;
 }
-function advancedHref(c){if(publicView)return contact;return extraIds.has(c.id)?href(c,'deep'):new URL('../'+service.id+'/?case='+encodeURIComponent(c.id)+'&lang='+lang+'&from=service-journey#workbench',import.meta.url).href;}
+function advancedHref(c){if(publicView)return contact;return extraIds.has(c.id)?href(c,'deep'):new URL('../'+service.id+'/?case='+encodeURIComponent(c.id)+'&lang='+lang+'&from=service-journey',import.meta.url).href;}
 function tryPage(){
  const sourceHeads={
  'predictive-models':['Histórico de negocio','Variables del proceso','Validación'],optimization:['Recursos y costes','Límites operativos','Objetivo del equipo'],

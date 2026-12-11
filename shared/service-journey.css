@@ -66,9 +66,8 @@
 /* Services use the actual industry discovery components, not a parallel card layout. */
 body[data-service-overview] {background:#fff;--font-display:"Playfair Display",Georgia,serif;--font-body:Inter,Arial,sans-serif}
 body[data-service-overview] .j-hero{--dark:#205655}
-body[data-service-overview] .j-width{max-width:1440px;width:100%;margin-inline:auto;padding-inline:clamp(16px,3vw,44px)}
+body[data-service-overview] .j-width{max-width:1360px;width:100%;margin-inline:auto;padding-inline:24px}
 body[data-service-overview] .j-hero h1,body[data-service-overview] .j-expert strong,body[data-service-overview] .j-section>h2,body[data-service-overview] .j-group-title{font-family:var(--font-display)}
-body[data-service-overview] .j-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 body[data-service-overview] .j-section{padding:34px 0}
 body[data-service-overview] .j-group{margin:26px 0 42px}
 body[data-service-overview] .j-expert{font:inherit;text-align:left;cursor:pointer}
@@ -92,5 +91,10 @@ body[data-service-case] .guide-pane header h2{flex:1}
 body[data-service-case] .dc-inline-guide-launch{position:fixed;right:20px;bottom:24px;min-height:54px;padding:12px 19px;background:#205655;color:white;font:650 15px/1.3 Inter,Arial,sans-serif;border:2px solid #e1efed;border-radius:10px;box-shadow:0 6px 24px #143b4750;z-index:1090;cursor:pointer}
 body.sj-assistant-active .dc-inline-guide-launch{display:none!important}
 @media(min-width:1450px){body[data-service-case].sj-assistant-active main{padding-right:425px!important}}
-@media(max-width:1000px){body[data-service-overview] .j-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){body[data-service-overview] .j-grid{grid-template-columns:1fr}body[data-service-case] .se-context>h2::before,body[data-service-case] .se-context>h2::after{display:none}}
+
+body[data-service-case] .sj-case-band .sj-back{background:#fff;color:#205655;border-color:#acc9c7}
+body[data-service-case] .sj-case-band .sj-full{margin-right:auto}
+body[data-service-case] .sj-case-band .sj-assistant-open{margin-left:0}
+body[data-service-case] .cv-start-final .cv-kpi-copy{overflow:visible}
+body[data-service-case] .cv-start-final .cv-kpi-value>span{overflow-wrap:normal}

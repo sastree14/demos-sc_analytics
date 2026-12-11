@@ -148,7 +148,7 @@ function renderInputs(){
   const hint=document.createElement("div");hint.className="range-labels";
   const left=document.createElement("span");left.textContent=format(input.min,input.unit);
   const right=document.createElement("span");right.textContent=format(input.max,input.unit);
-  hint.append(left,right);const meaning=document.createElement("details");meaning.className="deep-control-origin";const summary=document.createElement("summary");summary.textContent=word("Qué significa este valor","Què significa aquest valor","What this value means");const p=document.createElement("p");p.textContent=inputOrigin(problem.model,input,language);meaning.append(summary,p);wrap.append(top,slider,hint,meaning);container.append(wrap);
+  hint.append(left,right);const meaning=document.createElement("p");meaning.className="deep-control-origin";meaning.textContent=inputOrigin(problem.model,input,language);wrap.append(top,slider,hint,meaning);container.append(wrap);
  }
 }
 function metricCard(m){
@@ -161,7 +161,7 @@ function renderResults(){
  const container=$("metrics");container.replaceChildren();
  result.metrics.forEach(m=>container.append(metricCard(m)));
  $("warnings").replaceChildren();
- const warnings=[result.warning];if(["SC05","SC09","SC12","SC16"].includes(sector.code))warnings.push(t("noRegulated"));
+ const warnings=[result.warning];const detail=$("detail-rows").closest("details");if(detail){const section=document.createElement("section");section.className="details-table dc-detail-table";const heading=document.createElement("h3");heading.dataset.i18n="table";heading.textContent=t("table");section.append(heading,...Array.from(detail.children).filter(n=>n.tagName!=="SUMMARY"));detail.replaceWith(section);}const detailSection=$("detail-rows").closest(".dc-detail-table");document.querySelector(".dc-regulatory-note")?.remove();if(detailSection&&["SC05","SC09","SC12","SC16"].includes(sector.code)){const note=document.createElement("p");note.className="dc-regulatory-note";note.textContent=t("noRegulated");detailSection.after(note);}
  for(const warning of warnings.filter(Boolean)){
   const alert=document.createElement("div");alert.className="warning";alert.textContent=language==="es"?warning:(WARNING_TRANSLATIONS[warning]?.[language==="ca"?0:1]||warning);$("warnings").append(alert);
  }

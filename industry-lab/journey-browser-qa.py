@@ -16,6 +16,8 @@ try:
         errors=[]
         page.on("pageerror",lambda e: errors.append(str(e)))
         checked=0
+        advanced_checked=0
+        widths=[390,768,1024,1366,1440,1920]
         for n in range(1,19):
             path=f"/industry-lab/sc{n:02d}"
             page.goto(base+path+"/overview/?lang=es",wait_until="domcontentloaded")
@@ -61,6 +63,33 @@ try:
                 link=page.locator(".j-next a").get_attribute("href")
                 assert "view=single" in link and "from=" in link,href
                 checked+=1
+                # Every specialized route, at alternating phone/tablet/laptop/monitor widths.
+                page.set_viewport_size({"width":widths[(checked-1)%len(widths)],"height":960})
+                page.goto(base+link,wait_until="domcontentloaded")
+                page.locator("body.journey-single").wait_for(state="attached")
+                page.locator(".deep-case-context").wait_for(state="visible")
+                page.locator("link#deep-commercial-style").wait_for(state="attached")
+                page.wait_for_function("() => Array.from(document.styleSheets).some(s=>s.href&&s.href.includes('deep-commercial.css'))")
+                assert not page.locator(".dc-journey-actions").is_visible() if page.locator(".dc-journey-actions").count() else True,link
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+2"),link
+                assert page.locator(".dc-context-summary").is_visible(),link
+                if n==1:
+                    assert page.locator("#view-panel").is_visible(),link
+                else:
+                    assert page.locator(".dc-detail-table").is_visible(),link
+                    assert page.locator(".deep-control-origin").count()==page.locator("#input-grid input").count(),link
+                    if page.locator(".custom-view-details").count():
+                        assert page.locator(".custom-view-details").evaluate("el=>el.tagName==='SECTION'"),link
+                launch=page.locator("#agent-launch" if n==1 else "#sx-launch")
+                if launch.is_visible(): launch.click()
+                resize=page.locator(".dc-assistant-size").first
+                assert resize.is_visible(),link
+                assert resize.evaluate("el=>el.scrollWidth<=el.clientWidth+1"),link
+                resize.click()
+                assert resize.get_attribute("aria-expanded")=="true",link
+                resize.click()
+                advanced_checked+=1
+                page.set_viewport_size({"width":1440,"height":960})
             page.goto(base+link,wait_until="domcontentloaded")
             page.locator("body.journey-single").wait_for(state="attached")
             back=page.locator("a.nav-industries").first.get_attribute("href")
@@ -74,7 +103,7 @@ try:
             page.wait_for_function("() => Array.from(document.querySelectorAll('.decision-options>article,.sx-options>article')).some(e=>getComputedStyle(e).backgroundColor==='rgb(233, 241, 251)')")
             assert len(set(cards.evaluate_all("(els)=>els.map(e=>getComputedStyle(e).backgroundColor)")))==3,n
         assert not errors,errors[:10]
-        print(f"Verified {checked} case journeys and 18 isolated advanced views")
+        print(f"Verified {checked} case journeys and {advanced_checked} responsive specialized views")
         browser.close()
 finally:
     server.shutdown()

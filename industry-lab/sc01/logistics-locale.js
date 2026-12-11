@@ -2,6 +2,9 @@
 import {LOG_ROUTES,LOG_CASES,LOG_MODELS} from "../journey-impact.js";
 import {sectorText} from "../i18n.js";
 const rows=[
+["PRUEBA UNA DECISIÓN","PROVA UNA DECISIÓ","TRY A DECISION"],
+["Personalizar la visualización","Personalitzar la visualització","Customise the visualisation"],
+["Elige la fuente, el indicador y los filtros. Esta vista no recalcula el modelo.","Tria la font, l’indicador i els filtres. Aquesta vista no recalcula el model.","Choose the source, metric and filters. This view does not recalculate the model."],
 ["Logística y transporte","Logística i transport","Logistics & transport"],
 ["SOLUCIONES SECTORIALES","SOLUCIONS SECTORIALS","INDUSTRY SOLUTIONS"],
 ["Optimiza rutas, anticipa retrasos y dimensiona la flota sin perder de vista el margen.","Optimitza rutes, anticipa retards i dimensiona la flota sense perdre de vista el marge.","Optimise routes, anticipate delays and size your fleet while protecting margins."],

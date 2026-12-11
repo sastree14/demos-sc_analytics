@@ -406,3 +406,17 @@ body[data-deep-engine="service"] .sj-width{max-width:1400px!important}
 body[data-deep-engine="service"] .case-head.dc-editorial-hero h1{font-family:var(--dc-display)!important}
 body[data-deep-commercial] .cv-start-final .cv-kpi-copy>strong.cv-kpi-value{display:flex!important;flex-wrap:wrap;align-items:baseline;gap:0 .25em;white-space:normal!important;line-height:1.28}
 body[data-deep-commercial] .cv-start-final .cv-kpi-value>span{display:inline-block;font:inherit;color:inherit;white-space:nowrap;max-width:100%}
+
+/* Explicitly opening an assistant must never leave it collapsed under the hero or footer. */
+body[data-deep-commercial] :is(#sx-agent,#agent-dock,.sc-guide,.guide-pane)[hidden]{display:none!important}
+body[data-deep-commercial] :is(#sx-agent,#agent-dock,.sc-guide,.guide-pane):not([hidden]){position:fixed!important;top:clamp(12px,4vh,36px)!important;bottom:18px!important;right:16px!important;left:auto!important;width:min(405px,calc(100vw - 32px))!important;height:auto!important;max-height:calc(100dvh - 48px)!important;display:flex!important;flex-direction:column!important;visibility:visible!important;opacity:1!important;z-index:1110!important;overflow:auto!important}
+body[data-deep-commercial] :is(#sx-agent,#agent-dock,.sc-guide,.guide-pane).dc-assistant-expanded:not([hidden]){width:min(650px,calc(100vw - 32px))!important}
+body[data-deep-commercial] :is(.agent-body,.sx-agent-body,.sc-guide-log){flex:1;min-height:0;overflow:auto}
+body[data-deep-commercial] :is(#sx-agent,#agent-dock) form{display:flex!important;visibility:visible!important}
+body[data-deep-commercial] .dc-replaced-delivery{display:none!important}
+body[data-deep-commercial] .dc-report-tools{margin:24px 0;border:1px solid #cbdcde;border-radius:10px;background:#fff;padding:16px}
+body[data-deep-commercial] .dc-report-tools>summary{cursor:pointer;font:650 16px/1.4 var(--dc-font);color:#205655}
+body[data-deep-commercial] .dc-service-tail{min-width:0}
+body[data-deep-commercial] :is(.sc-impact-board,.sc-decision,.sc-scenarios){margin:24px 0!important;max-width:none!important;border:1px solid #cbdcde;border-radius:12px;background:white;padding:clamp(16px,2.5vw,28px)}
+body[data-deep-commercial] :is(.sc-impact-board h3,.sc-decision h3,.sc-scenarios h3){font:600 clamp(24px,2.5vw,32px)/1.3 var(--dc-display)!important;color:#173f4d}
+@media(max-width:800px){body[data-deep-commercial] :is(.sc-decision,.sc-scenario-slots){grid-template-columns:minmax(0,1fr)!important}}

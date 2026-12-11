@@ -13,6 +13,7 @@ export function assistantGeometry({headerBottom,roleBottom,closingTop,viewportHe
 }
 export function placeAssistant({dock,launch,header,roles,closing,desktop}){
  if(!dock||!header||!roles||!closing)return;
+ if(document.body.dataset.deepCommercial){dock.style.setProperty("--assistant-top","24px");dock.style.setProperty("--assistant-height",Math.max(200,window.innerHeight-42)+"px");dock.classList.remove("assistant-compact","assistant-header-only","assistant-vanished");dock.inert=false;dock.querySelectorAll("form,.agent-body,.sx-agent-body").forEach(n=>n.inert=false);if(launch){launch.classList.remove("assistant-vanished");launch.inert=false;}return;}
  const h=header.getBoundingClientRect(),r=roles.getBoundingClientRect(),c=closing.getBoundingClientRect();
  const g=assistantGeometry({headerBottom:h.bottom,roleBottom:r.bottom,closingTop:c.top,viewportHeight:window.innerHeight,documentHeight:document.documentElement.scrollHeight,closingDocumentTop:c.top+window.scrollY,desktop,mobileSmall:window.innerWidth<=600});
  dock.style.setProperty("--assistant-top",Math.round(g.top)+"px");

@@ -380,4 +380,4 @@ $("download-report").addEventListener("click",experience.downloadFullReport);
 const deepQuery=new URLSearchParams(location.search);const deepCase=deepQuery.get("case");
 renderCards();selectCase(cases.some(c=>c.id===deepCase)?deepCase:"demand");
 if(deepQuery.get("from")==="service-journey"&&deepQuery.get("params")){try{const p=JSON.parse(deepQuery.get("params"));for(const s of controlDescriptor(byId(active).kind)){if(s.kind==="slider"&&Number.isFinite(p[s.key]))inputs[s.key]=Math.max(s.min,Math.min(s.max,p[s.key]));else if((s.choices||[]).some(v=>v[0]===p[s.key]))inputs[s.key]=p[s.key];}controlsForCase();renderCase(runCase(active,inputs));}catch{}}
-refreshPresentation=installStudioPresentation("predictive-models",()=>active,id=>runCase(id,initial[id]));
+refreshPresentation=installStudioPresentation("predictive-models",()=>active,id=>runCase(id,initial[id]),()=>({result,controls:controlDescriptor(byId(active).kind)}));

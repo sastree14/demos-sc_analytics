@@ -213,4 +213,4 @@ $("download-report").addEventListener("click",experience.downloadFullReport);
 const deepQuery=new URLSearchParams(location.search);const deepCase=deepQuery.get("case");
 paintCases();choose(module.cases.some(c=>c.id===deepCase)?deepCase:active,false);
 if(deepQuery.get("from")==="service-journey"&&deepQuery.get("params")){try{const p=JSON.parse(deepQuery.get("params"));for(const s of getCase(active).inputs){if(s.kind==="range"&&Number.isFinite(p[s.key]))inputs[s.key]=Math.max(s.min,Math.min(s.max,p[s.key]));else if((s.values||[]).some(v=>v[0]===p[s.key]))inputs[s.key]=p[s.key];}paintControls();paint(runModule(active,inputs));}catch{}}
-refreshPresentation=installStudioPresentation(module.id,()=>active,id=>runModule(id,getInitial(id)));
+refreshPresentation=installStudioPresentation(module.id,()=>active,id=>runModule(id,getInitial(id)),()=>({result:snapshot,controls:getCase(active).inputs}));

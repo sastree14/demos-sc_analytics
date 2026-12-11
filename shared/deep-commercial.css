@@ -366,3 +366,29 @@ body[data-deep-commercial] .deep-case-context .dc-section-icon svg{width:24px;he
 body[data-deep-commercial] .dc-regulatory-note{margin-top:0}
 body[data-deep-commercial] .dc-detail-table+.dc-regulatory-note{font-size:12px}
 body[data-deep-commercial] .sv-bar{transition:width .18s ease,left .18s ease}
+
+/* Consistent solution index and prominent assistant. */
+body[data-deep-commercial] :is(.cv-start-final .cv-start-grid strong,.metric-value,.metric strong,.kpi strong,.kpi-value){white-space:nowrap!important;overflow-wrap:normal!important;word-break:normal!important;font-variant-numeric:tabular-nums}
+body[data-deep-commercial] :is(.metric-row,#metrics,.metric-grid,.kpi-grid)>*{container-type:inline-size;min-width:0}
+body[data-deep-commercial] :is(.metric-row,#metrics,.metric-grid,.kpi-grid) :is(.metric-value,.metric strong,.kpi strong,.kpi-value){font-size:clamp(13px,11cqi,30px)!important;letter-spacing:-.04em}
+body[data-deep-commercial] :is(.dc-prominent-assistant,#sx-launch,.agent-launch,.sc-guide-trigger):not([hidden]){position:fixed!important;inset:auto 20px 24px auto!important;transform:none!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;min-width:180px!important;max-width:calc(100vw - 32px);width:auto!important;height:auto!important;min-height:54px!important;padding:14px 19px!important;border-radius:12px!important;background:#205655!important;color:#fff!important;border:2px solid #e1efed!important;box-shadow:0 6px 24px #143b4770!important;z-index:1090!important;font:700 15px/1.2 var(--dc-font)!important;writing-mode:horizontal-tb!important;white-space:normal!important;cursor:pointer}
+body[data-deep-commercial] .dc-prominent-assistant:focus-visible,.dc-solution-nav button:focus-visible,.dc-case-dialog a:focus-visible{outline:3px solid #75b8d5;outline-offset:3px}
+.dc-solution-nav{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px clamp(16px,3vw,42px);background:#f5f8f8;border-bottom:1px solid #cbdcde;z-index:20;color:#173f4d}
+.dc-solution-nav button,.dc-nav-catalog{font:650 14px/1.35 system-ui,sans-serif;min-height:42px;padding:10px 15px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #bfd2d6;border-radius:8px;background:#fff;color:#194951;text-decoration:none;cursor:pointer}
+.dc-solution-nav .dc-case-index{background:#205655;color:white;border-color:#205655}
+.dc-solution-nav .dc-nav-assistant{margin-left:auto;background:#e1eeec;border-color:#a9c8c4}
+.dc-case-count{font:600 13px system-ui,sans-serif;color:#59727a}
+.dc-section-links{display:flex;flex-wrap:wrap;gap:7px;flex-basis:100%}
+.dc-section-links button{min-height:34px;padding:7px 12px;font-size:13px;border-color:#dbe5e6;background:transparent}
+.dc-case-dialog{width:min(920px,94vw);max-height:85dvh;overflow:auto;box-sizing:border-box;padding:24px;border:1px solid #b9d1d4;border-radius:16px;background:white;color:#173f4d;box-shadow:0 12px 45px #163c4750}
+.dc-case-dialog::backdrop{background:#102b3b90}
+.dc-case-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.dc-case-dialog-head h2{font:600 clamp(24px,3vw,34px)/1.2 Georgia,serif;margin:0}
+.dc-case-dialog-head button{width:42px;height:42px;border:1px solid #bdcfd3;border-radius:8px;background:white;color:#173f4d;font-size:25px;cursor:pointer}
+.dc-case-dialog-context{color:#56727c}
+.dc-case-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:10px;margin:18px 0}
+.dc-case-link{display:flex;align-items:center;gap:10px;padding:14px;border:1px solid #d5e0e2;border-radius:9px;color:#214b55;text-decoration:none;background:#f5f8f8;font:500 14px/1.4 system-ui,sans-serif}
+.dc-case-link span{font-size:12px;color:#56727c}.dc-case-link[aria-current=page]{border:2px solid #205655;background:#e3efec}
+body[data-deep-commercial] [id],body[data-deep-commercial] .dc-editorial-context{scroll-margin-top:25px}
+@media(max-width:600px){.dc-solution-nav .dc-nav-assistant{margin-left:0}.dc-section-links{flex-wrap:nowrap;overflow-x:auto;padding-bottom:5px}.dc-section-links button{white-space:nowrap}.dc-case-dialog{padding:16px}}
+@media print{.dc-solution-nav,.dc-prominent-assistant{display:none!important}}

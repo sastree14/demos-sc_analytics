@@ -119,3 +119,6 @@ body{font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:16px;color:#172c3b;
 .industry-grid .industry-entry p {font-size:16px!important;line-height:1.45}
 .industry-grid .release-action,.industry-grid .release-status {font-size:15px}
 @media(max-width:550px){.industry-grid{grid-template-columns:minmax(0,1fr)}.industry-grid .industry-entry h3{font-size:22px!important}}
+
+/* Shared catalogue geometry: only availability differs. */
+.industry-card .industry-entry{min-height:280px}.industry-card .release-status{margin-top:auto}.industry-card .release-action{align-self:center;min-height:22px}.industry-card.industry-locked .release-icon{filter:none!important;opacity:.8!important}.industry-card.industry-locked .release-lock{background:#183c49;color:#fff;box-shadow:0 2px 9px #163c4960}.industry-card.industry-locked .industry-entry::after{content:"";min-height:22px}.industry-card.industry-locked .industry-entry{cursor:default}

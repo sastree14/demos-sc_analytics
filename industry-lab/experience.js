@@ -1,3 +1,4 @@
+import {caseHref} from "../shared/solution-navigation.js";
 import {scenarioStory} from "./journey-story.js";
 import {COMMERCIAL_MODEL_COPY} from "./commercial-model-copy.js";
 import {visualIcon} from "../shared/commercial-visuals.js";
@@ -120,7 +121,7 @@ function renderCase(rebuildControls=true){
  const ix=language==="es"?0:language==="ca"?1:2,copy=EXTRA_COPY[problem.model],formula=COMMERCIAL_MODEL_COPY[problem.model]?.[language]||modelMechanism(problem.model,language,"",copy?.method?.[ix]||EXPLANATIONS[problem.model]?.[ix]),limits=modelLimits(problem.model,language,result.limitations,copy?.limits?.[ix]||CONSTRAINTS[problem.model]?.[ix]);installCaseContext($("input-grid"),{title:word("Entiende el escenario","Entén l’escenari","Understand the scenario"),story:caseEconomics(problem.model,language)||scenarioStory(problem.model,language,caseName(problem),description),formula,limits,inputs:MODELS[problem.model].inputs.map(d=>({label:tr(d.label),value:format(lastValues[d.key],d.unit)})),lang:language});
  $("unsaved").hidden=true;
  if(executive)executive.update();
- polishIndustry(language,sectorName(),{id:problem.id,title:caseName(problem),story:scenarioStory(problem.model,language,caseName(problem),caseEconomics(problem.model,language)||COMMERCIAL_MODEL_COPY[problem.model]?.[language]||description),question:description,solution:COMMERCIAL_MODEL_COPY[problem.model]?.[language]||formula,profile:industryProfile(problem.model,problem.id),items:calculate(problem.model,defaultInputs(problem.model,problem.scenario_seed)).metrics.map(m=>({label:metricLabel(m.key,language),value:format(m.value,m.unit)}))});
+ polishIndustry(language,sectorName(),{id:problem.id,title:caseName(problem),story:scenarioStory(problem.model,language,caseName(problem),caseEconomics(problem.model,language)||COMMERCIAL_MODEL_COPY[problem.model]?.[language]||description),question:description,solution:COMMERCIAL_MODEL_COPY[problem.model]?.[language]||formula,profile:industryProfile(problem.model,problem.id),items:calculate(problem.model,defaultInputs(problem.model,problem.scenario_seed)).metrics.map(m=>({label:metricLabel(m.key,language),value:format(m.value,m.unit)}))},{current:problem.id,catalog:new URL("./overview/?lang="+language,location.href).href,cases:sector.pain_points.map(p=>({id:p.id,label:caseName(p),href:caseHref({case:p.id,view:"single",from:p.id},language)}))});
  const contact=new URL("https://www.sc-analytics.io/contact");
  contact.searchParams.set("intent","problem");
  contact.searchParams.set("sector",sector.code);

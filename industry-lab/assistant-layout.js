@@ -21,5 +21,5 @@ export function placeAssistant({dock,launch,header,roles,closing,desktop}){
  dock.classList.toggle("assistant-vanished",g.hidden);dock.inert=g.hidden;
  const form=dock.querySelector("form"),body=dock.querySelector(".agent-body,.sx-agent-body");
  if(form)form.inert=g.compact;if(body)body.inert=g.headerOnly;
- if(launch){const gone=g.progress>=.995;launch.classList.toggle("assistant-vanished",gone);launch.inert=gone;}
+ if(launch){const gone=!document.body.dataset.deepCommercial&&g.progress>=.995;launch.classList.toggle("assistant-vanished",gone);launch.inert=gone;}
 }

@@ -18,9 +18,9 @@ with sync_playwright() as pw:
     page.on("pageerror",lambda e: errors.append(str(e)))
     checked=0
     for n in range(1,19):
-        for i in [1,7,16]:
+        for i in range(1,17):
             path=f"/industry-lab/sc{n:02d}/try/?lang=es&case=SC{n:02d}-P{i:02d}"
-            page.set_viewport_size({"width":[390,1366,1920][[1,7,16].index(i)],"height":960})
+            page.set_viewport_size({"width":[390,768,1024,1366,1440,1920][(i+n)%6],"height":960})
             page.goto(base+path,wait_until="domcontentloaded")
             href=page.locator(".j-next a").first.get_attribute("href")
             assert href,(n,i)
@@ -29,7 +29,8 @@ with sync_playwright() as pw:
             page.locator(".deep-case-context").wait_for(state="visible")
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+2"),(n,i,"overflow")
             assert page.locator(".dc-context-summary").is_visible()
-            assert not page.locator(".dc-context-summary").inner_text().strip() in ["inventory","transfer"]
+            assert page.locator(".dc-context-summary article").count()>=2
+            assert all(len(t.strip())>12 for t in page.locator(".dc-context-summary article p").all_text_contents()),(n,i,"missing model explanation")
             chart=page.locator("#custom-chart" if n==1 else "#sx-chart-data")
             assert chart.is_visible(),(n,i,"chart hidden")
             assert chart.locator(".sv-row,.sv-table,.sv-line").count()>0,(n,i,"empty chart")
@@ -39,7 +40,8 @@ with sync_playwright() as pw:
                 page.locator("#sx-chart-type").select_option("bars")
                 assert chart.locator(".sv-row").count()>0
             checked+=1
-    print("Industry editorial samples checked:",checked)
+        print("Industry checked:",n,flush=True)
+    print("Industry editorial cases checked:",checked,flush=True)
     page.set_viewport_size({"width":1440,"height":960})
     for family in ["predictive-models","optimization","automation-ai","modelling-scenarios","simulations","bi-reporting","custom-apps"]:
         page.goto(base+f"/industry-lab/services/?service={family}&lang=es",wait_until="domcontentloaded")

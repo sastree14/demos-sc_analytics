@@ -266,7 +266,7 @@ function renderReport(r){
  r.quality.forEach(q=>{const row=dom("div");row.append(dom("span","",q.name),dom("b","",q.value));quality.append(row)});
  put("report-method",r.methodology+" Business impact: "+r.impact.note);
 }
-function controlDescriptor(kind){const specs=controlSpecs[(kind==="classification"||kind==="regression")?active:kind]||controlSpecs.forecast;return kind==="forecast"&&!specs.some(x=>x.key==="method")?[...specs,{key:"method",label:"Forecasting method",kind:"choice",choices:[["seasonal","Seasonal baseline"],["trend","Trend + season"],["ensemble","Weighted ensemble"]]}]:specs;}
+function controlDescriptor(kind){const specs=(controlSpecs[(kind==="classification"||kind==="regression")?active:kind]||controlSpecs.forecast).map(x=>active==="revenue"&&x.key==="capacity"?{...x,label:"Monthly sales target (€k)",hint:"Compare forecast revenue with the monthly sales target"}:x);return kind==="forecast"&&!specs.some(x=>x.key==="method")?[...specs,{key:"method",label:"Forecasting method",kind:"choice",choices:[["seasonal","Seasonal baseline"],["trend","Trend + season"],["ensemble","Weighted ensemble"]]}]:specs;}
 function displayControl(value,spec){
  if(spec.key==="sensitivity")return Number(value).toFixed(1)+"σ";
  if(spec.key==="unitCost"||spec.key==="cost")return "€"+fmt(Number(value));

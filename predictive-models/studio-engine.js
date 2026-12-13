@@ -131,12 +131,13 @@ export function runForecastStudio(c,raw={}){
  const perUnit=Number(params.unitCost),scaleMoney=1;
  const planningValue=improvement*horizon*perUnit*scaleMoney;
  const monthlyUnits=avgFuture;
- const beyond=Math.max(0,monthlyUnits-Number(params.capacity));
+ const isRevenue=c.id==="revenue";
+ const beyond=isRevenue?Math.max(0,Number(params.capacity)-monthlyUnits):Math.max(0,monthlyUnits-Number(params.capacity));
  const staffing=c.id==="workforce"?Math.ceil(monthlyUnits/c.perEmployee):null;
  const scenarios=[-12,0,12].map(delta=>{
   const effective=outlook+delta,values=forecast.map((v,i)=>Math.max(1,rnd(v*(1+effective/100*(i+1)/horizon))));
   const total=sum(values);
-  return {name:delta<0?"Conservative":delta>0?"Accelerated":"Current plan",detail:(effective>=0?"+":"")+effective+"% end-horizon",value:total,capacityGap:Math.max(0,total/horizon-Number(params.capacity))};
+  return {name:delta<0?"Conservative":delta>0?"Accelerated":"Current plan",detail:(effective>=0?"+":"")+effective+"% end-horizon",value:total,capacityGap:isRevenue?Math.max(0,Number(params.capacity)-total/horizon):Math.max(0,total/horizon-Number(params.capacity))};
  });
  const back=holdout.map((d,i)=>({label:d.label,actual:d.value,predicted:predict(training,6,selected.method)[i]}));
  const first=history.at(-1).value,last=future.at(-1).value;
@@ -145,7 +146,7 @@ export function runForecastStudio(c,raw={}){
   {label:"Model direction",value:forecast.at(-1)-first},
   {label:"Scenario override",value:last-forecast.at(-1)}
  ];
- const recommendation=beyond>0?
+ const recommendation=isRevenue?(beyond>0?"Average forecast revenue is below the monthly sales target. Review the commercial plan and prepare a downside scenario.":"Average forecast revenue meets or exceeds the monthly sales target. Monitor the lower forecast range for downside risk.") : beyond>0?
   "The current outlook is above the stated monthly capacity. Review staffing, replenishment or lead times before committing to a plan.":
   "The current outlook sits within the stated monthly capacity. Use the lower and upper planning ranges to define contingency triggers.";
  return {
@@ -157,14 +158,14 @@ export function runForecastStudio(c,raw={}){
   metrics:[
    {label:"MODEL ACCURACY",value:selected.accuracy.toFixed(1)+"%",hint:"100 − WAPE · six held-out months"},
    {label:"EXPECTED VOLUME",value:formatCompact(sumFuture),hint:c.unit+" · "+horizon+"-month horizon"},
-   staffing!==null?{label:"STAFFING REQUIREMENT",value:staffing+" FTE",hint:"at "+c.perEmployee+" cases per FTE/month"}:{label:"PLANNING EXPOSURE",value:formatCompact(beyond),hint:"monthly "+c.unit+" above stated capacity"},
+   staffing!==null?{label:"STAFFING REQUIREMENT",value:staffing+" FTE",hint:"at "+c.perEmployee+" cases per FTE/month"}:{label:isRevenue?"REVENUE SHORTFALL":"PLANNING EXPOSURE",value:formatCompact(beyond),hint:isRevenue?"monthly €k below sales target":"monthly "+c.unit+" above stated capacity"},
    {label:"VS SIMPLE BASELINE",value:(selected.accuracy-baseline.accuracy>=0?"+":"")+(selected.accuracy-baseline.accuracy).toFixed(1)+" pp",hint:"accuracy difference"}
   ],
   quality:[{name:"Mean absolute error",value:formatNum(selected.mae)+" "+c.unit},{name:"Weighted error",value:selected.wape.toFixed(1)+"%"},{name:"Forecast bias",value:(selected.bias>=0?"+":"")+selected.bias.toFixed(1)+"%"},{name:"Validation",value:"Last six months held out"}],
   impact:{value:currency(planningValue),label:"Illustrative planning value",subtitle:"Model error reduction × selected cost per unit × horizon",note:"This is a scenario illustration of error-cost exposure versus the seasonal baseline, not guaranteed savings. The value is zero if the selected method does not outperform it."},
   decision:{headline:"Translate the outlook into a plan",summary:recommendation,actions:[
    staffing!==null?"Plan approximately "+staffing+" FTE-equivalents for "+formatNum(avgFuture)+" cases per month at an assumed "+c.perEmployee+" cases per person.":"Set a monthly operating plan around "+formatNum(avgFuture)+" "+c.unit+".",
-   "Allocate an exception review if volume exceeds "+formatNum(Number(params.capacity))+" "+c.unit+"/month.",
+   isRevenue?"Review the sales plan if forecast revenue falls below "+formatNum(Number(params.capacity))+" €k/month.":"Allocate an exception review if volume exceeds "+formatNum(Number(params.capacity))+" "+c.unit+"/month.",
    "Track forecast error monthly and revisit assumptions when actuals diverge."
   ]},
   methodology:"Seasonal baseline, seasonal trend and fixed-weight ensemble. Six recent months are withheld for comparable backtesting. Bounds are illustrative multiples of historical absolute errors, not statistically calibrated confidence intervals.",

@@ -20,12 +20,16 @@ const money=n=>new Intl.NumberFormat("es-ES",{style:"currency",currency:"EUR",ma
 const percent=n=>(100*n).toFixed(1)+"%";
 export const number=value=>{
  if(typeof value==="number")return value;
- const s=String(value??"").replace(/[€£\s%]/g,"").replace(/[^0-9.,+\-]/g,"");
+ const raw=String(value??"").trim();
+ // Reject intervals: they are not scalar decision indicators. Preserve compact magnitude.
+ if(/\d\s*[–—]\s*[-+]?\d|\d\s+(?:a|to)\s+[-+]?\d|\d\s+[-]\s+\d/i.test(raw))return NaN;
+ const scale=/\d\s*k\s*$/i.test(raw)?1000:/\d\s*m\s*$/i.test(raw)?1000000:1;
+ const s=raw.replace(/[€£\s%]/g,"").replace(/[^0-9.,+\-]/g,"");
  if(!s)return NaN;const comma=s.lastIndexOf(","),dot=s.lastIndexOf(".");
- if(comma>=0&&dot>=0)return Number(comma>dot?s.replaceAll(".","").replace(",","."):s.replaceAll(",",""));
- if(comma>=0)return Number(/,\d{3}$/.test(s)?s.replaceAll(",",""):s.replace(",","."));
- if(dot>=0&&/\.\d{3}$/.test(s))return Number(s.replaceAll(".",""));
- return Number(s);
+ if(comma>=0&&dot>=0)return scale*Number(comma>dot?s.replaceAll(".","").replace(",","."):s.replaceAll(",",""));
+ if(comma>=0)return scale*Number(/,\d{3}$/.test(s)?s.replaceAll(",",""):s.replace(",","."));
+ if(dot>=0&&/\.\d{3}$/.test(s))return scale*Number(s.replaceAll(".",""));
+ return scale*Number(s);
 };
 const metric=(result,query)=>result?.metrics?.find(m=>m.label.toLowerCase().includes(query.toLowerCase()));
 const get=(result,query)=>number(metric(result,query)?.value);
@@ -35,7 +39,13 @@ export function evaluateDecision({id,result,params={}}){
  if(!result)return {...make("review","The analysis has not been calculated.","Run an analysis first.","Check the inputs and run the current case.","When valid results are available."),status:titles.review,id};
  let d;
  switch(id){
- case "demand":case "revenue":case "workforce":{
+ case "revenue":{
+  const data=result.future||[],avg=data.reduce((s,x)=>s+x.value,0)/(data.length||1),low=Math.min(...data.map(x=>x.low??x.value)),target=Number(params.capacity)||1;
+  d=avg<target?make("review","Average forecast revenue ("+Math.round(avg)+" €k) is below the monthly target ("+target+" €k).","Review the sales plan when average forecast revenue falls below "+target+" €k/month.","Evaluate the sales pipeline, conversion and cash forecast.","At the next commercial forecast refresh.")
+   :low<target?make("prepare","Average forecast revenue meets the target, but the lower indicative range falls below "+target+" €k.","Prepare a downside scenario when the lower indicative range falls below "+target+" €k/month.","Review revenue uncertainty and cash contingencies.","At the next commercial forecast refresh.")
+   :make("wait","The lower indicative revenue range meets the monthly sales target.","Monitor while the lower indicative range is at or above "+target+" €k/month.","Track actual revenue and forecast errors.","At the next commercial forecast refresh.");break;
+ }
+ case "demand":case "workforce":{
   const data=result.future||[],avg=data.reduce((s,x)=>s+x.value,0)/(data.length||1),high=Math.max(0,...data.map(x=>x.high||x.value)),cap=Number(params.capacity)||1;
   d=avg>cap?make("act","Average expected activity ("+Math.round(avg)+") exceeds the configured capacity ("+cap+").","Review capacity if scenario-average activity > "+cap+".","Compare additional resources with unserved-demand costs.","At the next planning cycle.")
    :high>cap?make("prepare","Average expected activity is "+Math.round(avg)+" and the upper illustrative outlook reaches "+Math.round(high)+", above capacity "+cap+".","Prepare when the upper indicative range exceeds "+cap+".","Evaluate a temporary capacity option.","At the next forecast refresh.")

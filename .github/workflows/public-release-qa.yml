@@ -22,3 +22,10 @@ jobs:
       - run: node --test tests/public-release.test.mjs
       - run: npm test
       - run: node scripts/build-public-catalog.mjs
+
+      - name: Browser parity and isolation
+        run: |
+          python -m venv "$RUNNER_TEMP/public-qa"
+          source "$RUNNER_TEMP/public-qa/bin/activate"
+          pip install playwright==1.56.0
+          python tests/public-release-browser-qa.py

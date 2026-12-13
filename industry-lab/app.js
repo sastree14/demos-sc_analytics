@@ -99,10 +99,16 @@ function makeCard(item,i,isService){
 }
 function releaseSummary(id){
  const node=byId(id);if(!node)return;node.replaceChildren();
- 
- if(!onPublicPages){node.append(({es:"¿No encuentras exactamente tu reto? ",ca:"No trobes exactament el teu repte? ",en:"Not seeing your exact challenge? "})[lang]);const a=document.createElement("a");a.href="https://www.sc-analytics.io/contact?intent=problem";a.textContent=({es:"Coméntanos tu caso.",ca:"Explica’ns el teu cas.",en:"Discuss your case with us."})[lang];node.append(a);return;}
- node.append(({es:"¿Quieres conocer una experiencia antes de su lanzamiento? ",ca:"Vols conèixer una experiència abans del llançament? ",en:"Want to explore an experience before launch? "})[lang]);
- const a=document.createElement("a");a.href="https://www.sc-analytics.io/contact?intent=opportunity";a.textContent=({es:"Solicita una demostración privada, sin compromiso.",ca:"Demana una demostració privada, sense compromís.",en:"Request a private walkthrough, with no commitment."})[lang];node.append(a);
+ node.classList.add("release-cta");node.classList.toggle("release-cta-public",onPublicPages);
+ const copy=onPublicPages?{
+ es:["Acceso anticipado","¿Quieres explorar una demo que aún no está publicada?","Descubre cómo aplicar nuestras soluciones a tu empresa en una demostración privada, sin compromiso.","Solicitar una demo privada"],
+ ca:["Accés anticipat","Vols explorar una demo que encara no s’ha publicat?","Descobreix com aplicar les nostres solucions a la teva empresa en una demostració privada, sense compromís.","Demana una demo privada"],
+ en:["Early access","Want to explore a demo that has not been published yet?","Discover how our solutions could work for your business in a private, no-obligation walkthrough.","Request a private demo"]
+ }:{es:["Soluciones a medida","¿No encuentras exactamente tu reto?","Cuéntanos qué decisión necesitas mejorar. Podemos adaptar la solución a tus datos y procesos.","Coméntanos tu caso"],
+ ca:["Solucions a mida","No trobes exactament el teu repte?","Explica’ns quina decisió necessites millorar. Podem adaptar la solució a les teves dades i processos.","Explica’ns el teu cas"],
+ en:["Tailored solutions","Not seeing your exact challenge?","Tell us which decision you need to improve. We can tailor the solution to your data and processes.","Discuss your case"]};
+ const [k,h,p,label]=copy[lang]||copy.es,body=document.createElement("div"),eyebrow=document.createElement("span"),title=document.createElement("h3"),desc=document.createElement("p"),a=document.createElement("a");
+ body.className="release-cta-copy";eyebrow.className="release-cta-kicker";eyebrow.textContent=k;title.textContent=h;desc.textContent=p;body.append(eyebrow,title,desc);a.className="release-cta-button";a.href="https://www.sc-analytics.io/contact?intent="+(onPublicPages?"opportunity":"problem");a.textContent=label;node.append(body,a);
 }
 function renderIndustries(){byId("industry-grid").replaceChildren(...industries.map((x,i)=>makeCard(x,i,false)));releaseSummary("release-summary");}
 function renderCapabilities(){byId("capability-grid").replaceChildren(...capabilities.map((x,i)=>makeCard(x,i,true)));releaseSummary("service-release-summary");}

@@ -431,9 +431,9 @@ function answerGuide(topic,question){
    const values=series.map(x=>({label:x.label??x.name,value:Number(x.a??x.value)})).filter(x=>Number.isFinite(x.value));
    if(values.length){
      const peak=values.reduce((a,b)=>a.value>b.value?a:b);
-     answer=(result.chart.title||title(selected))+' · '+L('El valor más alto corresponde a ','El valor més alt correspon a ','The highest value belongs to ')+peak.label+' ('+fmt(peak.value)+'). '+(lang==='es'?selected.act:title(selected));
-   }else if(result.kind==='regression'){answer=L('Compara las dos barras de cada volumen. La diferencia es el coste estimado menos el observado. Un valor positivo indica que el modelo calcula de más.','Compara les dues barres. Una diferència positiva indica una estimació per sobre del cost observat.','Compare the two bars. A positive gap means the estimate exceeds the observed cost.');}else{answer=(result.chart?.title||title(selected))+'. '+modelSummary(result);}
- }else if(metric){answer=metricName(metric)+': '+metric.value+'. '+metricMeaning(metric);}
+     answer=studioText(result.chart.title||title(selected),lang)+' · '+L('El valor más alto corresponde a ','El valor més alt correspon a ','The highest value belongs to ') +studioText(peak.label,lang)+' ('+fmt(peak.value)+'). '+(lang==='es'?selected.act:title(selected));
+   }else if(result.kind==='regression'){answer=L('Compara las dos barras de cada volumen. La diferencia es el coste estimado menos el observado. Un valor positivo indica que el modelo calcula de más.','Compara les dues barres. Una diferència positiva indica una estimació per sobre del cost observat.','Compare the two bars. A positive gap means the estimate exceeds the observed cost.');}else{answer=studioText(result.chart?.title||title(selected),lang)+'. '+modelSummary(result);}
+ }else if(metric){answer=metricName(metric)+': '+metric.value+'. '+(commercialMetricMeaning(metric)||studioText(metricMeaning(metric),lang));}
  message(question,answer);
 }
 function runHypothesis(){

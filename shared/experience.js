@@ -97,19 +97,19 @@ export function installDecisionExperience({family,read,apply,run,simulate}){
  const floating=makeButton("◉ Decision Guide",()=>toggleGuide(),"sc-guide-trigger");
  floating.setAttribute("aria-label","Open Decision Guide");
  document.body.append(floating);
- const guide=el("aside","sc-guide");guide.hidden=true;guide.setAttribute("aria-label","Decision Guide");
+ const guide=el("aside","sc-guide");guide.hidden=true;guide.setAttribute("aria-label",L("Asistente de decisiones","Assistent de decisions","Decision assistant"));
  const guideHead=el("div","sc-guide-head"),guideTitle=el("div");
- guideTitle.append(el("b","","Decision Guide"),el("small","","Your decisions, explained. · Local rules by SC-Analytics"));
+ guideTitle.append(el("b","",L("Asistente de decisiones","Assistent de decisions","Decision assistant")),el("small","",L("Explicaciones basadas en reglas · SC-Analytics","Explicacions basades en regles · SC-Analytics","Rule-based explanations · SC-Analytics")));
  guideHead.append(guideTitle,makeButton("×",()=>toggleGuide(false),"sc-guide-close"));
  const log=el("div","sc-guide-log");log.setAttribute("aria-live","polite");
  const quick=el("div","sc-guide-quick"),form=el("form","sc-guide-form"),input=document.createElement("input");
- input.type="text";input.placeholder="Ask about the current business decision…";input.maxLength=500;input.setAttribute("aria-label","Ask a question about this analysis");
- const send=el("button","","Ask");send.type="submit";form.append(input,send);
- guide.append(guideHead,log,quick,form,el("div","sc-guide-note","No external AI or business systems are contacted. Explanations are computed from the demo's current results."));
+ input.type="text";input.placeholder=L("Pregunta sobre la decisión actual…","Pregunta sobre la decisió actual…","Ask about the current business decision…");input.maxLength=500;input.setAttribute("aria-label",L("Pregunta sobre el análisis","Pregunta sobre l’anàlisi","Ask a question about this analysis"));
+ const send=el("button","",L("Enviar","Envia","Send"));send.type="submit";form.append(input,send);
+ guide.append(guideHead,log,quick,form,el("div","sc-guide-note",L("Simulación local basada en reglas y resultados de ejemplo.","Simulació local basada en regles i resultats d’exemple.","Local simulation based on rules and example results.")));
  document.body.append(guide);
  const prompts=["Why this action?","What changes the decision?","What if I wait?","What is the financial impact?","Compare alternatives","Explain this chart"];
- prompts.forEach(x=>quick.append(makeButton(x,()=>ask(x))));
- const whatif=makeButton("Try +10% in a selected input",()=>proposeWhatIf());
+ prompts.forEach(x=>quick.append(makeButton(studioText(x,lang()),()=>ask(studioText(x,lang())))));
+ const whatif=makeButton(L("Probar +10 % en una variable","Provar +10 % en una variable","Try +10% in a selected input"),()=>proposeWhatIf());
  quick.append(whatif);
  function previewBrand(){
   const answer=window.prompt("Optional company name for this browser-only white-label preview. Leave blank to restore SC-Analytics.",state.clientLabel);
@@ -123,17 +123,17 @@ export function installDecisionExperience({family,read,apply,run,simulate}){
  function toggleGuide(force){
   const open=force===undefined?guide.hidden:Boolean(force);
   guide.hidden=!open;floating.setAttribute("aria-expanded",String(open));document.body.classList.toggle("dc-studio-assistant-open",open);
-  if(open&&!log.childNodes.length)addChat("assistant","Hi. I can explain the current analysis, the threshold that changes the recommendation, or what an alternative scenario would do. I use transparent decision rules, not a remote AI model.");
+  if(open&&!log.childNodes.length)addChat("assistant",L("Hola. Puedo interpretar los resultados, explicar los umbrales de decisión y comparar escenarios. Utilizo reglas locales, no un modelo de IA externo.","Hola. Puc interpretar els resultats, explicar els llindars de decisió i comparar escenaris. Utilitzo regles locals, no un model d’IA extern.","Hi. I can explain results, decision thresholds and alternative scenarios. I use local rules, not an external AI model."));
   if(open)input.focus();
  }
  function addChat(role,message){
-  const item=el("div","sc-chat "+role,message);log.append(item);log.scrollTop=log.scrollHeight;
+  const item=el("div","sc-chat "+role,role==="assistant"?studioText(message,lang()):message);log.append(item);log.scrollTop=log.scrollHeight;
  }
  function contextForGuide(){const x=state.context||read();return {...x,decision:state.decision,alternatives:savedFor(x?.id)};}
  function ask(text){
   toggleGuide(true);addChat("user",text);
-  const ctx=contextForGuide();
-  if(simulate && /which (variable|input)|matters most|most influential/i.test(text)){addChat("assistant",explainSensitivity(ctx,simulate));return;}
+  const ctx={...contextForGuide(),lang:lang()};
+  if(simulate && /which (variable|input)|matters most|most influential|variable.*(influ|impact)|més influent/i.test(text)){addChat("assistant",explainSensitivity(ctx,simulate));return;}
   const test=text.match(/(?:what if|qué pasa|que pasa|què passa|si).*?(increas|decreas|rais|reduc|aument|increment|disminu|baix|puj).*?(\d+(?:[.,]\d+)?)\s*%/i);
   if(test){
    const term=text.toLowerCase();

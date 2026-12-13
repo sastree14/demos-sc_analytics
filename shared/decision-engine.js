@@ -1,3 +1,4 @@
+import {studioText} from "./studio-localization.js";
 import {DECISION_TEXT} from "./decision-locales.js";
 /**
  * Transparent, synthetic-data decision rules for the SC-Analytics Solutions Lab.
@@ -208,10 +209,26 @@ export function explainSensitivity(context,simulate){
  }
  tests.sort((a,b)=>Math.abs(b.delta)-Math.abs(a.delta));
  const top=tests[0];
+ if(["es","ca"].includes(context.lang)){const l=context.lang,w=(es,ca)=>l==="ca"?ca:es;if(!top||top.delta===0)return w("Al variar las variables numéricas de forma individual, el impacto mostrado no cambió. Otros indicadores pueden variar.","En variar les variables numèriques individualment, l’impacte mostrat no ha canviat. Altres indicadors poden variar.");return studioText(top.label,l)+": "+top.from+top.unit+" → "+top.value+top.unit+"; "+w("variación del impacto: ","variació de l’impacte: ")+money(top.delta)+". "+w("Prueba local, sin modificar el plan.","Prova local, sense modificar el pla.");}
  if(!top||top.delta===0)return "Varying one numeric input at a time by roughly 10% of its range left the displayed "+result.impact.label+" unchanged. Other KPIs can still change.";
  return "For "+result.impact.label+", "+top.label+" produced the largest change in this local test: "+top.from+top.unit+" to "+top.value+top.unit+" changed the result by "+money(top.delta)+". Each numeric input was varied separately by about 10% of its allowed range. Your plan is unchanged.";
 }
+function localizedGuide(query,context){
+ const lang=context.lang,ca=lang==="ca",w=(es,cat)=>ca?cat:es,t=x=>studioText(x,lang),r=context.result||{},d=evaluateDecision(context),q=String(query||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""),metrics=r.metrics||[],list=metrics.map(m=>t(m.label)+": "+m.value).join(" · ");
+ const control=(context.controls||[]).find(c=>q.includes(t(c.label).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""))||q.includes(c.key.toLowerCase()));
+ const metric=metrics.find(m=>q.includes(t(m.label).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")));
+ if(/que.*canvi|que.*cambi|llindar|umbral|quan |cuando |threshold/.test(q))return d.threshold+" "+d.review;
+ if(/esper|wait/.test(q))return w("Mantener el plan puede ser válido. ","Mantenir el pla pot ser vàlid. ")+d.threshold+" "+d.review;
+ if(/compar|alternativ|escenari/.test(q)){const saved=context.alternatives||[];return saved.length?saved.map(a=>a.label+": "+(a.result.metrics||[]).slice(0,2).map(m=>t(m.label)+": "+m.value).join(" · ")).join(" / "):w("Guarda una alternativa, modifica los supuestos y compara los resultados.","Desa una alternativa, modifica els supòsits i compara els resultats.");}
+ if(/impact|financ|economic|cost|ahorr|estalvi|benefic/.test(q)&&r.impact){const m=r.impact;return t(m.label)+": "+m.value+". "+w("Resultado del escenario de ejemplo; no acredita un ahorro real.","Resultat de l’escenari d’exemple; no acredita un estalvi real.");}
+ if(/por que|per que|decisio|decision|recoman|recomend|accio|accion/.test(q))return d.status+". "+d.why+" "+d.threshold+" "+d.next;
+ if(metric){const hint=t(metric.hint||"");return t(metric.label)+": "+metric.value+". "+(hint&&hint!==metric.hint?hint:w("Indicador calculado con los supuestos actuales.","Indicador calculat amb els supòsits actuals."));}
+ if(control)return t(control.label)+": "+t(String(context.params?.[control.key]))+". "+w("Modifica esta variable y ejecuta el modelo para comparar resultados. No se cambia ningún sistema externo.","Modifica aquesta variable i executa el model per comparar resultats. No es canvia cap sistema extern.");
+ if(/hola|help|ajud|ayud|que pots|que puedes/.test(q))return w("Puedo interpretar indicadores, explicar decisiones, comparar hipótesis y proponer cambios sujetos a tu confirmación.","Puc interpretar indicadors, explicar decisions, comparar hipòtesis i proposar canvis subjectes a la teva confirmació.");
+ return list+". "+d.why+" "+d.next;
+}
 export function answerGuide(query,context){
+ if(["es","ca"].includes(context.lang))return localizedGuide(query,context);
  const q=String(query||"").trim().toLowerCase(),{result,decision,controls=[],params={},alternatives=[]}=context;
  const d=decision||evaluateDecision(context),r=result||{};
  if(!q)return "Choose a question or ask about the current decision.";

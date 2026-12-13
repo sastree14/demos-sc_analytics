@@ -25,7 +25,7 @@ export function solutionNavigation({lang="es",cases=[],current="",catalog="",con
   if(!shell){shell=el("div","dc-full-shell");main.before(shell);shell.append(main);}
   let side=shell.querySelector("#dc-workspace-index");if(!side){side=el("aside","dc-workspace-index");side.id="dc-workspace-index";shell.prepend(side);}
   side.replaceChildren();side.hidden=false;shell.classList.remove("dc-index-collapsed");side.setAttribute("aria-label",titleFor(lang,context));
-  side.append(el("h3","",context),el("p","dc-index-intro",w(lang,"Todos los apartados","Tots els apartats","All sections")));
+  side.append(el("h3","",context),el("p","dc-index-intro",w(lang,"Todos los apartados","Tots els apartats","All sections")));const count=el("p","dc-index-progress",w(lang,"Reto ","Repte ","Challenge ")+(Math.max(0,cases.findIndex(c=>c.id===current))+1)+" / "+cases.length);side.append(count);
   const list=el("nav","dc-index-list");for(const [i,c] of cases.entries()){const a=el("a","dc-index-link");a.href=fullHref(c.href);if(c.id===current)a.setAttribute("aria-current","page");a.append(el("span","",String(i+1).padStart(2,"0")),el("strong","",c.label));list.append(a);}side.append(list);if(catalog){const a=el("a","dc-index-back",w(lang,"Volver al catálogo de retos","Tornar al catàleg de reptes","Back to challenge catalogue"));a.href=catalog;side.append(a);}
  }
 }

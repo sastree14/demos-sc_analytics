@@ -100,7 +100,7 @@ function makeCard(item,i,isService){
 function releaseSummary(id){
  const node=byId(id);if(!node)return;node.replaceChildren();
  
- if(!onPublicPages){node.textContent=({es:"Acceso comercial · Experiencias completas.",ca:"Accés comercial · Experiències completes.",en:"Commercial access · Full experiences."})[lang];return;}
+ if(!onPublicPages){node.append(({es:"¿No encuentras exactamente tu reto? ",ca:"No trobes exactament el teu repte? ",en:"Not seeing your exact challenge? "})[lang]);const a=document.createElement("a");a.href="https://www.sc-analytics.io/contact?intent=problem";a.textContent=({es:"Coméntanos tu caso.",ca:"Explica’ns el teu cas.",en:"Discuss your case with us."})[lang];node.append(a);return;}
  node.append(({es:"¿Quieres conocer una experiencia antes de su lanzamiento? ",ca:"Vols conèixer una experiència abans del llançament? ",en:"Want to explore an experience before launch? "})[lang]);
  const a=document.createElement("a");a.href="https://www.sc-analytics.io/contact?intent=opportunity";a.textContent=({es:"Solicita una demostración privada, sin compromiso.",ca:"Demana una demostració privada, sense compromís.",en:"Request a private walkthrough, with no commitment."})[lang];node.append(a);
 }

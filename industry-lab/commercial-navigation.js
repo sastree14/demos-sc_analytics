@@ -83,18 +83,19 @@ function contactOption(kind,title,description,href){
  const copy=element("span","demo-contact-copy");copy.append(element("strong","demo-contact-title",title),element("span","demo-contact-description",description));
  a.append(icon,copy);return a;
 }
-export function openContact(lang,context=""){
+export function openContact(lang,context="",caseUrl=""){
  const w=(es,ca,en)=>word(lang,es,ca,en);
  const title=w("¿Hablamos de tu caso?","Parlem del teu cas?","Let's discuss your situation");
  const {d,body}=dialog(lang,"SC-ANALYTICS",title);
  d.classList.add("demo-contact-dialog");
  const h=element("h2","demo-contact-heading",title);h.tabIndex=-1;
- body.append(h,element("p","demo-contact-intro",w("Elige cómo prefieres contactar.","Tria com prefereixes contactar.","Choose how you would like to get in touch.")));
+ body.append(h,element("p","demo-contact-intro",w("Cuéntanos qué decisión quieres mejorar. Revisaremos contigo el proceso, los datos disponibles y el siguiente paso.","Explica’ns quina decisió vols millorar. Revisarem amb tu el procés, les dades disponibles i el pas següent.","Tell us which decision you want to improve. We will discuss your process, available data and the next step.")));
  const options=element("div","demo-contact-options");
  const call=contactOption("calendar",w("Reservar una llamada de 30 minutos","Reservar una trucada de 30 minuts","Book a 30-minute call"),w("Elige el día y la hora en Calendly.","Tria el dia i l’hora al Calendly.","Choose a date and time in Calendly."),booking);
  call.target="_blank";call.rel="noopener noreferrer";
- const subject=w("Consulta sobre una demo de SC-Analytics","Consulta sobre una demo de SC-Analytics","SC-Analytics demo enquiry")+(context?" — "+context:"");
- const email=contactOption("mail",w("Enviar un correo electrónico","Enviar un correu electrònic","Send an email"),w("Abre tu correo con el asunto preparado.","Obre el teu correu amb l’assumpte preparat.","Open your email with a prepared subject."),"mailto:"+mailbox+"?subject="+encodeURIComponent(subject));
+ const subject=w("Consulta sobre una solución de SC-Analytics","Consulta sobre una solució de SC-Analytics","SC-Analytics solution enquiry")+(context?" — "+context:"");
+ const bodyCopy=w("Hola,\n\nMe gustaría comentar cómo aplicar esta solución a mi empresa.\n\nNuestro reto principal es: \n\n","Hola,\n\nM’agradaria comentar com aplicar aquesta solució a la meva empresa.\n\nEl nostre repte principal és: \n\n","Hello,\n\nI would like to discuss applying this solution to our business.\n\nOur main challenge is: \n\n");
+ const email=contactOption("mail",w("Enviar un correo electrónico","Enviar un correu electrònic","Send an email"),w("Abre tu correo con el asunto preparado.","Obre el teu correu amb l’assumpte preparat.","Open your email with a prepared subject."),"mailto:"+mailbox+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(bodyCopy+(caseUrl?w("Referencia: ","Referència: ","Reference: ")+caseUrl:"")));
  options.append(call,email);body.append(options,element("p","demo-contact-footer",w("Sin compromiso. Hablemos de lo que necesita tu empresa.","Sense compromís. Parlem del que necessita la teva empresa.","No obligation. Let's discuss what your business needs.")));
  d.showModal();h.focus({preventScroll:true});
 }
@@ -107,7 +108,7 @@ export function installCommercialNav({lang="es",nav,back,context="",addContact=t
   nav.querySelectorAll(":scope > a").forEach(a=>{a.classList.add("demo-nav-button");a.classList.remove("primary");});nav.querySelector(".j-langs")?.classList.add("demo-lang-group");
  }
  document.documentElement.dataset.demoContactContext=context;
- if(!wired.has(document)){wired.add(document);document.addEventListener("click",ev=>{const a=ev.target.closest?.("a,button");if(!a||!(a.hasAttribute("data-demo-contact")||isContact(a)))return;if(ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.altKey)return;ev.preventDefault();openContact(document.documentElement.lang||"es",document.documentElement.dataset.demoContactContext||"");});}
+ if(!wired.has(document)){wired.add(document);document.addEventListener("click",ev=>{const a=ev.target.closest?.("a,button");if(!a||!(a.hasAttribute("data-demo-contact")||isContact(a)))return;if(ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.altKey)return;ev.preventDefault();const u=new URL(location.href);u.searchParams.delete("params");for(const k of [...u.searchParams.keys()])if(k.startsWith("utm_"))u.searchParams.delete(k);openContact(document.documentElement.lang||"es",document.documentElement.dataset.demoContactContext||"",u.href);});}
 }
 function isContact(a){try{const u=new URL(a.href,location.href);return /^(www\.)?sc-analytics\.io$/.test(u.hostname)&&/^\/(?:es\/|ca\/|en\/)?contact\/?$/.test(u.pathname);}catch{return false;}}
 export function installChallengeFinder(trigger,lang,groups,{expert=false,fullHref=""}={}){

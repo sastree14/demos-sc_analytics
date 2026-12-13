@@ -66,9 +66,9 @@ with TemporaryDirectory() as td:
                 assert page.locator(".j-challenge").all_inner_texts()==commercial_titles
                 assert len(commercial_titles)>0
                 page.locator("#open-expert").click()
-                expert=page.locator(".demo-expert-menu")
+                expert=page.locator("#expert-dialog")
                 expert.wait_for(state="visible")
-                assert expert.locator("a[data-demo-case],a.demo-choice").count()>=16
+                assert expert.locator(".j-expert-list a").count()==16
                 page.keyboard.press("Escape")
                 if expert.is_visible(): expert.evaluate("(el)=>el.close()")
                 assert page.locator("html").get_attribute("lang")==lang

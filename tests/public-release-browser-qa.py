@@ -55,7 +55,13 @@ with TemporaryDirectory() as td:
                 open_path(public,overview)
                 page.locator(".j-challenge").first.wait_for()
                 assert page.locator(".j-challenge").all_inner_texts()==commercial_titles
-                assert len(commercial_titles)>=16, len(commercial_titles)
+                assert len(commercial_titles)>0
+                page.locator("#open-expert").click()
+                expert=page.locator(".demo-expert-menu")
+                expert.wait_for(state="visible")
+                assert expert.locator("a[data-demo-case],a.demo-choice").count()>=16
+                page.keyboard.press("Escape")
+                if expert.is_visible(): expert.evaluate("(el)=>el.close()")
                 assert page.locator("html").get_attribute("lang")==lang
                 picker()
                 casepath=urlsplit(urljoin(public+overview,first)).path+"?"+urlsplit(urljoin(public+overview,first)).query

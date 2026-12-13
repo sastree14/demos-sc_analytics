@@ -1,3 +1,4 @@
+import {DECISION_TEXT} from "./decision-locales.js";
 /**
  * Transparent, synthetic-data decision rules for the SC-Analytics Solutions Lab.
  * No autonomous action, remote AI, external permissions or verified savings.
@@ -35,152 +36,154 @@ const metric=(result,query)=>result?.metrics?.find(m=>m.label.toLowerCase().incl
 const get=(result,query)=>number(metric(result,query)?.value);
 const make=(level,why,threshold,next,review)=>({level,why,threshold,next,review});
 const titles={act:"ACT / REVIEW OPTIONS",prepare:"PREPARE A CONTINGENCY",wait:"WAIT & MONITOR",review:"HUMAN REVIEW REQUIRED"};
-export function evaluateDecision({id,result,params={}}){
- if(!result)return {...make("review","The analysis has not been calculated.","Run an analysis first.","Check the inputs and run the current case.","When valid results are available."),status:titles.review,id};
+export function evaluateDecision({id,result,params={},lang="en"}){
+ const tr=(i,fallback)=>lang==="es"?DECISION_TEXT[i][0]:lang==="ca"?DECISION_TEXT[i][1]:fallback;
+ const status=level=>({es:{act:"EVALUAR OPCIONES",prepare:"PREPARAR CONTINGENCIA",wait:"MANTENER Y MONITORIZAR",review:"REVISIÓN HUMANA NECESARIA"},ca:{act:"AVALUAR OPCIONS",prepare:"PREPARAR CONTINGÈNCIA",wait:"MANTENIR I MONITORAR",review:"REVISIÓ HUMANA NECESSÀRIA"}}[lang]?.[level]||titles[level]);
+ if(!result)return {...make("review",tr(0,"The analysis has not been calculated."),tr(1,"Run an analysis first."),tr(2,"Check the inputs and run the current case."),tr(3,"When valid results are available.")),status:status('review'),id};
  let d;
  switch(id){
  case "revenue":{
   const data=result.future||[],avg=data.reduce((s,x)=>s+x.value,0)/(data.length||1),low=Math.min(...data.map(x=>x.low??x.value)),target=Number(params.capacity)||1;
-  d=avg<target?make("review","Average forecast revenue ("+Math.round(avg)+" €k) is below the monthly target ("+target+" €k).","Review the sales plan when average forecast revenue falls below "+target+" €k/month.","Evaluate the sales pipeline, conversion and cash forecast.","At the next commercial forecast refresh.")
-   :low<target?make("prepare","Average forecast revenue meets the target, but the lower indicative range falls below "+target+" €k.","Prepare a downside scenario when the lower indicative range falls below "+target+" €k/month.","Review revenue uncertainty and cash contingencies.","At the next commercial forecast refresh.")
-   :make("wait","The lower indicative revenue range meets the monthly sales target.","Monitor while the lower indicative range is at or above "+target+" €k/month.","Track actual revenue and forecast errors.","At the next commercial forecast refresh.");break;
+  d=avg<target?make("review",tr(4,"Average forecast revenue (")+Math.round(avg)+tr(5," €k) is below the monthly target (")+target+tr(6," €k)."),tr(7,"Review the sales plan when average forecast revenue falls below ")+target+tr(8," €k/month."),tr(9,"Evaluate the sales pipeline, conversion and cash forecast."),tr(10,"At the next commercial forecast refresh."))
+   :low<target?make("prepare",tr(11,"Average forecast revenue meets the target, but the lower indicative range falls below ")+target+tr(12," €k."),tr(13,"Prepare a downside scenario when the lower indicative range falls below ")+target+tr(8," €k/month."),tr(14,"Review revenue uncertainty and cash contingencies."),tr(10,"At the next commercial forecast refresh."))
+   :make("wait",tr(15,"The lower indicative revenue range meets the monthly sales target."),tr(16,"Monitor while the lower indicative range is at or above ")+target+tr(8," €k/month."),tr(17,"Track actual revenue and forecast errors."),tr(10,"At the next commercial forecast refresh."));break;
  }
  case "demand":case "workforce":{
   const data=result.future||[],avg=data.reduce((s,x)=>s+x.value,0)/(data.length||1),high=Math.max(0,...data.map(x=>x.high||x.value)),cap=Number(params.capacity)||1;
-  d=avg>cap?make("act","Average expected activity ("+Math.round(avg)+") exceeds the configured capacity ("+cap+").","Review capacity if scenario-average activity > "+cap+".","Compare additional resources with unserved-demand costs.","At the next planning cycle.")
-   :high>cap?make("prepare","Average expected activity is "+Math.round(avg)+" and the upper illustrative outlook reaches "+Math.round(high)+", above capacity "+cap+".","Prepare when the upper indicative range exceeds "+cap+".","Evaluate a temporary capacity option.","At the next forecast refresh.")
-   :make("wait","The highest upper estimate ("+Math.round(high)+") fits within capacity ("+cap+").","Wait while the upper indicative range is below "+cap+".","Monitor capacity utilisation and forecast errors.","At the next data refresh.");
+  d=avg>cap?make("act",tr(18,"Average expected activity (")+Math.round(avg)+tr(19,") exceeds the configured capacity (")+cap+").",tr(20,"Review capacity if scenario-average activity > ")+cap+".",tr(21,"Compare additional resources with unserved-demand costs."),tr(22,"At the next planning cycle."))
+   :high>cap?make("prepare",tr(23,"Average expected activity is ")+Math.round(avg)+tr(24," and the upper illustrative outlook reaches ")+Math.round(high)+tr(25,", above capacity ")+cap+".",tr(26,"Prepare when the upper indicative range exceeds ")+cap+".",tr(27,"Evaluate a temporary capacity option."),tr(28,"At the next forecast refresh."))
+   :make("wait",tr(29,"The highest upper estimate (")+Math.round(high)+tr(30,") fits within capacity (")+cap+").",tr(31,"Wait while the upper indicative range is below ")+cap+".",tr(32,"Monitor capacity utilisation and forecast errors."),tr(33,"At the next data refresh."));
   break;
  }
  case "churn":case "delivery":{
   const risk=Number(result.probability)||0,threshold=Number(result.threshold)||.5;
-  d=risk>=threshold?make("act","This example risk score of "+percent(risk)+" exceeds the chosen threshold.","Escalate when risk ≥ "+percent(threshold)+".","Review the case before authorising an intervention.","When new customer or delivery evidence arrives.")
-   :make("wait","The current example risk score "+percent(risk)+" remains below the threshold.","Escalate when risk ≥ "+percent(threshold)+".","Continue monitoring; do not intervene automatically.","When input signals change.");
+  d=risk>=threshold?make("act",tr(34,"This example risk score of ")+percent(risk)+tr(35," exceeds the chosen threshold."),tr(36,"Escalate when risk ≥ ")+percent(threshold)+".",tr(37,"Review the case before authorising an intervention."),tr(38,"When new customer or delivery evidence arrives."))
+   :make("wait",tr(39,"The current example risk score ")+percent(risk)+tr(40," remains below the threshold."),tr(36,"Escalate when risk ≥ ")+percent(threshold)+".",tr(41,"Continue monitoring; do not intervene automatically."),tr(42,"When input signals change."));
   break;
  }
- case "anomaly":d=(result.flags||[]).length?make("review",result.flags.length+" sample signals were flagged; an alert is not a confirmed incident.","Investigate when the robust deviation exceeds "+params.sensitivity+" times the rolling scale.","Inspect flagged readings with an operator.","After the next sensor readings."):make("wait","No current sample readings crossed the selected anomaly threshold.","Review on new outlying readings.","Continue monitoring.","At the next measurement.");break;
+ case "anomaly":d=(result.flags||[]).length?make("review",result.flags.length+tr(43," sample signals were flagged; an alert is not a confirmed incident."),tr(44,"Investigate when the robust deviation exceeds ")+params.sensitivity+tr(45," times the rolling scale."),tr(46,"Inspect flagged readings with an operator."),tr(47,"After the next sensor readings.")):make("wait",tr(48,"No current sample readings crossed the selected anomaly threshold."),tr(49,"Review on new outlying readings."),tr(50,"Continue monitoring."),tr(51,"At the next measurement."));break;
  case "cost":{
   const buffer=result.quote-result.high;
-  d=make(buffer<0?"review":"prepare","The illustrative quote of "+money(result.quote)+" is "+money(Math.abs(buffer))+(buffer<0?" below":" above")+" the upper cost estimate.","Request a risk review if the upper estimate exceeds the proposed quote.","Validate the estimated range and margin before issuing a quote.","When scope, delivery distance or the target margin changes.");break;
+  d=make(buffer<0?"review":"prepare",tr(52,"The illustrative quote of ")+money(result.quote)+tr(53," is ")+money(Math.abs(buffer))+(buffer<0?tr(54," below"):tr(55," above"))+tr(56," the upper cost estimate."),tr(57,"Request a risk review if the upper estimate exceeds the proposed quote."),tr(58,"Validate the estimated range and margin before issuing a quote."),tr(59,"When scope, delivery distance or the target margin changes."));break;
  }
  case "resource-allocation":{
   const gain=get(result,"VALUE VS HEURISTIC");
-  d=gain>10000?make("act","The optimal feasible initiative portfolio improves modelled net value by "+money(gain)+" over a disclosed baseline.","Consider formal portfolio selection when improvement > €10,000 and the capacity constraints are met.","Validate project interdependencies and submit the feasible portfolio for review.","At the next investment and resource committee.")
-  :gain>0?make("prepare","The feasible portfolio improves the illustrative benchmark by "+money(gain)+".","Prepare alternatives when improvement is positive but ≤ €10,000.","Confirm projected benefits, project hours and constraints.","Before budget allocation.")
-  :make("wait","No material modelled benefit over the current reference selection.","Keep the current portfolio when no feasible improvement is found.","Monitor budget and available delivery capacity.","After a project assumption changes.");break;
+  d=gain>10000?make("act",tr(60,"The optimal feasible initiative portfolio improves modelled net value by ")+money(gain)+tr(61," over a disclosed baseline."),tr(62,"Consider formal portfolio selection when improvement > €10,000 and the capacity constraints are met."),tr(63,"Validate project interdependencies and submit the feasible portfolio for review."),tr(64,"At the next investment and resource committee."))
+  :gain>0?make("prepare",tr(65,"The feasible portfolio improves the illustrative benchmark by ")+money(gain)+".",tr(66,"Prepare alternatives when improvement is positive but ≤ €10,000."),tr(67,"Confirm projected benefits, project hours and constraints."),tr(68,"Before budget allocation."))
+  :make("wait",tr(69,"No material modelled benefit over the current reference selection."),tr(70,"Keep the current portfolio when no feasible improvement is found."),tr(71,"Monitor budget and available delivery capacity."),tr(72,"After a project assumption changes."));break;
  }
  case "workforce-allocation":{
   const gain=get(result,"COST REDUCTION"),unserved=get(result,"UNSERVED CASES");
-  d=gain>1000?make("act","Reassigning the example team reduces weighted operating cost by "+money(gain)+" while respecting team and budget limits.","Review shift allocation when modelled reduction exceeds €1,000.","Check skills, working-time rules and staff availability before approval.","Before the next staffing rota.")
-  :unserved>0?make("prepare","Some work remains unserved, but reallocating shifts provides limited modelled cost improvement.","Prepare more cover if unserved cases persist without a feasible reallocation.","Check flexible capacity and shifts with the highest service penalties.","Before the next peak shift.")
-  :make("wait","The current shift allocation can meet demand under the selected assumptions.","Wait while all shifts remain covered.","Monitor actual arrivals and productivity.","At the next roster review.");break;
+  d=gain>1000?make("act",tr(73,"Reassigning the example team reduces weighted operating cost by ")+money(gain)+tr(74," while respecting team and budget limits."),tr(75,"Review shift allocation when modelled reduction exceeds €1,000."),tr(76,"Check skills, working-time rules and staff availability before approval."),tr(77,"Before the next staffing rota."))
+  :unserved>0?make("prepare",tr(78,"Some work remains unserved, but reallocating shifts provides limited modelled cost improvement."),tr(79,"Prepare more cover if unserved cases persist without a feasible reallocation."),tr(80,"Check flexible capacity and shifts with the highest service penalties."),tr(81,"Before the next peak shift."))
+  :make("wait",tr(82,"The current shift allocation can meet demand under the selected assumptions."),tr(83,"Wait while all shifts remain covered."),tr(84,"Monitor actual arrivals and productivity."),tr(85,"At the next roster review."));break;
  }
  case "fleet-allocation":{
   const gain=get(result,"COST & SERVICE UPLIFT"),unserved=get(result,"UNSERVED ORDERS");
-  d=gain>2000?make("act","Zone allocation improves modelled net service value by "+money(gain)+" versus equal-share dispatch.","Review reassignment when value uplift > €2,000.","Evaluate changing fleet allocation before paying for additional vehicles.","Before the next dispatch plan.")
-  :unserved>0?make("prepare","The lowest-cost trade-off leaves "+unserved+" orders unserved under the selected budget and operating assumptions.","Prepare additional capacity if shortage penalties exceed added vehicle cost.","Compare temporary rental, routing and outsourcing.","At the next vehicle planning cycle.")
-  :make("wait","The current fleet allocation can cover modelled demand.","Wait while all selected zones are sufficiently covered.","Track route demand and vehicle availability.","At the next fleet review.");break;
+  d=gain>2000?make("act",tr(86,"Zone allocation improves modelled net service value by ")+money(gain)+tr(87," versus equal-share dispatch."),tr(88,"Review reassignment when value uplift > €2,000."),tr(89,"Evaluate changing fleet allocation before paying for additional vehicles."),tr(90,"Before the next dispatch plan."))
+  :unserved>0?make("prepare",tr(91,"The lowest-cost trade-off leaves ")+unserved+tr(92," orders unserved under the selected budget and operating assumptions."),tr(93,"Prepare additional capacity if shortage penalties exceed added vehicle cost."),tr(94,"Compare temporary rental, routing and outsourcing."),tr(95,"At the next vehicle planning cycle."))
+  :make("wait",tr(96,"The current fleet allocation can cover modelled demand."),tr(97,"Wait while all selected zones are sufficiently covered."),tr(98,"Track route demand and vehicle availability."),tr(99,"At the next fleet review."));break;
  }
  case "production-mix":{
   const gain=get(result,"IMPROVEMENT VS REFERENCE");
-  d=gain>500?make("act","The exact product mix improves expected contribution by "+money(gain)+" over the equal-share plan.","Review a production-mix change when uplift > €500.","Validate demand, machine time and batch constraints with production.","Before the next production schedule.")
-  :make("wait","The candidate mix does not materially exceed the reference contribution.","Wait while improvement ≤ €500.","Monitor changes in margins, machine availability and orders.","At the next schedule update.");break;
+  d=gain>500?make("act",tr(100,"The exact product mix improves expected contribution by ")+money(gain)+tr(101," over the equal-share plan."),tr(102,"Review a production-mix change when uplift > €500."),tr(103,"Validate demand, machine time and batch constraints with production."),tr(104,"Before the next production schedule."))
+  :make("wait",tr(105,"The candidate mix does not materially exceed the reference contribution."),tr(106,"Wait while improvement ≤ €500."),tr(107,"Monitor changes in margins, machine availability and orders."),tr(108,"At the next schedule update."));break;
  }
  case "inventory-allocation":{
   const gain=get(result,"CONTRIBUTION IMPROVEMENT"),fill=get(result,"DEMAND FULFILMENT");
-  d=gain>500?make("act","The exact allocation produces "+money(gain)+" more modelled contribution than the disclosed rule, with "+String(fill)+"% expected fill.","Consider a purchasing-plan review when improvement exceeds €500.","Validate supplier terms and costs, then submit for purchasing approval.","Before the next order cutoff.")
-  :make("wait","The exact allocation is not materially better than the stated reference plan.","Wait while contribution uplift ≤ €500.","Monitor SKU demand and supply restrictions.","At the next replenishment run.");break;
+  d=gain>500?make("act",tr(109,"The exact allocation produces ")+money(gain)+tr(110," more modelled contribution than the disclosed rule, with ")+String(fill)+tr(111,"% expected fill."),tr(112,"Consider a purchasing-plan review when improvement exceeds €500."),tr(113,"Validate supplier terms and costs, then submit for purchasing approval."),tr(114,"Before the next order cutoff."))
+  :make("wait",tr(115,"The exact allocation is not materially better than the stated reference plan."),tr(116,"Wait while contribution uplift ≤ €500."),tr(117,"Monitor SKU demand and supply restrictions."),tr(118,"At the next replenishment run."));break;
  }
  case "invoice-flow":case "order-exceptions":case "service-routing":case "purchase-approvals":case "agent-workflow":{
   const key=id==="invoice-flow"?"EXCEPTIONS":id==="order-exceptions"?"REVIEW QUEUE":id==="service-routing"?"HUMAN ESCALATIONS":id==="agent-workflow"?"REQUIRES HUMAN ACTION":"HUMAN REVIEW QUEUE",count=get(result,key);
-  d=count>0?make("review",count+" example items require policy review or exception handling.","Keep a human checkpoint whenever any exception is present.","Review the flagged sample records; do not execute actual approvals or transfers.","Once missing information has been supplied.")
-   :make("prepare","All sample items meet the current illustrative routing conditions.","Release a workflow only after verifying rules and permissions.","Validate exceptions and audit logging on real data.","At the next policy update.");break;
+  d=count>0?make("review",count+tr(119," example items require policy review or exception handling."),tr(120,"Keep a human checkpoint whenever any exception is present."),tr(121,"Review the flagged sample records; do not execute actual approvals or transfers."),tr(122,"Once missing information has been supplied."))
+   :make("prepare",tr(123,"All sample items meet the current illustrative routing conditions."),tr(124,"Release a workflow only after verifying rules and permissions."),tr(125,"Validate exceptions and audit logging on real data."),tr(126,"At the next policy update."));break;
  }
  case "pricing":{
   const increase=number(result.impact?.value),current=result.comparison?.series?.[0]?.a||0;
-  d=increase>Math.abs(current)*.05?make("prepare","The modelled pricing alternative improves contribution by "+money(increase)+".","Pilot changes only if estimated uplift exceeds 5% of baseline contribution.","Run a limited commercial experiment before changing all prices.","After observing customer conversion.")
-   :make("wait","Modelled pricing alternatives do not show material improvement.","Wait while uplift ≤ 5% of baseline contribution.","Keep current pricing and monitor volume.","At the next pricing review.");break;
+  d=increase>Math.abs(current)*.05?make("prepare",tr(127,"The modelled pricing alternative improves contribution by ")+money(increase)+".",tr(128,"Pilot changes only if estimated uplift exceeds 5% of baseline contribution."),tr(129,"Run a limited commercial experiment before changing all prices."),tr(130,"After observing customer conversion."))
+   :make("wait",tr(131,"Modelled pricing alternatives do not show material improvement."),tr(132,"Wait while uplift ≤ 5% of baseline contribution."),tr(133,"Keep current pricing and monitor volume."),tr(134,"At the next pricing review."));break;
  }
  case "investment":{
   const npv=number(result.impact?.value),down=get(result,"DOWNSIDE NPV");
-  d=npv<=0?make("wait","The investment's modelled NPV is "+money(npv)+".","Wait while NPV ≤ €0.","Validate assumptions and seek alternative investments.","When a material benefit or cost estimate changes.")
-  :down<=0?make("prepare","Base NPV is positive, but the downside case is "+money(down)+".","Run a pilot if base NPV > 0 and downside NPV ≤ 0.","Reduce uncertainty before committing capital.","At the pilot decision point.")
-  :make("act","Base and downside NPV are positive under the current assumptions.","Consider formal review when base and downside NPV exceed €0.","Submit to the appropriate financial approval process.","At the capital investment review.");break;
+  d=npv<=0?make("wait",tr(135,"The investment's modelled NPV is ")+money(npv)+".",tr(136,"Wait while NPV ≤ €0."),tr(137,"Validate assumptions and seek alternative investments."),tr(138,"When a material benefit or cost estimate changes."))
+  :down<=0?make("prepare",tr(139,"Base NPV is positive, but the downside case is ")+money(down)+".",tr(140,"Run a pilot if base NPV > 0 and downside NPV ≤ 0."),tr(141,"Reduce uncertainty before committing capital."),tr(142,"At the pilot decision point."))
+  :make("act",tr(143,"Base and downside NPV are positive under the current assumptions."),tr(144,"Consider formal review when base and downside NPV exceed €0."),tr(145,"Submit to the appropriate financial approval process."),tr(146,"At the capital investment review."));break;
  }
  case "recurring":{
-  const x=get(result,"LTV / CAC");d=x<2?make("review","The simplified customer economics have an LTV/CAC of "+x+"×.","Investigate when LTV/CAC < 2×.","Review retention, acquisition costs and margins.","After verified cohort data.")
-    :x<3?make("prepare","LTV/CAC is "+x+"× under the synthetic model.","Prepare if LTV/CAC is between 2× and 3×.","Test a bounded acquisition increase.","At the next cohort review.")
-    :make("act","LTV/CAC is "+x+"×, but cash constraints require review.","Consider acquisition expansion only if ratio ≥ 3× and cash is available.","Request approval for a controlled test.","At the next acquisition review.");break;
+  const x=get(result,"LTV / CAC");d=x<2?make("review",tr(147,"The simplified customer economics have an LTV/CAC of ")+x+"×.",tr(148,"Investigate when LTV/CAC < 2×."),tr(149,"Review retention, acquisition costs and margins."),tr(150,"After verified cohort data."))
+    :x<3?make("prepare",tr(151,"LTV/CAC is ")+x+tr(152,"× under the synthetic model."),tr(153,"Prepare if LTV/CAC is between 2× and 3×."),tr(154,"Test a bounded acquisition increase."),tr(155,"At the next cohort review."))
+    :make("act",tr(151,"LTV/CAC is ")+x+tr(156,"×, but cash constraints require review."),tr(157,"Consider acquisition expansion only if ratio ≥ 3× and cash is available."),tr(158,"Request approval for a controlled test."),tr(159,"At the next acquisition review."));break;
  }
  case "hire-outsource":{
   const saved=get(result,"SAVINGS VS ALL OUTSOURCE"),hires=get(result,"NEW HIRES");
-  d=hires===0?make("wait","Fully outsourced coverage is the lowest-cost option under the current example assumptions.","Wait on permanent hiring while no feasible plan with new staff reduces monthly cost.","Monitor supplier prices and volume persistence.","At the next staffing budget review.")
-   :saved>2000?make("act","The cost-minimising scenario uses "+hires+" internal hires and reduces modelled cost by "+money(saved)+" versus outsourcing all work.","Consider recruitment review when the expected saving exceeds €2,000 per month.","Validate productivity, employer costs and legal constraints before approving recruitment.","Before signing employment contracts.")
-   :make("prepare","Internal hiring shows a modest modelled economic advantage.","Prepare if the cost improvement is positive but ≤ €2,000.","Pilot internal capacity or renegotiate an outsourcing contract.","At the next demand review.");break;
+  d=hires===0?make("wait",tr(160,"Fully outsourced coverage is the lowest-cost option under the current example assumptions."),tr(161,"Wait on permanent hiring while no feasible plan with new staff reduces monthly cost."),tr(162,"Monitor supplier prices and volume persistence."),tr(163,"At the next staffing budget review."))
+   :saved>2000?make("act",tr(164,"The cost-minimising scenario uses ")+hires+tr(165," internal hires and reduces modelled cost by ")+money(saved)+tr(166," versus outsourcing all work."),tr(167,"Consider recruitment review when the expected saving exceeds €2,000 per month."),tr(168,"Validate productivity, employer costs and legal constraints before approving recruitment."),tr(169,"Before signing employment contracts."))
+   :make("prepare",tr(170,"Internal hiring shows a modest modelled economic advantage."),tr(171,"Prepare if the cost improvement is positive but ≤ €2,000."),tr(172,"Pilot internal capacity or renegotiate an outsourcing contract."),tr(173,"At the next demand review."));break;
  }
  case "business-stress":{
   const risk=get(result,"SERVICE CAPACITY BREACH")/100;
-  d=risk>.3?make("act","Simulated capacity is breached in "+percent(risk)+" of operating weeks.","Review capacity or contingency when simulated breach risk > 30%.","Compare temporary staffing and flex capacity with expected shortfall cost.","Before the next seasonal demand peak.")
-   :risk>.1?make("prepare","Capacity breach risk is "+percent(risk)+" under fictional demand and outage shocks.","Prepare contingency when breach risk is 10–30%.","Identify surge suppliers and reserve flexible cover.","At the next resilience exercise.")
-   :make("wait","Capacity remains sufficient in most trials.","Maintain the current plan while breach risk ≤ 10%.","Monitor workloads, absences and data quality.","After new workload records arrive.");break;
+  d=risk>.3?make("act",tr(174,"Simulated capacity is breached in ")+percent(risk)+tr(175," of operating weeks."),tr(176,"Review capacity or contingency when simulated breach risk > 30%."),tr(177,"Compare temporary staffing and flex capacity with expected shortfall cost."),tr(178,"Before the next seasonal demand peak."))
+   :risk>.1?make("prepare",tr(179,"Capacity breach risk is ")+percent(risk)+tr(180," under fictional demand and outage shocks."),tr(181,"Prepare contingency when breach risk is 10–30%."),tr(182,"Identify surge suppliers and reserve flexible cover."),tr(183,"At the next resilience exercise."))
+   :make("wait",tr(184,"Capacity remains sufficient in most trials."),tr(185,"Maintain the current plan while breach risk ≤ 10%."),tr(186,"Monitor workloads, absences and data quality."),tr(187,"After new workload records arrive."));break;
  }
  case "executive-bi":{
   const revenue=get(result,"TARGET VARIANCE"),service=get(result,"ON-TIME SERVICE")/100,goal=Number(params.service)/100||.92;
-  d=revenue<0||service<goal?make("review",[revenue<0?"Revenue is "+money(-revenue)+" below target.":"",service<goal?"On-time service is "+percent(service)+" against a "+percent(goal)+" target.":""].filter(Boolean).join(" "),"Escalate if revenue variance < €0 OR on-time service falls below "+percent(goal)+".","Assign owners to the failing commercial or operational measures.","At the next executive management review.")
-   :make("wait","Commercial and operational example targets are both met.","Monitor while revenue variance ≥ €0 and service ≥ "+percent(goal)+".","Check underlying margin and capacity signals.","At the next executive reporting refresh.");break;
+  d=revenue<0||service<goal?make("review",[revenue<0?tr(188,"Revenue is ")+money(-revenue)+tr(189," below target."):"",service<goal?tr(190,"On-time service is ")+percent(service)+tr(191," against a ")+percent(goal)+tr(192," target."):""].filter(Boolean).join(" "),tr(193,"Escalate if revenue variance < €0 OR on-time service falls below ")+percent(goal)+".",tr(194,"Assign owners to the failing commercial or operational measures."),tr(195,"At the next executive management review."))
+   :make("wait",tr(196,"Commercial and operational example targets are both met."),tr(197,"Monitor while revenue variance ≥ €0 and service ≥ ")+percent(goal)+".",tr(198,"Check underlying margin and capacity signals."),tr(199,"At the next executive reporting refresh."));break;
  }
  case "fleet-assets":{
   const renew=get(result,"RENEWAL CANDIDATES"),prepare=get(result,"PREPARE TO REPLACE");
-  d=renew>0?make("act",renew+" vehicles meet both the configured age and modelled lifecycle-cost conditions.","Review replacement if asset age ≥ "+String(params.age)+" years AND retaining it costs > replacement plus "+money(params.buffer||0)+".","Compare actual repair history, disposal value and leasing offers before approval.","Before each flagged asset's next major maintenance period.")
-   :prepare>0?make("prepare",prepare+" vehicles have a cost warning but do not meet all criteria.","Prepare when retain cost exceeds replacement cost without meeting final approval criteria.","Collect condition and usage evidence before committing.","At the next fleet lifecycle review.")
-   :make("wait","No example assets currently meet replacement review criteria.","Continue operating while age and cost thresholds are not both crossed.","Monitor maintenance cost and downtime.","At the next asset inspection.");break;
+  d=renew>0?make("act",renew+tr(200," vehicles meet both the configured age and modelled lifecycle-cost conditions."),tr(201,"Review replacement if asset age ≥ ")+String(params.age)+tr(202," years AND retaining it costs > replacement plus ")+money(params.buffer||0)+".",tr(203,"Compare actual repair history, disposal value and leasing offers before approval."),tr(204,"Before each flagged asset's next major maintenance period."))
+   :prepare>0?make("prepare",prepare+tr(205," vehicles have a cost warning but do not meet all criteria."),tr(206,"Prepare when retain cost exceeds replacement cost without meeting final approval criteria."),tr(207,"Collect condition and usage evidence before committing."),tr(208,"At the next fleet lifecycle review."))
+   :make("wait",tr(209,"No example assets currently meet replacement review criteria."),tr(210,"Continue operating while age and cost thresholds are not both crossed."),tr(211,"Monitor maintenance cost and downtime."),tr(212,"At the next asset inspection."));break;
  }
  case "stock-risk":{
   const risk=get(result,"STOCKOUT PROBABILITY")/100;
-  d=risk>.25?make("act","Simulated stockout probability is "+percent(risk)+".","Review replenishment when risk exceeds 25%.","Compare stock buffers, supplier lead times and shortage exposure.","At the next purchase cycle.")
-  :risk>.1?make("prepare","Stockout risk is "+percent(risk)+", above the chosen comfort zone.","Prepare if risk is 10–25%.","Evaluate contingency supply.","Before the next order cutoff.")
-  :make("wait","Simulated stockout risk is "+percent(risk)+".","Monitor while risk ≤ 10%.","Keep observing volatility.","At the next inventory review.");break;
+  d=risk>.25?make("act",tr(213,"Simulated stockout probability is ")+percent(risk)+".",tr(214,"Review replenishment when risk exceeds 25%."),tr(215,"Compare stock buffers, supplier lead times and shortage exposure."),tr(216,"At the next purchase cycle."))
+  :risk>.1?make("prepare",tr(217,"Stockout risk is ")+percent(risk)+tr(218,", above the chosen comfort zone."),tr(219,"Prepare if risk is 10–25%."),tr(220,"Evaluate contingency supply."),tr(114,"Before the next order cutoff."))
+  :make("wait",tr(221,"Simulated stockout risk is ")+percent(risk)+".",tr(222,"Monitor while risk ≤ 10%."),tr(223,"Keep observing volatility."),tr(224,"At the next inventory review."));break;
  }
  case "queue-risk":{
   const service=get(result,"SERVICE WITHIN SLA")/100;
-  d=service<.8?make("act","Only "+percent(service)+" of simulated requests meet the service target.","Review capacity if SLA < 80%.","Test extra staffing or lower handling times.","Before the next peak workload.")
-  :service<.93?make("prepare","The modelled service level is "+percent(service)+".","Prepare extra cover when 80% ≤ SLA < 93%.","Compare flexible staffing.","At the next shift plan.")
-  :make("wait","Modelled service performance is "+percent(service)+".","Keep the plan while SLA ≥ 93%.","Monitor arrival spikes.","After the next peak.");break;
+  d=service<.8?make("act",tr(225,"Only ")+percent(service)+tr(226," of simulated requests meet the service target."),tr(227,"Review capacity if SLA < 80%."),tr(228,"Test extra staffing or lower handling times."),tr(229,"Before the next peak workload."))
+  :service<.93?make("prepare",tr(230,"The modelled service level is ")+percent(service)+".",tr(231,"Prepare extra cover when 80% ≤ SLA < 93%."),tr(232,"Compare flexible staffing."),tr(233,"At the next shift plan."))
+  :make("wait",tr(234,"Modelled service performance is ")+percent(service)+".",tr(235,"Keep the plan while SLA ≥ 93%."),tr(236,"Monitor arrival spikes."),tr(237,"After the next peak."));break;
  }
  case "delivery-risk":{
   const chance=get(result,"ON-TIME PROBABILITY")/100;
-  d=chance<.8?make("review","Only "+percent(chance)+" of simulated paths meet the deadline.","Do not commit before review when probability < 80%.","Revisit the target or add contingency.","Before a contractual deadline is accepted.")
-  :chance<.95?make("prepare","The model meets the deadline in "+percent(chance)+" of simulated runs.","Prepare contingency between 80% and 95%.","Review dependencies and buffer.","Before the project starts.")
-  :make("wait","Simulated on-time probability is "+percent(chance)+".","Maintain the plan if on-time probability ≥ 95%.","Track real milestone progress.","At the next milestone.");break;
+  d=chance<.8?make("review",tr(225,"Only ")+percent(chance)+tr(238," of simulated paths meet the deadline."),tr(239,"Do not commit before review when probability < 80%."),tr(240,"Revisit the target or add contingency."),tr(241,"Before a contractual deadline is accepted."))
+  :chance<.95?make("prepare",tr(242,"The model meets the deadline in ")+percent(chance)+tr(243," of simulated runs."),tr(244,"Prepare contingency between 80% and 95%."),tr(245,"Review dependencies and buffer."),tr(246,"Before the project starts."))
+  :make("wait",tr(247,"Simulated on-time probability is ")+percent(chance)+".",tr(248,"Maintain the plan if on-time probability ≥ 95%."),tr(249,"Track real milestone progress."),tr(250,"At the next milestone."));break;
  }
  case "sales-bi":{
   const gap=get(result,"TARGET VARIANCE");
-  d=gap<0?make("review","Revenue is "+money(-gap)+" below the selected target.","Investigate when net revenue variance < €0.","Inspect the lowest-performing segment or period.","At the next month-end close.")
-   :make("wait","Revenue meets the selected reporting target.","Wait while target variance ≥ €0.","Check returns and margins before concluding.","At the next reporting refresh.");break;
+  d=gap<0?make("review",tr(188,"Revenue is ")+money(-gap)+tr(251," below the selected target."),tr(252,"Investigate when net revenue variance < €0."),tr(253,"Inspect the lowest-performing segment or period."),tr(254,"At the next month-end close."))
+   :make("wait",tr(255,"Revenue meets the selected reporting target."),tr(256,"Wait while target variance ≥ €0."),tr(257,"Check returns and margins before concluding."),tr(258,"At the next reporting refresh."));break;
  }
  case "logistics-bi":{
   const service=get(result,"ON-TIME DELIVERY")/100,goal=Number(params.goal)/100||.92;
-  d=service<goal?make("act","On-time service is "+percent(service)+" versus target "+percent(goal)+".","Investigate if service falls below "+percent(goal)+".","Review carrier and route-level delays.","At the next service review.")
-   :make("wait","The current service rate meets its chosen target.","Maintain plan while service ≥ "+percent(goal)+".","Watch for emerging late-delivery clusters.","At the next service review.");break;
+  d=service<goal?make("act",tr(190,"On-time service is ")+percent(service)+tr(259," versus target ")+percent(goal)+".",tr(260,"Investigate if service falls below ")+percent(goal)+".",tr(261,"Review carrier and route-level delays."),tr(262,"At the next service review."))
+   :make("wait",tr(263,"The current service rate meets its chosen target."),tr(264,"Maintain plan while service ≥ ")+percent(goal)+".",tr(265,"Watch for emerging late-delivery clusters."),tr(262,"At the next service review."));break;
  }
  case "profitability-bi":{
   const margin=get(result,"OPERATING CONTRIBUTION");
-  d=margin<0?make("review","Modelled contribution is "+money(margin)+".","Investigate when contribution is negative.","Validate costs and product mix with finance.","At the next reporting close.")
-   :make("wait","Modelled contribution is positive.","Monitor while contribution remains positive.","Inspect low-margin families.","At the next margin review.");break;
+  d=margin<0?make("review",tr(266,"Modelled contribution is ")+money(margin)+".",tr(267,"Investigate when contribution is negative."),tr(268,"Validate costs and product mix with finance."),tr(269,"At the next reporting close."))
+   :make("wait",tr(270,"Modelled contribution is positive."),tr(271,"Monitor while contribution remains positive."),tr(272,"Inspect low-margin families."),tr(273,"At the next margin review."));break;
  }
  case "sales-crm":{
   const stale=get(result,"STALE OPPORTUNITIES");
-  d=stale?make("prepare",stale+" deals exceed the chosen activity-age threshold.","Review if stale opportunities > 0.","Assign concrete next steps to owners.","At the next pipeline meeting.")
-   :make("wait","No open deals breach the activity rule.","Maintain tracking while all deals have recent activity.","Monitor the pipeline; do not treat weighted value as won revenue.","At the next pipeline meeting.");break;
+  d=stale?make("prepare",stale+tr(274," deals exceed the chosen activity-age threshold."),tr(275,"Review if stale opportunities > 0."),tr(276,"Assign concrete next steps to owners."),tr(277,"At the next pipeline meeting."))
+   :make("wait",tr(278,"No open deals breach the activity rule."),tr(279,"Maintain tracking while all deals have recent activity."),tr(280,"Monitor the pipeline; do not treat weighted value as won revenue."),tr(277,"At the next pipeline meeting."));break;
  }
  case "service-workspace":{
   const risk=get(result,"PROJECTED SLA RISK")/100;
-  d=risk>.3?make("act","Projected SLA risk is "+percent(risk)+".","Review case assignments when projected SLA risk exceeds the chosen 30% boundary.","Rebalance workload and prioritise ageing cases.","Before the next SLA breach.")
-   :make("wait","Current modelled SLA risk is "+percent(risk)+".","Monitor while risk ≤ 30%.","Continue assigning clear case owners.","At the next service meeting.");break;
+  d=risk>.3?make("act",tr(281,"Projected SLA risk is ")+percent(risk)+".",tr(282,"Review case assignments when projected SLA risk exceeds the chosen 30% boundary."),tr(283,"Rebalance workload and prioritise ageing cases."),tr(284,"Before the next SLA breach."))
+   :make("wait",tr(285,"Current modelled SLA risk is ")+percent(risk)+".",tr(286,"Monitor while risk ≤ 30%."),tr(287,"Continue assigning clear case owners."),tr(288,"At the next service meeting."));break;
  }
- default:d=make("prepare",result.decision?.summary||"A working model has been calculated, but business sign-off still matters.","Compare current results with relevant operational constraints.","Review the model's evidence and approval rules.","When business assumptions change.");
+ default:d=make("prepare",result.decision?.summary||tr(289,"A working model has been calculated, but business sign-off still matters."),tr(290,"Compare current results with relevant operational constraints."),tr(291,"Review the model's evidence and approval rules."),tr(292,"When business assumptions change."));
  }
- return {...d,id,status:titles[d.level],actions:result.decision?.actions||[],source:"Transparent example-specific decision rule",limits:"Synthetic business data. Advisory only; not automated authorisation or guaranteed financial impact."};
+ return {...d,id,status:status(d.level),actions:result.decision?.actions||[],source:lang==="es"?"Regla de decisión explícita del ejemplo":lang==="ca"?"Regla de decisió explícita de l’exemple":"Transparent example-specific decision rule",limits:lang==="es"?"Datos ficticios. Orientación, no autorización automática ni impacto económico garantizado.":lang==="ca"?"Dades fictícies. Orientació, no autorització automàtica ni impacte econòmic garantit.":"Synthetic business data. Advisory only; not automated authorisation or guaranteed financial impact."};
 }
 export function explainControl(control,value){
  if(!control)return "Select an editable input to inspect its role in the calculation.";

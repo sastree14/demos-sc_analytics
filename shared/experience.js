@@ -208,7 +208,7 @@ export function installDecisionExperience({family,read,apply,run,simulate}){
  }
  function reportBuilder(){
   const ctx=state.context||read();if(!ctx?.result)return;
-  const r=ctx.result,d=state.decision||evaluateDecision(ctx);
+  const r=ctx.result,d=state.decision||evaluateDecision({...ctx,lang:lang()});
   doc.replaceChildren();
   const p1=paper(doc,0,ctx.label||"Business decision brief","01 / EXECUTIVE SUMMARY");
   para(p1,"Business question: "+(ctx.question||ctx.label||"Determine the next appropriate operational action."));
@@ -297,7 +297,7 @@ export function installDecisionExperience({family,read,apply,run,simulate}){
   if(!state.saved.has(ctx.id))state.saved.set(ctx.id,{});
   state.saved.get(ctx.id)[letter]={
    params:cloneData(ctx.params),result:cloneData({metrics:ctx.result.metrics,impact:ctx.result.impact,decision:ctx.result.decision,chart:ctx.result.chart,methodology:ctx.result.methodology,quality:ctx.result.quality,table:ctx.result.table}),
-   decision:cloneData(state.decision||evaluateDecision(ctx))
+   decision:cloneData(state.decision||evaluateDecision({...ctx,lang:lang()}))
   };
   renderSlots();
  }
@@ -369,7 +369,7 @@ export function installDecisionExperience({family,read,apply,run,simulate}){
    }
   }
   impactBoard.hidden=!impactBoard.childElementCount;
-  state.decision=evaluateDecision(ctx);
+  state.decision=evaluateDecision({...ctx,lang:lang()});
   renderIndustryDecisions(ctx);
   badge.textContent=state.decision.status;badge.dataset.level=state.decision.level;
   headline.textContent=state.decision.level==="wait"?"Monitor before changing the plan":

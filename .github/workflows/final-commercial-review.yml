@@ -1,0 +1,20 @@
+name: Final commercial quality review
+on:
+  push:
+    branches: [qa/final-commercial-review-20261213]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm test
+      - run: |
+          python -m pip install playwright==1.56.0
+          python -m playwright install chromium --with-deps
+          python tests/final-commercial-review.py

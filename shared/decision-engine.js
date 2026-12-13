@@ -22,7 +22,7 @@ export const number=value=>{
  if(typeof value==="number")return value;
  const raw=String(value??"").trim();
  // Reject intervals: they are not scalar decision indicators. Preserve compact magnitude.
- if(/\d\s*[–—]\s*[-+]?\d|\d\s+(?:a|to)\s+[-+]?\d|\d\s+[-]\s+\d/i.test(raw))return NaN;
+ if(/\d\s*[–—]\s*[-+]?\d|\d\s+(?:a|to)\s+[-+]?\d|\d\s+[-]\s+\d/i.test(raw.replace(/[€£]/g,"")))return NaN;
  const scale=/\d\s*k\s*$/i.test(raw)?1000:/\d\s*m\s*$/i.test(raw)?1000000:1;
  const s=raw.replace(/[€£\s%]/g,"").replace(/[^0-9.,+\-]/g,"");
  if(!s)return NaN;const comma=s.lastIndexOf(","),dot=s.lastIndexOf(".");

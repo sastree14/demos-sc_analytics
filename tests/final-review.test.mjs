@@ -18,7 +18,7 @@ function values(controls,base){
 }
 function check(x,label){assert.ok(x?.metrics?.length>=2,label+' lacks KPIs');for(const m of x.metrics){assert.ok(m.label||m.key,label+' unlabeled metric');assert.ok(typeof m.value==='number'?Number.isFinite(m.value):String(m.value).trim()&&!/NaN|Infinity|undefined/.test(m.value),label+' '+JSON.stringify(m));}
  if(x.visual){assert.ok(x.visual.series.length,label+' empty visual');for(const ser of x.visual.series){assert.equal(ser.values.length,x.visual.labels.length,label+' axis mismatch');assert.ok(ser.values.every(v=>Number.isFinite(v)||v===null),label+' nonfinite visual');}}
- if(x.chart?.series){assert.ok(x.chart.series.length,label+' empty chart');assert.ok(x.chart.series.every(z=>Number.isFinite(z.a)),label+' nonfinite chart');}
+ if(x.chart?.series){assert.ok(x.chart.series.length,label+' empty chart');assert.ok(x.chart.series.every(z=>Number.isFinite(z.a??z.value??z.y)),label+' nonfinite chart');}
 }
 test('all sector models: base and extreme inputs produce consistent finite metrics and charts',()=>{
  let count=0,scenarios=0;for(const id of modelNames){const model=MODELS[id];assert.ok(model,id);const base=defaultInputs(id,0);for(const p of values(model.inputs,base)){const x=calculate(id,p);check(x,id);assert.deepEqual(x,calculate(id,p),id+' not reproducible');scenarios++;}count++;}

@@ -1,4 +1,4 @@
-import {studioText} from "./studio-localization.js";
+import {studioText,localizeTree} from "./studio-localization.js";
 import {SERVICE_CONTROL_COPY} from "./service-editorial-copy.js";
 import {SERVICE_METRIC_COPY} from "./service-commercial-metrics.js";
 import {evaluateDecision,answerGuide,explainSensitivity,number,links,familyColors} from "./decision-engine.js";
@@ -134,18 +134,18 @@ export function installDecisionExperience({family,read,apply,run,simulate}){
   toggleGuide(true);addChat("user",text);
   const ctx=contextForGuide();
   if(simulate && /which (variable|input)|matters most|most influential/i.test(text)){addChat("assistant",explainSensitivity(ctx,simulate));return;}
-  const test=text.match(/what if.*?(increas|decreas|rais|reduc).*?(\d+(?:\.\d+)?)\s*%/i);
+  const test=text.match(/(?:what if|qué pasa|que pasa|què passa|si).*?(increas|decreas|rais|reduc|aument|increment|disminu|baix|puj).*?(\d+(?:[.,]\d+)?)\s*%/i);
   if(test){
    const term=text.toLowerCase();
-   let control=ctx.controls.find(c=>c.kind!=="choice"&&(term.includes(c.key.toLowerCase())||term.includes(c.label.toLowerCase())));
+   let control=ctx.controls.find(c=>c.kind!=="choice"&&(term.includes(c.key.toLowerCase())||term.includes(c.label.toLowerCase())||term.includes(labelOf(c.label).toLowerCase())));
    if(!control&&ctx.result?.kind==="forecast"&&/demand|sales|workload|revenue/.test(term)){
     control=ctx.controls.find(c=>c.key==="outlook");
    }
    if(control){
-    const direction=/decreas|reduc/i.test(test[1])?-1:1;
-    proposeWhatIf(control,Number(test[2])*direction);
+    const direction=/decreas|reduc|disminu|baix/i.test(test[1])?-1:1;
+    proposeWhatIf(control,Number(test[2].replace(",","."))*direction);
    }else{
-    addChat("assistant","Select an input available for "+ctx.label+": "+ctx.controls.map(c=>c.label).join(", ")+".");
+    addChat("assistant",L("Selecciona una de estas variables: ","Selecciona una d’aquestes variables: ","Select an available input: ")+ctx.controls.map(c=>labelOf(c.label)).join(", ")+".");
    }
    return;
   }
@@ -160,13 +160,13 @@ export function installDecisionExperience({family,read,apply,run,simulate}){
   const target=c.unit==="%"?prior+change:prior*(1+change/100);
   const next=Math.max(c.min,Math.min(max,c.min+Math.round((target-c.min)/step)*step));
   toggleGuide(true);
-  if(next===prior){addChat("assistant",c.label+" stays at "+prior+" after applying the input limits and step size. Try another change.");return;}
-  addChat("assistant","I propose a what-if test: "+c.label+" from "+prior+" to "+next+". This is a local synthetic scenario, not an operational action. Apply this change?");
+  if(next===prior){addChat("assistant",labelOf(c.label)+L(" se mantiene en "," es manté en "," stays at ")+prior+". "+L("El cambio no supera el paso permitido o alcanza un límite. Prueba otro valor.","El canvi no supera el pas permès o arriba a un límit. Prova un altre valor.","The change is below the allowed step or reaches a bound. Try another value."));return;}
+  addChat("assistant",L("Propongo probar esta hipótesis: ","Proposo provar aquesta hipòtesi: ","I propose a what-if test: ")+labelOf(c.label)+": "+prior+" → "+next+". "+L("Es una simulación local, no una acción real. ¿Aplicar el cambio?","És una simulació local, no una acció real. Aplicar el canvi?","This is a local simulation, not an operational action. Apply the change?"));
   const row=el("div","sc-guide-quick");
   row.append(makeButton("Apply & recalculate",async()=>{
    if(document.querySelector("#calculate:disabled,#run-analysis:disabled,#run-optimisation:disabled"))return;
    row.remove();const updated={...x.params,[c.key]:next};await apply(updated);await run();refresh();
-   addChat("assistant","The scenario has been recalculated. "+(state.decision?.why||"See the updated model results."));
+   addChat("assistant",L("Escenario recalculado. ","Escenari recalculat. ","Scenario recalculated. ")+(state.context?.result?.metrics||[]).slice(0,3).map(m=>labelOf(m.label)+": "+m.value).join(" · "));
   },"sc-action sc-action-primary"),makeButton("Cancel",()=>{row.remove();addChat("assistant","No input was changed.");}));
   log.append(row);log.scrollTop=log.scrollHeight;
  }
@@ -187,7 +187,7 @@ export function installDecisionExperience({family,read,apply,run,simulate}){
   const top=el("div","sc-report-paper-top");top.append(el("b","",state.clientLabel||"SC-ANALYTICS"),el("span","","EXECUTIVE DECISION INTELLIGENCE / MODELLED EXAMPLE"));
   page.append(top,el("div","sc-report-eyebrow",eyebrow),el("h2","",title));parent.append(page);return page;
  }
- function foot(page,n){page.append(el("div","sc-report-paper-foot","SC-ANALYTICS · SYNTHETIC DATA · NO VERIFIED CLIENT OUTCOMES · "+(n+1)+" / 4"));}
+ function foot(page,n){page.append(el("div","sc-report-paper-foot",L("SC-ANALYTICS · DATOS SIMULADOS · SIN RESULTADOS DE CLIENTES VERIFICADOS · ","SC-ANALYTICS · DADES SIMULADES · SENSE RESULTATS DE CLIENTS VERIFICATS · ","SC-ANALYTICS · SYNTHETIC DATA · NO VERIFIED CLIENT OUTCOMES · ")+(n+1)+" / 4"));}
  function para(root,text){root.append(el("p","",text||"Not specified for this example."));}
  function metrics(root,data){
   const panel=el("div","sc-report-metrics");
@@ -261,9 +261,10 @@ export function installDecisionExperience({family,read,apply,run,simulate}){
   foot(p4,3);
   pagination.replaceChildren();
   PAGE_NAMES.forEach((name,i)=>{
-   const b=makeButton(String(i+1)+". "+name,()=>setPage(i),i===state.reportPage?"active":"");
+   const b=makeButton(String(i+1)+". "+studioText(name,lang()),()=>setPage(i),i===state.reportPage?"active":"");
    pagination.append(b);
   });
+  localizeTree(doc,lang());localizeTree(head,lang());
  }
  function setPage(i){
   state.reportPage=i;
@@ -282,7 +283,7 @@ export function installDecisionExperience({family,read,apply,run,simulate}){
  function downloadFullReport(){
   reportBuilder();
   const htmlCSS="body{font:13px/1.7 Arial,sans-serif;color:#25443b;max-width:920px;margin:20px auto;padding:0 18px}.sc-report-page{padding:25px 30px;min-height:850px;break-after:page;border:1px solid #dbe6db;margin:0 0 20px;display:block!important}.sc-report-paper-top{display:flex;justify-content:space-between;gap:20px;border-bottom:3px solid #438568;padding-bottom:15px}.sc-report-paper-top b{font-size:18px}.sc-report-paper-top span,.sc-report-eyebrow{font-size:10px;color:#458767;letter-spacing:.12em}.sc-report-page h2{font:normal 34px Georgia,serif}.sc-report-page h3{font:normal 22px Georgia,serif;margin-top:23px}p,li{line-height:1.8}.sc-report-metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sc-report-metric,.sc-report-highlight{border:1px solid #d9e7dc;padding:13px}.sc-report-metric small{display:block;font-size:10px}.sc-report-metric strong{display:block;font-size:21px}.sc-report-figure svg{width:100%;max-height:250px}.sc-report-table{width:100%;border-collapse:collapse;font-size:11px}.sc-report-table th,.sc-report-table td{border-bottom:1px solid #dbe6db;padding:8px;text-align:left}.sc-report-paper-foot{font-size:9px;color:#7c9b89;margin-top:30px}@media print{@page{size:A4;margin:13mm}.sc-report-page{border:0;break-after:page;margin:0;min-height:0;padding:0}.sc-report-page:last-child{break-after:auto}.sc-report-table td,.sc-report-table th{padding:4px}.sc-report-page p,.sc-report-page li{line-height:1.4;margin:6px 0}}";
-  const html='<!doctype html><html lang="en"><head><meta charset="utf-8"><title>SC-Analytics · '+safe(state.context?.label||"Executive report")+'</title><style>'+htmlCSS+'</style></head><body>'+doc.outerHTML+'</body></html>';
+  localizeTree(doc,lang());const html='<!doctype html><html lang="'+lang()+'"><head><meta charset="utf-8"><title>SC-Analytics · '+safe(state.context?.label||"Executive report")+'</title><style>'+htmlCSS+'</style></head><body>'+doc.outerHTML+'</body></html>';
   const name="SC-Analytics-"+(state.context?.id||"Decision")+"-Executive-Report.html",url=URL.createObjectURL(new Blob([html],{type:"text/html;charset=utf-8"}));
   const a=el("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
  }

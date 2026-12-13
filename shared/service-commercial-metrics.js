@@ -1,5 +1,6 @@
 // Localized titles for the commercial decision indicators; underlying values are unchanged.
 export const SERVICE_METRIC_COPY={
+ "REVENUE SHORTFALL":{es:"Ingresos por debajo del objetivo",ca:"Ingressos per sota de l’objectiu",en:"Revenue shortfall"},
   "95TH PERCENTILE DEMAND": {
     "es": "Demanda en el percentil 95",
     "ca": "Demanda en el percentil 95",

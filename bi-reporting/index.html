@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
-<head><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='5' fill='%23173138'/%3E%3Ctext x='20' y='26' text-anchor='middle' font-family='sans-serif' font-weight='bold' font-size='18' fill='white'%3ESC%3C/text%3E%3C/svg%3E">
+<head><style>html[data-sc-boot="pending"]{background:#f7f8f6;min-height:100vh}html[data-sc-boot="pending"] body{opacity:0!important;pointer-events:none!important}html[data-sc-boot="pending"]::before{content:attr(data-sc-loading);position:fixed;inset:0;display:grid;place-items:center;color:#205655;font:600 16px/1.5 system-ui,sans-serif;pointer-events:none;z-index:9999}html[data-sc-boot="failed"] body{opacity:1!important;pointer-events:auto!important}</style>
+<script>(function(){const h=document.documentElement,p=new URLSearchParams(location.search),locale=p.get("lang")||(function(){try{return sessionStorage.getItem("scLabLocale")}catch{return null}})()||"es",t={es:"Preparando la demostración…",ca:"Preparant la demostració…",en:"Preparing the demonstration…"};h.lang=t[locale]?locale:"es";h.dataset.scBoot="pending";h.dataset.scLoading=t[h.lang];let completed=false;function fail(){if(completed)return;completed=true;h.dataset.scBoot="failed";const box=document.createElement("main");box.style.cssText="max-width:560px;margin:15vh auto;padding:24px;font:16px/1.6 system-ui;color:#173f4d";const msg=document.createElement("p");msg.textContent={es:"No se ha podido cargar la demostración. Vuelve a intentarlo.",ca:"No s’ha pogut carregar la demostració. Torna-ho a provar.",en:"The demonstration could not load. Please try again."}[h.lang];const b=document.createElement("button");b.textContent={es:"Recargar",ca:"Recarregar",en:"Reload"}[h.lang];b.onclick=()=>location.reload();box.append(msg,b);document.body.replaceChildren(box);}const timer=setTimeout(fail,18000);window.scDemoReady=async function(){if(completed)return;try{const links=[...document.querySelectorAll('link[rel="stylesheet"]')].filter(l=>new URL(l.href,location.href).origin===location.origin);await Promise.all(links.map(l=>l.sheet?Promise.resolve():new Promise((resolve,reject)=>{l.addEventListener("load",resolve,{once:true});l.addEventListener("error",reject,{once:true});})));await Promise.race([document.fonts?.ready||Promise.resolve(),new Promise(r=>setTimeout(r,1300))]);requestAnimationFrame(()=>requestAnimationFrame(()=>{if(completed)return;completed=true;clearTimeout(timer);h.dataset.scBoot="ready";}));}catch(e){fail();}};})();</script><link rel="icon" type="image/png" href="https://www.sc-analytics.io/brand/logo-white.png">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#15363b">
@@ -8,7 +9,7 @@
 <title>Business Intelligence &amp; Reporting — SC-Analytics Demonstrations</title>
 <link rel="stylesheet" href="../shared/portfolio.css">
 <script type="module" src="../shared/portfolio.js"></script>
-</head>
+<link rel="stylesheet" data-sc-deep-style href="../shared/deep-commercial.css?v=20261213"><link rel="stylesheet" data-sc-band-style href="../shared/solution-band.css?v=20261213"></head>
 <body data-module="bi-reporting">
 <div class="app">
   <aside class="rail" aria-label="Solutions Lab navigation">

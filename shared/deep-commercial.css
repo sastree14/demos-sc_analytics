@@ -450,4 +450,4 @@ body[data-deep-engine="studio"] .dc-full-shell>main{container-type:inline-size}
 @media(max-width:1280px){body[data-full-solution][data-deep-engine="studio"] .studio-layout{grid-template-columns:minmax(0,1fr)!important}}
 @media(max-width:850px){body[data-deep-engine="studio"] :is(.studio-layout,.decision-grid,.outcome,.secondary-grid,.panel-split,.report-columns,.report-method,.report-metrics){grid-template-columns:minmax(0,1fr)!important}}
 @media(max-width:520px){body[data-deep-commercial] :is(.driver-row,.mini-row){grid-template-columns:minmax(66px,1fr) minmax(0,1.4fr) minmax(43px,auto)!important;gap:7px}.dc-studio-insight{padding:14px!important}.dc-studio-insight p{font-size:15px!important}body[data-deep-commercial] .chart-header{display:block}}
-body[data-deep-commercial] :is(#main-chart,#second-chart,#third-chart,#drivers-chart,#chart,.figure) svg text{fill:#36535e!important;font-weight:500}
+body[data-deep-commercial] :is(#main-chart,#second-chart,#third-chart,#drivers-chart,#chart,.figure) svg text:is([fill^="#8"],[fill^="#9"],[fill^="#a"],[fill^="#b"],[fill^="#A"],[fill^="#B"]){fill:#36535e!important;font-weight:500}

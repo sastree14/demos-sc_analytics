@@ -31,7 +31,7 @@ function svg(name,attributes={},text){
 }
 function dom(name,classname,content){
  const node=document.createElement(name);if(classname)node.className=classname;
- if(content!==undefined)node.textContent=String(content);return node;
+ if(content!==undefined)node.textContent=studioText(content,locale);return node;
 }
 function clear(id){$(id).replaceChildren();}
 function chartBox(id,width=900,height=320){

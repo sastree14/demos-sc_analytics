@@ -424,3 +424,30 @@ body[data-deep-commercial] :is(.sc-impact-board h3,.sc-decision h3,.sc-scenarios
 body[data-deep-engine="studio"] .dc-report-tools:not([open]) :is(.sc-impact-board,.sc-decision,.sc-scenarios){display:none!important}
 body[data-deep-commercial] .guide-pane header .dc-assistant-size{background:white!important;color:#205655!important}
 body[data-deep-commercial] .dc-service-decisions{margin:26px 0}
+
+/* Readable model insights, aligned with the industry design. */
+body[data-deep-commercial] .dc-studio-insight{display:flex;align-items:flex-start;gap:14px;max-width:100%;margin:24px 0!important}
+.dc-studio-insight-copy{min-width:0;flex:1}
+body[data-deep-commercial] .dc-studio-insight h3{font-size:clamp(20px,2vw,27px);font-weight:700;color:#173f4d;margin:0 0 12px}
+body[data-deep-commercial] .dc-studio-insight p{font-size:16px!important;line-height:1.6!important;color:#294b56!important;margin:8px 0}
+.dc-impact-summary{margin:18px 0;padding:16px 20px;background:#fff;border:1px solid #c8dce2;border-radius:10px;display:grid;gap:6px;color:#205655;min-width:0}
+.dc-impact-summary>span{font-size:15px;font-weight:650}.dc-impact-summary>strong{font-size:clamp(22px,3vw,34px);line-height:1.2;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+body[data-deep-commercial] .dc-insight-limits{font-size:14px!important;color:#435e68!important}
+body[data-deep-commercial] :is(.chart-header p,.driver-footnote,.driver-label,.conf-note,.mini-note,.chart-note,.report-method p,.report-assumptions,.recommendation-panel p,.action-item,.panel-head p,.report-sheet p,.sc-callout p,.sc-decision p,.sc-scenarios p,.control-note,.control-help,.data-note,.sample-note,.sc-context-note){font-size:clamp(14px,1.15vw,16px)!important;color:#36535e!important;line-height:1.55!important}
+body[data-deep-commercial] :is(.chart-header h3,.panel-head h3,.driver-panel h3){font-size:clamp(20px,1.8vw,25px)!important;color:#173f4d!important;font-weight:650}
+body[data-deep-commercial] :is(.overline,.eyebrow,.panel-overline,.report-overline){font-size:12px!important;font-weight:700!important;letter-spacing:.07em;color:#3e6575}
+body[data-deep-commercial] :is(.dc-editorial-hero,.dc-studio-hero,.sx-decisions>header,.dc-header,.impact-panel,.impact-card) :is(.eyebrow,.overline,.sx-kicker){color:#e0efed!important}
+body[data-deep-commercial] :is(.impact-panel,.impact-card) p{color:#e5efee!important;font-size:15px!important;line-height:1.55!important}
+body[data-deep-commercial] :is(.driver-value,.mini-value,.conf-cell strong){font-size:14px!important;color:#205655}
+body[data-deep-commercial] :is(.main-chart-panel,.chart-panel,.analysis,.studio-layout,.decision-grid,.workbench,.secondary-grid,.panel-split,.report-sheet,.report-columns,.report-metrics,.kpi-grid,.driver-row,.mini-row,.sv-explorer,.sc-toolbar,.sc-scenarios,.sc-impact-board,.dc-report-tools,.dc-service-tail){min-width:0!important;max-width:100%!important;box-sizing:border-box}
+body[data-deep-commercial] :is(.main-chart-panel,.chart-panel,.analysis,.studio-layout,.workbench,.report-sheet) svg{max-width:100%;height:auto}
+body[data-deep-commercial] :is(.chart-header,.panel-head,.control-label,.report-actions,.sc-toolbar-actions){flex-wrap:wrap;min-width:0}
+body[data-deep-commercial] :is(.driver-label,.mini-label,.control-label,.metric-label,.kpi small,.sc-toolbar small,.report-sheet p,.dc-case-link,.dc-index-link){overflow-wrap:anywhere;white-space:normal}
+body[data-deep-commercial] :is(.driver-row,.mini-row){grid-template-columns:minmax(80px,1.2fr) minmax(0,3fr) minmax(54px,auto)!important}
+body[data-deep-commercial] :is(.table-wrap,.table-scroll,.sample-table-wrap,.sample-register){max-width:100%;overflow-x:auto}
+body[data-deep-engine="studio"] .dc-full-shell>main{container-type:inline-size}
+@container(max-width:850px){.studio-layout,.workbench,.decision-grid,.outcome,.panel-split,.secondary-grid,.report-columns,.report-method{grid-template-columns:minmax(0,1fr)!important}.kpi-grid,.report-metrics{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))!important}}
+@media(max-width:1280px){body[data-full-solution][data-deep-engine="studio"] .studio-layout{grid-template-columns:minmax(0,1fr)!important}}
+@media(max-width:850px){body[data-deep-engine="studio"] :is(.studio-layout,.decision-grid,.outcome,.secondary-grid,.panel-split,.report-columns,.report-method,.report-metrics){grid-template-columns:minmax(0,1fr)!important}}
+@media(max-width:520px){body[data-deep-commercial] :is(.driver-row,.mini-row){grid-template-columns:minmax(66px,1fr) minmax(0,1.4fr) minmax(43px,auto)!important;gap:7px}.dc-studio-insight{padding:14px!important}.dc-studio-insight p{font-size:15px!important}body[data-deep-commercial] .chart-header{display:block}}
+body[data-deep-commercial] :is(#main-chart,#second-chart,#third-chart,#drivers-chart,#chart,.figure) svg text{fill:#36535e!important;font-weight:500}

@@ -1,3 +1,4 @@
+import {studioText} from "./studio-localization.js";
 import {installMetricExplorer} from "./scenario-view.js";
 import {preferredLanguage} from "../industry-lab/language.js";
 import {serviceProfile,paletteFor} from "./commercial-visuals.js";
@@ -5,8 +6,8 @@ import {installStudioPresentation} from "./deep-commercial.js";
 import {modules,moduleById,caseById,initial,run,presentation} from "./portfolio-engine.js";
 import {installDecisionExperience} from "./experience.js";
 import {optimizationModule,optimizationCase,initialOptimization,runOptimizationCase} from "./optimization-engine.js";
-const $=id=>document.getElementById(id),create=(tag,cl,txt)=>{const el=document.createElement(tag);if(cl)el.className=cl;if(txt!==undefined)el.textContent=String(txt);return el;};
-const svgNS="http://www.w3.org/2000/svg",svg=(tag,attrs={},txt)=>{const el=document.createElementNS(svgNS,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,String(v));if(txt!==undefined)el.textContent=String(txt);return el;};
+const locale=preferredLanguage("es");document.documentElement.lang=locale;const $=id=>document.getElementById(id),create=(tag,cl,txt)=>{const el=document.createElement(tag);if(cl)el.className=cl;if(txt!==undefined)el.textContent=studioText(txt,locale);return el;};
+const svgNS="http://www.w3.org/2000/svg",svg=(tag,attrs={},txt)=>{const el=document.createElementNS(svgNS,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,String(v));if(txt!==undefined)el.textContent=studioText(txt,locale);return el;};
 const number=n=>new Intl.NumberFormat("es-ES",{maximumFractionDigits:1}).format(n);
 const compact=n=>Math.abs(n)>=1000000?number(n/1000000)+" M":Math.abs(n)>=10000?number(n/1000)+" k":number(n);
 const isOptimization=document.body.dataset.module==="optimization";
@@ -23,7 +24,7 @@ const experience=installDecisionExperience({
  apply:async values=>{inputs={...values};paintControls();dirty();},
  run:()=>execute()
 });
-function set(id,v){$(id).textContent=String(v)}
+function set(id,v){$(id).textContent=studioText(v,locale)}
 function paintCases(){
  const host=$("case-grid");host.replaceChildren();
  module.cases.forEach((c,i)=>{
@@ -173,7 +174,7 @@ function reportView(out){
 function paint(out){
  snapshot=out;metricCards(out.metrics,"metrics");graphChart(out.chart);chartBars(out.comparison);tableView(out.table);decisionView(out);reportView(out);
  set("active-scenario-label","SYNTHETIC DATA / "+out.case.categoryShort);set("example-method",out.methodology);
- experience.refresh();refreshPresentation();const explorerHost=document.querySelector(".analysis")||$("main-chart")?.parentElement;if(explorerHost)installMetricExplorer(explorerHost,{lang:preferredLanguage("es"),baseline:runModule(active,getInitial(active)).metrics,current:out.metrics,label:m=>m.label,id:"studio-scenario"});
+ experience.refresh();refreshPresentation();const explorerHost=document.querySelector(".analysis")||$("main-chart")?.parentElement;if(explorerHost)installMetricExplorer(explorerHost,{lang:preferredLanguage("es"),baseline:runModule(active,getInitial(active)).metrics,current:out.metrics,label:m=>studioText(m.label,locale),id:"studio-scenario"});
 }
 function resetSteps(){
  document.querySelectorAll(".workflow-step").forEach((element,i)=>{element.classList.remove("done","running","warning");element.querySelector("i").textContent=String(i+1).padStart(2,"0")});
@@ -214,3 +215,5 @@ const deepQuery=new URLSearchParams(location.search);const deepCase=deepQuery.ge
 paintCases();choose(module.cases.some(c=>c.id===deepCase)?deepCase:active,false);
 if(deepQuery.get("from")==="service-journey"&&deepQuery.get("params")){try{const p=JSON.parse(deepQuery.get("params"));for(const s of getCase(active).inputs){if(s.kind==="range"&&Number.isFinite(p[s.key]))inputs[s.key]=Math.max(s.min,Math.min(s.max,p[s.key]));else if((s.values||[]).some(v=>v[0]===p[s.key]))inputs[s.key]=p[s.key];}paintControls();paint(runModule(active,inputs));}catch{}}
 refreshPresentation=installStudioPresentation(module.id,()=>active,id=>runModule(id,getInitial(id)),()=>({result:snapshot,controls:getCase(active).inputs}));
+
+window.scDemoReady?.();

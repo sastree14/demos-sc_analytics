@@ -427,3 +427,5 @@ const journeyBack=document.createElement("a");journeyBack.className="nav-industr
 installLogisticsLocale(locale,cases,defs);
 polishIndustry(locale,locale==="ca"?"Logística i transport":locale==="en"?"Logistics and transport":"Logística y transporte",undefined,{current:active,catalog:new URL("./overview/?lang="+locale,location.href).href,cases:LOG_ROUTES.map(id=>cases.find(c=>c[0]===id)).filter(Boolean).map(c=>({id:c[0],label:c[2],href:caseHref({reto:c[0],perfil:"all",view:"single",from:"SC01-P"+String(LOG_ROUTES.indexOf(c[0])+1).padStart(2,"0")},locale)}))});
 installIndustryPicker(document.querySelector('.top nav a.nav-industries[href="../"]'),{current:()=>"SC01"});
+
+window.scDemoReady?.();

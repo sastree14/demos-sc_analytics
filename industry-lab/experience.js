@@ -716,3 +716,5 @@ configure();
 installIndustryPicker(document.querySelector('.toplinks a[data-i18n="all"]'),{current:()=>sector.code});
 
 window.addEventListener("pageshow",e=>{if(e.persisted)location.reload();});
+
+window.scDemoReady?.();

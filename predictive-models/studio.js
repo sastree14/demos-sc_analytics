@@ -1,3 +1,4 @@
+import {studioText} from "../shared/studio-localization.js";
 import {installMetricExplorer} from "../shared/scenario-view.js";
 import {bindTimeline,localAxisLabel,commercialVisualCSS} from "../shared/commercial-visuals.js";
 import {preferredLanguage} from "../industry-lab/language.js";
@@ -5,7 +6,7 @@ import {installStudioPresentation} from "../shared/deep-commercial.js";
 import {cases,byId,initial,controlSpecs,runCase,formatNum,formatCompact,currency} from "./studio-engine.js";
 import {installDecisionExperience} from "../shared/experience.js";
 
-const $=id=>document.getElementById(id);
+const locale=preferredLanguage("es");document.documentElement.lang=locale;const $=id=>document.getElementById(id);
 const fmt=n=>formatNum(n);
 const pct=n=>(n*100).toFixed(1)+"%";
 const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
@@ -21,11 +22,11 @@ const experience=installDecisionExperience({
  run:()=>execute()
 });
 const signed=(x,digits=0)=>(x>0?"+":"")+(digits?Number(x).toFixed(digits):formatNum(x));
-const put=(id,value)=>{$(id).textContent=String(value)};
+const put=(id,value)=>{$(id).textContent=studioText(value,locale)};
 function svg(name,attributes={},text){
  const element=document.createElementNS(ns,name);
  for(const [key,val] of Object.entries(attributes))element.setAttribute(key,String(val));
- if(text!==undefined)element.textContent=String(text);
+ if(text!==undefined)element.textContent=studioText(text,locale);
  return element;
 }
 function dom(name,classname,content){
@@ -249,7 +250,7 @@ function renderCase(r){
  const actions=$("decision-actions");actions.replaceChildren();
  r.decision.actions.forEach((a,i)=>{const row=dom("div","action-item");row.append(dom("span","action-icon",i+1),dom("span","",a));actions.append(row)});
  renderReport(r);
- experience.refresh();refreshPresentation();const explorerHost=document.querySelector(".main-chart-panel");if(explorerHost)installMetricExplorer(explorerHost,{lang:preferredLanguage("es"),baseline:runCase(active,initial[active]).metrics,current:r.metrics,label:m=>m.label,id:"predictive-scenario"});
+ experience.refresh();refreshPresentation();const explorerHost=document.querySelector(".main-chart-panel");if(explorerHost)installMetricExplorer(explorerHost,{lang:preferredLanguage("es"),baseline:runCase(active,initial[active]).metrics,current:r.metrics,label:m=>studioText(m.label,locale),id:"predictive-scenario"});
 }
 function renderReport(r){
  const idx=String(cases.findIndex(x=>x.id===r.case.id)+1).padStart(2,"0");
@@ -381,3 +382,5 @@ const deepQuery=new URLSearchParams(location.search);const deepCase=deepQuery.ge
 renderCards();selectCase(cases.some(c=>c.id===deepCase)?deepCase:"demand");
 if(deepQuery.get("from")==="service-journey"&&deepQuery.get("params")){try{const p=JSON.parse(deepQuery.get("params"));for(const s of controlDescriptor(byId(active).kind)){if(s.kind==="slider"&&Number.isFinite(p[s.key]))inputs[s.key]=Math.max(s.min,Math.min(s.max,p[s.key]));else if((s.choices||[]).some(v=>v[0]===p[s.key]))inputs[s.key]=p[s.key];}controlsForCase();renderCase(runCase(active,inputs));}catch{}}
 refreshPresentation=installStudioPresentation("predictive-models",()=>active,id=>runCase(id,initial[id]),()=>({result,controls:controlDescriptor(byId(active).kind)}));
+
+window.scDemoReady?.();

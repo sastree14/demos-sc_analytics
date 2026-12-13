@@ -1,3 +1,4 @@
+import {studioText} from "./studio-localization.js";
 import {openAssistant,markAssistant,fullHref} from "./solution-navigation.js";
 import {installMetricExplorer} from "./scenario-view.js";
 import {polishServiceDeep,mountServiceTail} from "./deep-commercial.js";
@@ -398,7 +399,7 @@ function renderOutput(){
    $('choices').querySelector('[data-option="'+activePlan+'"]')?.closest('article')?.setAttribute('tabindex','-1');
    $('choices').querySelector('[tabindex="-1"]')?.focus({preventScroll:true});
  });
- if(deep){installMetricExplorer($('output'),{lang,baseline:baseResult.metrics,current:result.metrics,label:metricName,sourceLang:"en",id:"service-scenario"});$('method').textContent=(result.methodology||'').replace(/\b(synthetic|sintétic[oa]s?|simulated)\s*/gi,'');$('records').innerHTML=renderTable(result);mountServiceTail({lang,service,id:selected.id,title:title(selected),variables:full.map(ctlLabel),method:result.methodology||L("Modelización y validación de resultados","Modelització i validació de resultats","Modelling and result validation"),solution:lang==="es"?selected.act:title(selected),outputs:result.metrics.map(metricName)});}else{const next=document.querySelector('.sj-next .btn');if(next){const u=new URL(advancedHref(selected),location.href);if(!publicView)u.searchParams.set('params',JSON.stringify(executed));next.href=u.href;const top=$('sj-full');if(top)top.href=u.href;}}
+ if(deep){installMetricExplorer($('output'),{lang,baseline:baseResult.metrics,current:result.metrics,label:metricName,sourceLang:"en",id:"service-scenario"});$('method').textContent=(result.methodology||'').replace(/\b(synthetic|sintétic[oa]s?|simulated)\s*/gi,'');$('records').innerHTML=renderTable(result);mountServiceTail({lang,service,id:selected.id,title:title(selected),variables:full.map(ctlLabel),method:(SERVICE_MODEL_PLAIN_COPY[service.id+"/"+selected.id]||SERVICE_MODEL_PLAIN_COPY[selected.id])?.[lang]||studioText(result.methodology,lang)||L("Modelización y validación de resultados","Modelització i validació de resultats","Modelling and result validation"),solution:lang==="es"?selected.act:title(selected),outputs:result.metrics.map(metricName)});}else{const next=document.querySelector('.sj-next .btn');if(next){const u=new URL(advancedHref(selected),location.href);if(!publicView)u.searchParams.set('params',JSON.stringify(executed));next.href=u.href;const top=$('sj-full');if(top)top.href=u.href;}}
  const prompts=[['decision',L('¿Qué decisión puedo tomar?','Quina decisió puc prendre?','What can I decide?')],['compare',L('¿Qué cambia entre A, B y C?','Què canvia entre A, B i C?','What changes between A, B and C?')],['chart',L('¿Cómo leo el gráfico?','Com llegeixo el gràfic?','How do I read the chart?')],...result.metrics.map((m,i)=>[String(i),metricName(m)])];
  $('guide-prompts').innerHTML=prompts.map(([key,label])=>`<button type="button" data-topic="${key}">${E(label)}</button>`).join('');
  $('guide-prompts').querySelectorAll('button').forEach(button=>button.onclick=()=>answerGuide(button.dataset.topic,button.textContent));
@@ -478,3 +479,5 @@ if(selected){
 
 // Consent-gated analytics; never blocks the service experience.
 import("../industry-lab/demo-analytics.js").catch(()=>{});
+
+window.scDemoReady?.();

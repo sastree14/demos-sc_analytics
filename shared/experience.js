@@ -1,3 +1,4 @@
+import {studioText} from "./studio-localization.js";
 import {SERVICE_CONTROL_COPY} from "./service-editorial-copy.js";
 import {SERVICE_METRIC_COPY} from "./service-commercial-metrics.js";
 import {evaluateDecision,answerGuide,explainSensitivity,number,links,familyColors} from "./decision-engine.js";
@@ -15,12 +16,12 @@ const PAGE_NAMES=["Decision brief","Business analysis","Compare scenarios","Acti
 export function installDecisionExperience({family,read,apply,run,simulate}){
  const canonical=familyColors[family]?family:"predictive-models";
  document.body.dataset.family=canonical;
- const state={saved:new Map(),context:null,decision:null,reportPage:0,clientLabel:""};const lang=()=>document.documentElement.lang?.split("-")[0]||"es",L=(es,ca,en)=>({es,ca,en})[lang()]||es;const labelOf=m=>SERVICE_METRIC_COPY[m]?.[lang()]||SERVICE_CONTROL_COPY[m]?.[lang()]||m;
+ const state={saved:new Map(),context:null,decision:null,reportPage:0,clientLabel:""};const lang=()=>document.documentElement.lang?.split("-")[0]||"es",L=(es,ca,en)=>({es,ca,en})[lang()]||es;const labelOf=m=>studioText(m,lang());
  const stylesheet=document.createElement("link");
  stylesheet.rel="stylesheet";stylesheet.href=new URL("./experience.css",import.meta.url).href;
  document.head.append(stylesheet);
  const brand=document.querySelector(".brand-monogram, .monogram, .brand-emblem");
- if(brand)brand.textContent="SC";
+ if(brand){const img=document.createElement("img");img.src="https://www.sc-analytics.io/brand/logo-white.png";img.alt="SC-Analytics";img.style.cssText="width:100%;height:100%;object-fit:contain";brand.replaceChildren(img);}
  const oldBrand=document.querySelector(".logo-name, .brand-name b");
  if(oldBrand&&oldBrand.textContent.includes("SC"))oldBrand.childNodes[0]&&(oldBrand.childNodes[0].textContent="SC-ANALYTICS");
  // Consistent navigation is deliberately placed outside each demo's sidebar.

@@ -75,13 +75,13 @@ with TemporaryDirectory() as td:
                 picker()
                 casepath=urlsplit(urljoin(public+overview,first)).path+"?"+urlsplit(urljoin(public+overview,first)).query
                 open_path(commercial,casepath)
-                page.locator("#metrics .j-metric").first.wait_for()
-                metrics=page.locator("#metrics").inner_text()
-                deep_href=page.locator(".j-next a").get_attribute("href")
+                page.locator(".et-root").wait_for(state="visible")
+                metrics=page.locator(".et-insight").inner_text()
+                deep_href=page.locator(".j-breadcrumb-next").get_attribute("href")
                 open_path(public,casepath)
-                page.locator("#metrics .j-metric").first.wait_for()
-                assert page.locator("#metrics").inner_text()==metrics
-                assert page.locator(".j-simulator .j-guide").count()==1
+                page.locator(".et-root").wait_for(state="visible")
+                assert page.locator(".et-insight").inner_text()==metrics
+                assert page.locator(".j-assistant-open").is_visible()
                 picker()
                 deep_url=urljoin(public+casepath,deep_href)
                 deep_path=urlsplit(deep_url).path+"?"+urlsplit(deep_url).query

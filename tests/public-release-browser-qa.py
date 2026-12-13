@@ -3,7 +3,7 @@ from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from pathlib import Path
 from threading import Thread
 from tempfile import TemporaryDirectory
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import urljoin, urlsplit, parse_qs
 import json
 import subprocess
 from playwright.sync_api import sync_playwright
@@ -37,6 +37,14 @@ with TemporaryDirectory() as td:
             def open_path(base,path):
                 response=page.goto(base+path,wait_until="domcontentloaded")
                 assert response and response.ok,(base,path,response.status if response else None)
+                page.wait_for_load_state("load")
+                language=page.locator("dialog.language-entry[open]")
+                if language.is_visible():
+                    lang=parse_qs(urlsplit(path).query).get("lang",["es"])[0]
+                    language.locator("button[value='"+lang+"']").click()
+                    language.wait_for(state="hidden")
+                consent=page.locator("#demo-consent-reject")
+                if consent.is_visible(): consent.click()
             def picker():
                 p=page.locator("[aria-haspopup='dialog'][data-industry-picker],a.nav-industries[aria-haspopup='dialog'],a[data-i18n='all'][aria-haspopup='dialog']").first
                 p.click()
@@ -47,6 +55,7 @@ with TemporaryDirectory() as td:
                 page.keyboard.press("Escape")
                 if dialog.is_visible(): dialog.evaluate("(el)=>el.close()")
             for lang in ["es","ca","en"]:
+                print("Checking logistics language",lang,flush=True)
                 overview="/industry-lab/sc01/overview/?lang="+lang
                 open_path(commercial,overview)
                 page.locator(".j-challenge").first.wait_for()

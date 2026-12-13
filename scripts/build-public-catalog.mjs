@@ -35,8 +35,10 @@ if(published){
  await collect("shared",true,false);
  for(const id of publicSectors)await collect("industry-lab/"+id.toLowerCase(),true,true);
  for(const id of publicServices)await collect(id,true,true);
- // The service journey imports the forecasting engine even for other services.
- if(publicServices.length)files.add("predictive-models/studio-engine.js");
+ // Common engines and styles are also imported across service boundaries.
+ // Include assets only, never the locked service HTML entrypoints.
+ await collect("predictive-models",true,false);
+ await collect("optimization",true,false);
 }
 const releases={publicSectors,publicServices,mode:"public",version:5};
 const config=JSON.stringify(releases);

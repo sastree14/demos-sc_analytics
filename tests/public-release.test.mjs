@@ -43,7 +43,7 @@ test("multiple sectors and services: deep experience kept, direct URL overrides 
  assert.match(entry,/allowed=\["optimization"\]/);assert.match(entry,/ids.length===1/);
  assert.deepEqual(await readFile(join(out,"optimization/index.html")),await readFile(join(root,"optimization/index.html")));
 });
-test("each individual service and all sectors are packageable",async t=>{await run(t,sectors,services);});
+test("each individual service and all sectors are packageable",async t=>{for(const id of services)await run(t,[],[id]);for(const id of sectors)await run(t,[id],[]);await run(t,sectors,services);});
 test("invalid or duplicate releases fail before output",async t=>{
  const d=await mkdtemp(join(tmpdir(),"sc-release-"));t.after(()=>rm(d,{recursive:true,force:true}));
  const m=join(d,"m.json"),out=join(d,"public-catalog-build");

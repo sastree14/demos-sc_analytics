@@ -1,0 +1,24 @@
+name: Selective public release QA
+on:
+  push:
+    branches:
+      - feature/public-release-gate-20261213
+  pull_request:
+    paths:
+      - 'scripts/build-public-catalog.mjs'
+      - 'public-releases.json'
+      - 'tests/public-release.test.mjs'
+      - '.github/workflows/public-release-qa.yml'
+permissions:
+  contents: read
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/public-release.test.mjs
+      - run: npm test
+      - run: node scripts/build-public-catalog.mjs

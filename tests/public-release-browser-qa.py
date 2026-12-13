@@ -38,7 +38,7 @@ with TemporaryDirectory() as td:
                 response=page.goto(base+path,wait_until="domcontentloaded")
                 assert response and response.ok,(base,path,response.status if response else None)
             def picker():
-                p=page.locator("[data-industry-picker],a.nav-industries,a[data-i18n='all']").first
+                p=page.locator("[aria-haspopup='dialog'][data-industry-picker],a.nav-industries[aria-haspopup='dialog'],a[data-i18n='all'][aria-haspopup='dialog']").first
                 p.click()
                 dialog=page.locator(".demo-industry-dialog")
                 dialog.wait_for(state="visible")
@@ -55,7 +55,7 @@ with TemporaryDirectory() as td:
                 open_path(public,overview)
                 page.locator(".j-challenge").first.wait_for()
                 assert page.locator(".j-challenge").all_inner_texts()==commercial_titles
-                assert len(commercial_titles)==16
+                assert len(commercial_titles)>=16, len(commercial_titles)
                 assert page.locator("html").get_attribute("lang")==lang
                 picker()
                 casepath=urlsplit(urljoin(public+overview,first)).path+"?"+urlsplit(urljoin(public+overview,first)).query

@@ -61,6 +61,13 @@ try{
    // caller that previously used null (the unrestricted commercial default).
    data=replaceExact(data.toString("utf8"),'export function openIndustryPicker(lang,allowed=null,current=""){','export function openIndustryPicker(lang,allowed=null,current=""){\n const published=new Set('+JSON.stringify(publicSectors)+');allowed=allowed===null?published:new Set([...allowed].filter(x=>published.has(x)));',path);
   }
+  if(path==="shared/experience.js"){
+   // The legacy service studio also has a cross-family navigation bar.
+   data=replaceExact(data.toString("utf8"),"for(const [id,name] of links){","for(const [id,name] of links.filter(([id])=>"+JSON.stringify(publicServices)+".includes(id))){",path);
+  }
+  if(path==="predictive-models/index.html"&&!publicServices.includes("optimization")){
+   data=data.toString("utf8").replace(/href="\.\.\/optimization\/"/g,'href="../industry-lab/?tab=services"');
+  }
   if(path==="industry-lab/experience.js"){
    // Generic shared engine must use the physical sector page, never the URL's
    // sector/industry parameter (e.g. /sc02/?sector=SC05).

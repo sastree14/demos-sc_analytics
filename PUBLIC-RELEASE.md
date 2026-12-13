@@ -9,3 +9,5 @@ The public build deliberately does not publish the whole commercial repository. 
 5. The public build contains no HTML routes for locked sectors/services; shared browser JS necessarily includes common engines and metadata. This is a staged publishing mechanism, **not an authorization boundary for source code**. The repository is currently public and the independently shared commercial link can still be opened by anyone with access to it. True confidentiality requires separately restricting the commercial deployment and repository, not a cosmetic lock.
 
 Rollback: restore the previous manifest and rebuild, or promote the previous verified public deployment. Do not publish any additional demo during preparation.
+
+This is the dedicated public-release branch. Root `vercel.json` deliberately builds only the release package; do not merge that deployment configuration into the commercial branch. The Vercel public project should deploy only this branch with `public-catalog-build` as output. A full branch checkout is never a public static deployment.

@@ -154,7 +154,7 @@ export function installDecisionExperience({family,read,apply,run,simulate}){
  form.addEventListener("submit",e=>{e.preventDefault();const q=input.value.trim();if(!q)return;input.value="";ask(q);});
  function proposeWhatIf(selected,change=10){
   const x=read(),controls=x.controls||[],c=selected||controls.find(y=>y.kind!=="choice"&&(/demand|capacity|volume|budget|staff|growth|cost|price|stock/.test(y.key)))||controls.find(y=>y.kind!=="choice");
-  if(!c){ask("What can I change?");return;}
+  if(!c){ask(L("¿Qué puedo cambiar?","Què puc canviar?","What can I change?"));return;}
   const prior=Number(x.params[c.key]);
   const step=Math.max(Number(c.step)||1,.001),max=Number.isFinite(c.max)?c.max:prior*2;
   const target=c.unit==="%"?prior+change:prior*(1+change/100);
@@ -163,11 +163,11 @@ export function installDecisionExperience({family,read,apply,run,simulate}){
   if(next===prior){addChat("assistant",labelOf(c.label)+L(" se mantiene en "," es manté en "," stays at ")+prior+". "+L("El cambio no supera el paso permitido o alcanza un límite. Prueba otro valor.","El canvi no supera el pas permès o arriba a un límit. Prova un altre valor.","The change is below the allowed step or reaches a bound. Try another value."));return;}
   addChat("assistant",L("Propongo probar esta hipótesis: ","Proposo provar aquesta hipòtesi: ","I propose a what-if test: ")+labelOf(c.label)+": "+prior+" → "+next+". "+L("Es una simulación local, no una acción real. ¿Aplicar el cambio?","És una simulació local, no una acció real. Aplicar el canvi?","This is a local simulation, not an operational action. Apply the change?"));
   const row=el("div","sc-guide-quick");
-  row.append(makeButton("Apply & recalculate",async()=>{
+  row.append(makeButton(L("Aplicar y recalcular","Aplicar i recalcular","Apply & recalculate"),async()=>{
    if(document.querySelector("#calculate:disabled,#run-analysis:disabled,#run-optimisation:disabled"))return;
    row.remove();const updated={...x.params,[c.key]:next};await apply(updated);await run();refresh();
    addChat("assistant",L("Escenario recalculado. ","Escenari recalculat. ","Scenario recalculated. ")+(state.context?.result?.metrics||[]).slice(0,3).map(m=>labelOf(m.label)+": "+m.value).join(" · "));
-  },"sc-action sc-action-primary"),makeButton("Cancel",()=>{row.remove();addChat("assistant","No input was changed.");}));
+  },"sc-action sc-action-primary"),makeButton(L("Cancelar","Cancel·lar","Cancel"),()=>{row.remove();addChat("assistant",L("No se ha cambiado ninguna variable.","No s’ha canviat cap variable.","No input was changed."));}));
   log.append(row);log.scrollTop=log.scrollHeight;
  }
  // In-app document reader. Four actual report sections, not a scaled-down card.
